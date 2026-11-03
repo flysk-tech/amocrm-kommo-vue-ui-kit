@@ -102,7 +102,7 @@ describe('Switcher', () => {
     const { container } = renderSwitcher()
     const wrapper = container.firstElementChild as HTMLElement
     expect(wrapper).toHaveStyle({
-      '--crm-ui-kit-switcher-circle-size': '14px',
+      '--crm-ui-kit-switcher-circle-size': '15px',
     })
   })
 

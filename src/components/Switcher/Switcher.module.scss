@@ -29,10 +29,11 @@
   border: none;
   border-radius: 0;
 
-  &::before,
-  &::after {
-    box-sizing: content-box;
-  }
+  /*
+   * The pseudo-elements have no border or padding on purpose, so their size
+   * does not depend on `box-sizing`: host resets like `*::after { box-sizing:
+   * border-box }` (e.g. a prefixed Tailwind preflight) cannot change geometry.
+   */
 
   /* Slider Track in the `checked` state */
   &:before {
@@ -40,7 +41,7 @@
     position: absolute;
     left: 0px;
     right: inherit;
-    top: 50%;
+    top: calc(50% - var(--crm-ui-kit-switcher-border-width) / 2);
     height: var(--crm-ui-kit-switcher-border-width);
     width: var(--crm-ui-kit-switcher-line-width);
     background: var(--crm-ui-kit-switcher-border-color);
@@ -54,16 +55,10 @@
     position: absolute;
     right: 1px;
     left: inherit;
-    top: calc(
-      50% - (var(--crm-ui-kit-switcher-circle-size) / 2) -
-        var(--crm-ui-kit-switcher-border-width)
-    );
-    width: var(--crm-ui-kit-switcher-circle-size);
-    height: var(--crm-ui-kit-switcher-circle-size);
+    top: 0;
+    width: var(--crm-ui-kit-switcher-height);
+    height: var(--crm-ui-kit-switcher-height);
     border-radius: 50%;
-    border-color: transparent;
-    border-width: var(--crm-ui-kit-switcher-border-width);
-    border-style: solid;
     background: var(--crm-ui-kit-switcher-active-element-color);
     box-shadow: none;
   }
@@ -88,7 +83,6 @@
     &:before {
       right: 0px;
       left: inherit;
-      top: 50%;
       background: var(--crm-ui-kit-switcher-border-color);
     }
 
@@ -96,10 +90,9 @@
     &:after {
       left: 1px;
       right: inherit;
-      border-color: var(--crm-ui-kit-switcher-border-color);
-      border-width: var(--crm-ui-kit-switcher-border-width);
-      border-style: solid;
       background: inherit;
+      box-shadow: inset 0 0 0 var(--crm-ui-kit-switcher-border-width)
+        var(--crm-ui-kit-switcher-border-color);
     }
   }
 }
