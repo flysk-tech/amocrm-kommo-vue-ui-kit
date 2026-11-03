@@ -23,7 +23,7 @@ export const SwitcherPrimaryTheme: SwitcherTheme = {
     'var(--crm-ui-kit-palette-switcher-border-default)',
 
   '--crm-ui-kit-switcher-line-border-radius': '26px',
-  '--crm-ui-kit-switcher-circle-size': '14px',
+  '--crm-ui-kit-switcher-circle-size': '15px',
   '--crm-ui-kit-switcher-line-width': '9px',
   '--crm-ui-kit-switcher-border-width': '1px',
   '--crm-ui-kit-switcher-disabled-opacity':
