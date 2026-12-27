@@ -2,15 +2,30 @@
   <div
     v-bind="$attrs"
     ref="calloutRef"
-    :class="styles.wrapper"
+    :class="[styles.wrapper, $slots.action && styles.withAction]"
     :style="themeStyles"
   >
-    <component
-      :is="theme.Icon"
-      v-if="isIconAvailable"
-      :class="styles.icon"
-    />
-    <slot />
+    <template v-if="$slots.action">
+      <div :class="styles.body">
+        <component
+          :is="theme.Icon"
+          v-if="isIconAvailable"
+          :class="styles.icon"
+        />
+        <slot />
+      </div>
+      <div :class="styles.action">
+        <slot name="action" />
+      </div>
+    </template>
+    <template v-else>
+      <component
+        :is="theme.Icon"
+        v-if="isIconAvailable"
+        :class="styles.icon"
+      />
+      <slot />
+    </template>
   </div>
 </template>
 
