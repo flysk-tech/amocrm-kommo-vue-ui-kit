@@ -28,6 +28,13 @@ function App() {
   )
 }`
 
+/**
+ * Текст с размером из набора `s`, `m`, `ms`, `l`, `xl` (`size` обязателен). Цвет задаёт тема:
+ * `TextPrimaryTheme`, `TextSecondaryLightTheme`, `TextSecondaryDarkTheme` или `TextErrorTheme`.
+ * `isEllipsis` обрезает одну строку многоточием, `maxRows` ограничивает число строк.
+ *
+ * Импорт: `import { Text, TextPrimaryTheme } from '@flysk-tech/amocrm-kommo-vue-ui-kit'`
+ */
 const meta: Meta<typeof Text> = {
   title: 'Typography/Text',
   component: Text,
@@ -58,7 +65,6 @@ const meta: Meta<typeof Text> = {
   },
   args: {
     size: 'l',
-    theme: TextPrimaryTheme,
   },
 }
 
@@ -69,9 +75,9 @@ export const Default: Story = {
   render: (args) => ({
     components: { Text },
     setup() {
-      return { args }
+      return { args, TextPrimaryTheme }
     },
-    template: '<Text v-bind="args">Обычный текст</Text>',
+    template: '<Text :theme="TextPrimaryTheme" v-bind="args">Обычный текст</Text>',
   }),
 }
 
@@ -79,13 +85,16 @@ export const Sizes: Story = {
   render: (args) => ({
     components: { Text },
     setup() {
-      return { args, sizes }
+      const sizes = ['s', 'm', 'ms', 'l', 'xl']
+
+      return { args, sizes, TextPrimaryTheme }
     },
     template: `
       <div style="display: flex; flex-direction: column; gap: 8px;">
         <Text
           v-for="size in sizes"
           :key="size"
+          :theme="TextPrimaryTheme"
           v-bind="args"
           :size="size"
         >
@@ -111,9 +120,9 @@ export const Ellipsis: Story = {
   render: (args) => ({
     components: { Text },
     setup() {
-      return { args }
+      return { args, TextPrimaryTheme }
     },
-    template: '<Text v-bind="args">Очень длинный текст, который будет обрезан многоточием при переполнении контейнера.</Text>',
+    template: '<Text :theme="TextPrimaryTheme" v-bind="args">Очень длинный текст, который будет обрезан многоточием при переполнении контейнера.</Text>',
   }),
 }
 
@@ -127,10 +136,10 @@ export const MultiLine: Story = {
   render: (args) => ({
     components: { Text },
     setup() {
-      return { args }
+      return { args, TextPrimaryTheme }
     },
     template: `
-      <Text v-bind="args">
+      <Text :theme="TextPrimaryTheme" v-bind="args">
         Длинный текст, который будет отображаться в несколько строк.
         Текст будет обрезан после указанного количества строк с помощью CSS line-clamp.
         Этот текст достаточно длинный, чтобы продемонстрировать работу многострочного обрезания.
@@ -141,56 +150,44 @@ export const MultiLine: Story = {
 
 export const TextPrimary: Story = {
   tags: ['!dev'],
-  args: {
-    theme: TextPrimaryTheme
-  },
-  render: (args) => ({
+  render: () => ({
     components: { Text },
     setup() {
-      return { args }
+      return { TextPrimaryTheme }
     },
-    template: '<Text v-bind="args">Обычный текст</Text>',
+    template: '<Text :theme="TextPrimaryTheme" size="l">Обычный текст</Text>',
   }),
 }
 
 export const TextSecondaryDark: Story = {
   tags: ['!dev'],
-  args: {
-    theme: TextSecondaryDarkTheme
-  },
-  render: (args) => ({
+  render: () => ({
     components: { Text },
     setup() {
-      return { args }
+      return { TextSecondaryDarkTheme }
     },
-    template: '<Text v-bind="args">Обычный текст</Text>',
+    template: '<Text :theme="TextSecondaryDarkTheme" size="l">Обычный текст</Text>',
   }),
 }
 
 export const TextSecondaryLight: Story = {
   tags: ['!dev'],
-  args: {
-    theme: TextSecondaryLightTheme
-  },
-  render: (args) => ({
+  render: () => ({
     components: { Text },
     setup() {
-      return { args }
+      return { TextSecondaryLightTheme }
     },
-    template: '<Text v-bind="args">Обычный текст</Text>',
+    template: '<Text :theme="TextSecondaryLightTheme" size="l">Обычный текст</Text>',
   }),
 }
 
 export const TextError: Story = {
   tags: ['!dev'],
-  args: {
-    theme: TextErrorTheme
-  },
-  render: (args) => ({
+  render: () => ({
     components: { Text },
     setup() {
-      return { args }
+      return { TextErrorTheme }
     },
-    template: '<Text v-bind="args">Обычный текст</Text>',
+    template: '<Text :theme="TextErrorTheme" size="l">Обычный текст</Text>',
   }),
 }

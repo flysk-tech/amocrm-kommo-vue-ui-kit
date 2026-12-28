@@ -3,18 +3,14 @@ import type { Meta, StoryObj } from '@storybook/vue3'
 import CounterBadge from '../CounterBadge.vue'
 import { CounterBadgePrimaryTheme } from '../CounterBadge.themes'
 
+/**
+ * Счётчик с числом, например непрочитанных сообщений. Для одной цифры он круглый, для длинных значений растягивается.
+ *
+ * Импорт: `import { CounterBadge, CounterBadgePrimaryTheme } from '@flysk-tech/amocrm-kommo-vue-ui-kit'`
+ */
 const meta = {
   title: 'Components/CounterBadge',
   component: CounterBadge,
-  parameters: {
-    docs: {
-      description: {
-        component: `
-Счётчик с числом, например непрочитанных сообщений. Для одной цифры он круглый, для длинных значений растягивается.
-        `,
-      },
-    },
-  },
   argTypes: {
     theme: { control: 'object', description: 'Объект с CSS переменными темы' },
   },

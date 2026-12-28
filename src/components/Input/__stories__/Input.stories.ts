@@ -10,66 +10,16 @@ const invalidDescriptionPlacements: InputInvalidDescriptionPlacement[] = [
   'right',
 ]
 
+/**
+ * Однострочное поле с `v-model`. Тема необязательна, по умолчанию `InputLightTheme`;
+ * есть ещё `InputDarkTheme`. `placeholder`, `type` и другие атрибуты уходят на тег `<input>`.
+ * Ошибку показывают `isInvalid` и `invalidDescription`, справа внутри поля помещается слот `after`.
+ *
+ * Импорт: `import { Input, InputLightTheme } from '@flysk-tech/amocrm-kommo-vue-ui-kit'`
+ */
 const meta = {
   title: 'Components/Input',
   component: Input,
-  parameters: {
-    docs: {
-      description: {
-        component: `
-Компонент Input для создания интерактивных полей ввода с различными темами оформления.
-
-## Возможности
-
-- **Две темы оформления**: Light (светлая), Dark (темная)
-- **Состояния**: обычное, ошибка, отключено, только для чтения
-- **Валидация**: отображение ошибок с настраиваемой позицией
-- **Слоты**: поддержка слота \`after\` для добавления иконок или кнопок
-- **v-model**: полная поддержка двусторонней привязки данных
-- **События**: input, change, focus, blur
-- **Доступность**: полная поддержка всех HTML input атрибутов
-
-## Применение
-
-- **Light** - основные поля ввода в светлой теме
-- **Dark** - поля ввода в темной теме
-
-## Импорт
-
-\`\`\`typescript
-import { Input, InputLightTheme, InputDarkTheme } from '@flysk-tech/amocrm-kommo-vue-ui-kit'
-\`\`\`
-
-## API
-
-### Props
-
-- \`theme\` - объект темы оформления (опциональный, по умолчанию используются глобальные CSS переменные)
-- \`modelValue\` - значение поля (для v-model)
-- \`isInvalid\` - отображать состояние ошибки
-- \`isDisabled\` - отключить поле
-- \`isReadonly\` - сделать поле только для чтения
-- \`invalidDescription\` - текст ошибки
-- \`invalidDescriptionPlacement\` - позиция текста ошибки ('bottom' | 'right')
-- \`after\` - контент после основного поля
-- \`class\` - дополнительные CSS классы
-- \`isPlaceholderVisibleOnFocus\` - показывать placeholder при фокусе
-
-### Events
-
-- \`@update:modelValue\` - обновление значения (для v-model)
-- \`@input\` - событие input
-- \`@change\` - событие change
-- \`@focus\` - получение фокуса
-- \`@blur\` - потеря фокуса
-
-### Slots
-
-- \`after\` - контент после основного поля (иконки, кнопки)
-        `
-      }
-    },
-  },
   args: {
     modelValue: '',
   },
@@ -132,19 +82,17 @@ import { Input, InputLightTheme, InputDarkTheme } from '@flysk-tech/amocrm-kommo
 
 export default meta
 
-type Story = StoryObj<typeof meta>
+type Story = StoryObj
 
 export const Default: Story = {
-  args: {
-    theme: InputLightTheme,
-  },
   render: (args) => ({
     components: { Input },
     setup() {
       const value = ref('')
-      return { args, value }
+
+      return { args, value, InputLightTheme }
     },
-    template: `<Input v-bind="args" v-model="value" placeholder="Введите ваш email" />`
+    template: `<Input :theme="InputLightTheme" v-bind="args" v-model="value" placeholder="Введите ваш email" />`,
   }),
   parameters: {
     docs: {
@@ -159,14 +107,13 @@ export const WithValue: Story = {
   tags: ['!autodocs'],
   args: {
     modelValue: 'example@amocrm.ru',
-    theme: InputLightTheme,
   },
   render: (args) => ({
     components: { Input },
     setup() {
-      return { args }
+      return { args, InputLightTheme }
     },
-    template: `<Input v-bind="args" placeholder="Email адрес" />`
+    template: `<Input :theme="InputLightTheme" v-bind="args" placeholder="Email адрес" />`,
   }),
   parameters: {
     docs: {
@@ -182,14 +129,13 @@ export const Invalid: Story = {
   args: {
     isInvalid: true,
     invalidDescription: 'Это поле обязательно для заполнения',
-    theme: InputLightTheme,
   },
   render: (args) => ({
     components: { Input },
     setup() {
-      return { args }
+      return { args, InputLightTheme }
     },
-    template: `<Input v-bind="args" placeholder="Обязательное поле" />`
+    template: `<Input :theme="InputLightTheme" v-bind="args" placeholder="Обязательное поле" />`,
   }),
   parameters: {
     docs: {
@@ -205,8 +151,14 @@ export const Disabled: Story = {
   args: {
     isDisabled: true,
     modelValue: 'Отключенное поле',
-    theme: InputLightTheme,
   },
+  render: (args) => ({
+    components: { Input },
+    setup() {
+      return { args, InputLightTheme }
+    },
+    template: `<Input :theme="InputLightTheme" v-bind="args" />`,
+  }),
   parameters: {
     docs: {
       description: {
@@ -221,8 +173,14 @@ export const Readonly: Story = {
   args: {
     isReadonly: true,
     modelValue: 'Поле только для чтения',
-    theme: InputLightTheme,
   },
+  render: (args) => ({
+    components: { Input },
+    setup() {
+      return { args, InputLightTheme }
+    },
+    template: `<Input :theme="InputLightTheme" v-bind="args" />`,
+  }),
   parameters: {
     docs: {
       description: {
@@ -234,29 +192,23 @@ export const Readonly: Story = {
 
 export const Light: Story = {
   tags: ['!autodocs'],
-  args: {
-    theme: InputLightTheme,
-  },
   render: (args) => ({
     components: { Input },
     setup() {
-      return { args }
+      return { args, InputLightTheme }
     },
-    template: `<Input v-bind="args" placeholder="Light тема" />`
+    template: `<Input :theme="InputLightTheme" v-bind="args" placeholder="Light тема" />`,
   }),
 }
 
 export const Dark: Story = {
   tags: ['!autodocs'],
-  args: {
-    theme: InputDarkTheme,
-  },
   render: (args) => ({
     components: { Input },
     setup() {
-      return { args }
+      return { args, InputDarkTheme }
     },
-    template: `<Input v-bind="args" placeholder="Dark тема" />`
+    template: `<Input :theme="InputDarkTheme" v-bind="args" placeholder="Dark тема" />`,
   }),
 }
 

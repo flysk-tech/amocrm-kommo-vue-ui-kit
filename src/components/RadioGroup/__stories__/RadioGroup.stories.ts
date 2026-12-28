@@ -3,311 +3,119 @@ import { ref } from 'vue'
 
 import RadioGroup from '../RadioGroup.vue'
 import RadioGroupItemRoot from '../components/ItemRoot/ItemRoot.vue'
-import RadioGroupRadio from '../components/Radio/Radio.vue'
+import Radio from '../components/Radio/Radio.vue'
 import Label from '@/components/Label/Label.vue'
-import Text from '@/components/Text/Text.vue'
-import { TextPrimaryTheme, TextSecondaryLightTheme } from '@/components/Text/Text.themes'
 import { LabelTheme } from '@/components/Label/Label.themes'
-import {
-  RadioGroupTheme,
-  RadioGroupItemRootTheme,
-  RadioPrimaryTheme,
-} from '../index'
+import { RadioGroupTheme, RadioGroupItemRootTheme, RadioPrimaryTheme } from '../index'
 
-const DefaultRadioValues = [
-  {
-    name: 'Слева',
-    description:
-      'Lorem ipsum dolor sit amet consectetur adipisicing elit. Doloribus ipsam ducimus inventore minima optio error unde incidunt atque. Minima, maxime?',
-  },
-  {
-    name: 'Сверху',
-    description:
-      'Lorem ipsum, dolor sit amet consectetur adipisicing elit. Quo, voluptatibus. Rem ipsa placeat a laboriosam ipsum harum eligendi corrupti laudantium dicta, doloribus quia labore libero et, quod dolores architecto repellendus.',
-  },
-  {
-    name: 'Справа',
-    description:
-      'Lorem ipsum dolor sit amet, consectetur adipisicing elit. Blanditiis, accusamus.',
-  },
-]
-
+/**
+ * Выбор одного варианта из нескольких. Собирается так: `RadioGroup` (`name`) >
+ * `RadioGroupItemRoot` (`value`) > `Label` > `Radio`. `v-model` не поддерживается:
+ * выбранное значение передают в `value` и обновляют в `@change`, либо задают `defaultValue`.
+ *
+ * Импорт: `import { RadioGroup, RadioGroupItemRoot, Radio, RadioGroupTheme, RadioGroupItemRootTheme, RadioPrimaryTheme } from '@flysk-tech/amocrm-kommo-vue-ui-kit'`
+ */
 const meta = {
   title: 'Components/RadioGroup',
   component: RadioGroup,
-  parameters: {
-    docs: {
-      description: {
-        component: `
-Компонент RadioGroup для создания групп радио-кнопок с различными ориентациями.
-
-## Возможности
-
-- **Две ориентации**: горизонтальная и вертикальная
-- **Темы**: для RadioGroup, ItemRoot и Radio
-- **Состояния**: обычное, отключено
-- **Управление**: контролируемый и неконтролируемый режимы
-- **Интеграция с Label**: поддержка Label с текстом и описанием
-
-## Применение
-
-- Формы с выбором одного варианта
-- Настройки с группировкой опций
-- Фильтры и сортировка
-
-## Импорт
-
-\`\`\`typescript
-import {
-  RadioGroup,
-  RadioGroupItemRoot,
-  RadioGroupRadio,
-  RadioGroupTheme,
-  RadioGroupItemRootTheme,
-  RadioPrimaryTheme
-} from '@flysk-tech/amocrm-kommo-vue-ui-kit'
-\`\`\`
-
-## API
-
-### RadioGroup Props
-
-- \`theme\` - объект темы оформления
-- \`name\` - имя группы радио-кнопок (обязательный)
-- \`orientation\` - ориентация группы ('horizontal' | 'vertical')
-- \`value\` - текущее выбранное значение (контролируемый режим)
-- \`defaultValue\` - начальное значение (неконтролируемый режим)
-- \`isDisabled\` - отключить всю группу
-- \`onChange\` - обработчик изменения значения
-
-### RadioGroup.ItemRoot Props
-
-- \`theme\` - объект темы оформления
-- \`value\` - уникальное значение элемента
-- \`isDisabled\` - отключить элемент
-- \`class\` - дополнительные CSS классы
-
-### RadioGroup.Radio Props
-
-- \`theme\` - объект темы оформления
-- \`class\` - дополнительные CSS классы
-
-### Events
-
-- \`@change\` - событие изменения выбранного значения
-        `
-      }
-    }
-  },
-  args: {
-    theme: RadioGroupTheme,
-    name: 'radioGroup',
-    orientation: 'horizontal',
-  },
+  subcomponents: { RadioGroupItemRoot, Radio },
+  args: { name: 'radioGroup' },
   argTypes: {
-    theme: {
-      control: 'object',
-      description: 'Тема оформления'
-    },
-    name: {
-      control: 'text',
-      description: 'Имя группы радио-кнопок'
-    },
-    orientation: {
-      control: 'select',
-      options: ['horizontal', 'vertical'],
-      description: 'Ориентация группы'
-    },
-    isDisabled: {
-      control: 'boolean',
-      description: 'Отключить всю группу'
-    },
-    value: {
-      control: 'text',
-      description: 'Текущее выбранное значение (контролируемый режим)'
-    },
-    defaultValue: {
-      control: 'text',
-      description: 'Начальное значение (неконтролируемый режим)'
-    }
-  }
+    theme: { control: 'object', description: 'Тема оформления' },
+    name: { control: 'text', description: 'Имя группы радио-кнопок' },
+    orientation: { control: 'select', options: ['horizontal', 'vertical'], description: 'Ориентация группы' },
+    isDisabled: { control: 'boolean', description: 'Отключить всю группу' },
+    value: { control: 'text', description: 'Выбранное значение, которое хранит родитель' },
+    defaultValue: { control: 'text', description: 'Значение при первом показе' },
+  },
 } satisfies Meta<typeof RadioGroup>
 
 export default meta
 
-type Story = StoryObj<typeof meta>
+type Story = StoryObj
 
 export const Default: Story = {
+  args: { orientation: 'horizontal' },
   render: (args) => ({
-    components: { RadioGroup, RadioGroupItemRoot, RadioGroupRadio, Label, Text },
+    components: { RadioGroup, RadioGroupItemRoot, Radio, Label },
     setup() {
-      const selectedValue = ref(DefaultRadioValues[0].name.toLowerCase())
-      return {
-        args,
-        selectedValue,
-        DefaultRadioValues,
-        RadioGroupItemRootTheme,
-        RadioPrimaryTheme,
-        LabelTheme,
-        TextPrimaryTheme,
-        TextSecondaryLightTheme,
-      }
+      const selected = ref('left')
+      const handleChange = (value: string) => { selected.value = value }
+
+      return { args, selected, handleChange, RadioGroupTheme, RadioGroupItemRootTheme, RadioPrimaryTheme, LabelTheme }
     },
     template: `
-      <RadioGroup
-        v-bind="args"
-        v-model="selectedValue"
-      >
-        <RadioGroupItemRoot
-          v-for="item in DefaultRadioValues"
-          :key="item.name"
-          :value="item.name.toLowerCase()"
-          :theme="RadioGroupItemRootTheme"
-        >
-          <Label
-            textPlacement="right"
-            :theme="LabelTheme"
-          >
-            <template #text>
-              <Text size="l" :theme="TextPrimaryTheme">
-                {{ item.name }}
-              </Text>
-            </template>
-            <template #description>
-              <Text size="s" :theme="TextSecondaryLightTheme">
-                {{ item.description }}
-              </Text>
-            </template>
-            <template #default>
-              <RadioGroupRadio :theme="RadioPrimaryTheme" />
-            </template>
+      <RadioGroup :theme="RadioGroupTheme" v-bind="args" :value="selected" @change="handleChange">
+        <RadioGroupItemRoot :theme="RadioGroupItemRootTheme" value="left">
+          <Label :theme="LabelTheme" textPlacement="right" text="Слева">
+            <Radio :theme="RadioPrimaryTheme" />
+          </Label>
+        </RadioGroupItemRoot>
+        <RadioGroupItemRoot :theme="RadioGroupItemRootTheme" value="right">
+          <Label :theme="LabelTheme" textPlacement="right" text="Справа">
+            <Radio :theme="RadioPrimaryTheme" />
           </Label>
         </RadioGroupItemRoot>
       </RadioGroup>
-    `
+    `,
   }),
   parameters: {
-    docs: {
-      description: {
-        story: 'Базовый пример RadioGroup с горизонтальной ориентацией.'
-      }
-    }
-  }
+    docs: { description: { story: 'Выбранное значение хранит родитель.' } },
+  },
 }
 
 export const Uncontrolled: Story = {
   render: (args) => ({
-    components: { RadioGroup, RadioGroupItemRoot, RadioGroupRadio, Label, Text },
+    components: { RadioGroup, RadioGroupItemRoot, Radio, Label },
     setup() {
-      return {
-        args,
-        DefaultRadioValues,
-        RadioGroupItemRootTheme,
-        RadioPrimaryTheme,
-        LabelTheme,
-        TextPrimaryTheme,
-        TextSecondaryLightTheme,
-      }
+      return { args, RadioGroupTheme, RadioGroupItemRootTheme, RadioPrimaryTheme, LabelTheme }
     },
     template: `
-      <RadioGroup
-        v-bind="args"
-        :defaultValue="DefaultRadioValues[0].name.toLowerCase()"
-      >
-        <RadioGroupItemRoot
-          v-for="item in DefaultRadioValues"
-          :key="item.name"
-          :value="item.name.toLowerCase()"
-          :theme="RadioGroupItemRootTheme"
-        >
-          <Label
-            textPlacement="right"
-            :theme="LabelTheme"
-          >
-            <template #text>
-              <Text size="l" :theme="TextPrimaryTheme">
-                {{ item.name }}
-              </Text>
-            </template>
-            <template #description>
-              <Text size="s" :theme="TextSecondaryLightTheme">
-                {{ item.description }}
-              </Text>
-            </template>
-            <template #default>
-              <RadioGroupRadio :theme="RadioPrimaryTheme" />
-            </template>
+      <RadioGroup :theme="RadioGroupTheme" v-bind="args" defaultValue="left">
+        <RadioGroupItemRoot :theme="RadioGroupItemRootTheme" value="left">
+          <Label :theme="LabelTheme" textPlacement="right" text="Слева">
+            <Radio :theme="RadioPrimaryTheme" />
+          </Label>
+        </RadioGroupItemRoot>
+        <RadioGroupItemRoot :theme="RadioGroupItemRootTheme" value="right">
+          <Label :theme="LabelTheme" textPlacement="right" text="Справа">
+            <Radio :theme="RadioPrimaryTheme" />
           </Label>
         </RadioGroupItemRoot>
       </RadioGroup>
-    `
+    `,
   }),
   parameters: {
-    docs: {
-      description: {
-        story: 'Неконтролируемый RadioGroup с начальным значением.'
-      }
-    }
-  }
+    docs: { description: { story: 'Значение хранят сами поля, начальное задаёт `defaultValue`.' } },
+  },
 }
 
 export const Vertical: Story = {
-  args: {
-    orientation: 'vertical',
-  },
+  args: { orientation: 'vertical' },
   render: (args) => ({
-    components: { RadioGroup, RadioGroupItemRoot, RadioGroupRadio, Label, Text },
+    components: { RadioGroup, RadioGroupItemRoot, Radio, Label },
     setup() {
-      const selectedValue = ref(DefaultRadioValues[0].name.toLowerCase())
-      return {
-        args,
-        selectedValue,
-        DefaultRadioValues,
-        RadioGroupItemRootTheme,
-        RadioPrimaryTheme,
-        LabelTheme,
-        TextPrimaryTheme,
-        TextSecondaryLightTheme,
-      }
+      const selected = ref('left')
+      const handleChange = (value: string) => { selected.value = value }
+
+      return { args, selected, handleChange, RadioGroupTheme, RadioGroupItemRootTheme, RadioPrimaryTheme, LabelTheme }
     },
     template: `
-      <RadioGroup
-        v-bind="args"
-        v-model="selectedValue"
-      >
-        <RadioGroupItemRoot
-          v-for="item in DefaultRadioValues"
-          :key="item.name"
-          :value="item.name.toLowerCase()"
-          :theme="RadioGroupItemRootTheme"
-        >
-          <Label
-            textPlacement="right"
-            :theme="LabelTheme"
-          >
-            <template #text>
-              <Text size="l" :theme="TextPrimaryTheme">
-                {{ item.name }}
-              </Text>
-            </template>
-            <template #description>
-              <Text size="s" :theme="TextSecondaryLightTheme">
-                {{ item.description }}
-              </Text>
-            </template>
-            <template #default>
-              <RadioGroupRadio :theme="RadioPrimaryTheme" />
-            </template>
+      <RadioGroup :theme="RadioGroupTheme" v-bind="args" :value="selected" @change="handleChange">
+        <RadioGroupItemRoot :theme="RadioGroupItemRootTheme" value="left">
+          <Label :theme="LabelTheme" textPlacement="right" text="Слева">
+            <Radio :theme="RadioPrimaryTheme" />
+          </Label>
+        </RadioGroupItemRoot>
+        <RadioGroupItemRoot :theme="RadioGroupItemRootTheme" value="right">
+          <Label :theme="LabelTheme" textPlacement="right" text="Справа">
+            <Radio :theme="RadioPrimaryTheme" />
           </Label>
         </RadioGroupItemRoot>
       </RadioGroup>
-    `
+    `,
   }),
   parameters: {
-    docs: {
-      description: {
-        story: 'RadioGroup с вертикальной ориентацией.'
-      }
-    }
-  }
+    docs: { description: { story: 'Вертикальная группа.' } },
+  },
 }

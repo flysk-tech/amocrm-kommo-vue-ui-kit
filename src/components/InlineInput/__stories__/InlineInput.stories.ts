@@ -23,66 +23,16 @@ const themeMap = {
   InlineInputPrimaryFocusedTheme: FixedWidthInlineInputPrimaryFocusedTheme,
 }
 
+/**
+ * Поле для правки значения прямо на месте, например заголовка. `v-model` хранит текст.
+ * Тема: `InlineInputPrimaryTheme` (без рамки) или `InlineInputPrimaryFocusedTheme` (с рамкой).
+ * `after` выводит текст справа, `isInvalid` и `invalidDescription` показывают ошибку.
+ *
+ * Импорт: `import { InlineInput, InlineInputPrimaryTheme } from '@flysk-tech/amocrm-kommo-vue-ui-kit'`
+ */
 const meta = {
   title: 'Components/InlineInput',
   component: InlineInput,
-  parameters: {
-    docs: {
-      description: {
-        component: `
-Компонент InlineInput для инлайнового редактирования текста.
-
-## Возможности
-
-- **Две темы**: Primary (без рамки) и PrimaryFocused (с рамкой)
-- **Состояния**: обычное, ошибка, отключено
-- **Описание ошибки**: invalidDescription с всплывающей подсказкой
-- **Иконки**: поддержка слота after для добавления иконок
-- **Кастомизация**: полная настройка через CSS переменные
-
-## Применение
-
-- Редактирование заголовков
-- Инлайновое изменение значений
-- Быстрое редактирование в таблицах
-
-## Импорт
-
-\`\`\`typescript
-import {
-  InlineInput,
-  InlineInputPrimaryTheme,
-  InlineInputPrimaryFocusedTheme
-} from '@flysk-tech/amocrm-kommo-vue-ui-kit'
-\`\`\`
-
-## API
-
-### Props
-
-- \`theme\` - объект темы оформления (обязательный)
-- \`isInvalid\` - отображать ошибку
-- \`isDisabled\` - отключить поле
-- \`invalidDescription\` - текст описания ошибки
-- \`after\` - контент после инпута (иконки)
-- \`class\` - дополнительные CSS классы
-- \`v-model\` - двустороннее связывание значения (через v-bind="$attrs")
-
-### Events
-
-- \`@input\` - событие ввода текста (через v-bind="$attrs")
-- \`@change\` - событие изменения (через v-bind="$attrs")
-
-### Slots
-
-- \`after\` - контент после инпута (иконки)
-        `
-      }
-    }
-  },
-  args: {
-    theme: FixedWidthInlineInputPrimaryTheme,
-  },
   argTypes: {
     theme: {
       control: 'select',
@@ -107,17 +57,17 @@ import {
 
 export default meta
 
-type Story = StoryObj<typeof meta>
+type Story = StoryObj
 
 export const Default: Story = {
   render: (args) => ({
     components: { InlineInput },
     setup() {
       const text = ref('')
-      return { args, text }
+      return { args, text, InlineInputPrimaryTheme }
     },
     template: `
-      <InlineInput v-bind="args" v-model="text" placeholder="Placeholder" />
+      <InlineInput :theme="InlineInputPrimaryTheme" v-bind="args" v-model="text" placeholder="Placeholder" />
     `
   }),
   parameters: {
@@ -133,18 +83,19 @@ export const States: Story = {
   render: (args) => ({
     components: { InlineInput },
     setup() {
-      return { args }
+      return { args, InlineInputPrimaryTheme }
     },
     template: `
       <div style="width: 100%; display: flex; flex-direction: column; gap: 10px;">
-        <InlineInput v-bind="args" placeholder="Idle" />
+        <InlineInput :theme="InlineInputPrimaryTheme" v-bind="args" placeholder="Idle" />
         <InlineInput
+          :theme="InlineInputPrimaryTheme"
           v-bind="args"
           :isInvalid="true"
           invalidDescription="Обязательное поле"
           placeholder="isInvalid"
         />
-        <InlineInput v-bind="args" :isDisabled="true" placeholder="isDisabled" />
+        <InlineInput :theme="InlineInputPrimaryTheme" v-bind="args" :isDisabled="true" placeholder="isDisabled" />
       </div>
     `
   }),
@@ -166,10 +117,10 @@ export const Invalid: Story = {
     components: { InlineInput },
     setup() {
       const text = ref('')
-      return { args, text }
+      return { args, text, InlineInputPrimaryTheme }
     },
     template: `
-      <InlineInput v-bind="args" v-model="text" placeholder="Placeholder" />
+      <InlineInput :theme="InlineInputPrimaryTheme" v-bind="args" v-model="text" placeholder="Placeholder" />
     `
   }),
   parameters: {
