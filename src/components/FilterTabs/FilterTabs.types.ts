@@ -16,8 +16,12 @@ export interface FilterTabsContextProps {
 }
 
 export interface FilterTabsProps {
+  /** Object with CSS theme properties. */
   theme: FilterTabsThemeType
+  /** Layout of the tabs, `'horizontal'` by default. */
   orientation?: FilterTabsOrientation
+  /** Allows several active tabs at once. */
   isMultiSelect?: boolean
+  /** Disables all tabs. */
   isDisabled?: boolean
 }

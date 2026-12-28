@@ -57,6 +57,7 @@ onMounted(() => {
 })
 
 defineExpose({
+  /** `VisuallyHiddenInput` instance that holds the native checkbox. */
   inputRef,
 })
 </script>

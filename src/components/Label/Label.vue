@@ -29,6 +29,15 @@ import styles from './Label.module.scss'
 
 type Props = LabelProps
 
+defineSlots<{
+  /** The control being labelled. */
+  default?: () => unknown
+  /** Label text, replaces the `text` prop. */
+  text?: () => unknown
+  /** Text under the label, replaces the `description` prop. */
+  description?: () => unknown
+}>()
+
 const props = withDefaults(defineProps<Props>(), {
   textPlacement: 'top',
   isCentered: false,
@@ -45,6 +54,7 @@ const textPlacementMap = {
 const textPlacementClass = computed(() => textPlacementMap[props.textPlacement])
 
 defineExpose({
+  /** Native `<label>` element. */
   labelRef,
 })
 </script>

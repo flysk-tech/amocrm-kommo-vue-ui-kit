@@ -28,11 +28,18 @@ const props = withDefaults(defineProps<Props>(), {
 })
 
 const emit = defineEmits<{
+  /** The selection is changed: all selected items. Also emitted when selected values disappear from `items`. */
   (e: 'change', items: MultiSelectItem[]): void
+  /** The list asks to open or close. */
   (e: 'openChange', open: boolean): void
 }>()
 
 const multiSelectRef = ref<HTMLDivElement | null>(null)
+
+defineSlots<{
+  /** `MultiSelectCombobox` or `MultiSelectTrigger`, then `MultiSelectList`. */
+  default?: () => unknown
+}>()
 const internalIsOpened = ref(props.isDefaultOpen ?? false)
 const internalHoveredValue = ref<string | number | null>(null)
 const searchQuery = ref('')
@@ -241,6 +248,7 @@ const context = reactive({
 provideMultiSelectContext(context as any)
 
 defineExpose({
+  /** Root element of the select. */
   multiSelectRef,
 })
 </script>

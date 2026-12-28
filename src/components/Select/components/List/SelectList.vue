@@ -29,7 +29,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, watch, useSlots } from 'vue'
+import { ref, computed, watch, useSlots, type VNode } from 'vue'
 import BaseList from '@/components/List/List.vue'
 import type { ListThemeType } from '@/components/List'
 import { useSelectContext } from '../../Select.context'
@@ -38,9 +38,17 @@ import type { SelectItem } from '../../Select.types'
 
 const DISPLAY_NAME = 'Select.List'
 
+defineSlots<{
+  /** `SelectItem` components. */
+  default?: () => VNode[]
+}>()
+
 const props = defineProps<{
+  /** Object with CSS theme properties, `SelectListTheme`. */
   theme: ListThemeType
+  /** CSS class of the list. */
   class?: string
+  /** Element to teleport the list into; rendered in place without it. */
   container?: Element | DocumentFragment | null
 }>()
 
@@ -114,6 +122,12 @@ watch(
 )
 
 defineExpose({
+  /** `List` instance. */
   listRef,
 })
+</script>
+
+<script lang="ts">
+/** Dropdown of `Select`; closes on Escape and on a click outside. */
+export default {}
 </script>

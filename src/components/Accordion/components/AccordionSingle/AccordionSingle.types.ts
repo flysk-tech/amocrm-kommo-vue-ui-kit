@@ -7,7 +7,7 @@ export interface AccordionSingleProps extends BaseAccordionProps {
    */
   isCollapsible?: boolean
   /**
-   * Opened item.
+   * Opened item when the parent stores it; update it in `@change`.
    */
   value?: string
   /**

@@ -14,11 +14,17 @@ export interface ItemRootProps {
    */
   isReadonly?: boolean
   // Common input attributes
+  /** Value of the option. */
   value?: string | number
+  /** `id` of the input. */
   id?: string
+  /** CSS class of the radio. */
   class?: string
+  /** `input` handler of the radio. */
   onInput?: any
+  /** `focus` handler of the radio. */
   onFocus?: any
+  /** `blur` handler of the radio. */
   onBlur?: any
 }
 

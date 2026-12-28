@@ -3,7 +3,7 @@ import type { BaseAccordionProps } from '../../Accordion.types'
 
 export interface AccordionMultipleProps extends BaseAccordionProps {
   /**
-   * Opened item.
+   * Opened items when the parent stores them; update them in `@change`.
    */
   value?: string[]
   /**

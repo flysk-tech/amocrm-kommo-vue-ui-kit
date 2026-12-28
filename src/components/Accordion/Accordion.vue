@@ -28,11 +28,17 @@ import { DISPLAY_NAME } from './Accordion.context'
 
 defineProps<AccordionProps>()
 
+defineSlots<{
+  /** `Accordion.Item` components. */
+  default?: () => unknown
+}>()
+
 const accordionRef = ref<
   InstanceType<typeof AccordionSingle | typeof AccordionMultiple> | null
 >(null)
 
 defineExpose({
+  /** Instance of the inner single or multiple accordion. */
   accordionRef,
 })
 </script>

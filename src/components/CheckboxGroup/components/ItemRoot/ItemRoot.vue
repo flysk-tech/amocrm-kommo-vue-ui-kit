@@ -22,6 +22,11 @@ import styles from './ItemRoot.module.scss'
 
 const props = defineProps<ItemRootProps>()
 
+defineSlots<{
+  /** `Label` with the checkbox of this item. */
+  default?: () => unknown
+}>()
+
 const groupContext = useCheckboxGroupContext(DISPLAY_NAME)
 const groupIsDisabled = computed(() => groupContext.isDisabled)
 
@@ -34,4 +39,9 @@ const contextValue = computed(() => {
 })
 
 provideCheckboxItemRootContext(contextValue.value)
+</script>
+
+<script lang="ts">
+/** Wrapper of one checkbox inside `CheckboxGroup`; registers its `name` in the group state. */
+export default {}
 </script>

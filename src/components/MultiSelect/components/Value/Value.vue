@@ -15,11 +15,21 @@ import styles from './Value.module.scss'
 
 const DISPLAY_NAME = 'MultiSelect.Value'
 
+defineSlots<{
+  /** Custom content instead of the generated text. */
+  default?: () => unknown
+}>()
+
 const props = withDefaults(defineProps<{
+  /** Text shown while nothing is selected. */
   placeholder?: string
+  /** Show the number of selected items or their names. */
   displayMode?: 'count' | 'names'
+  /** In `names` mode, how many names are shown before `+N`. */
   maxDisplayItems?: number
+  /** Text of `count` mode, `{n}` is replaced with the number. */
   countTemplate?: string
+  /** CSS class. Declared but not applied. */
   class?: string
 }>(), {
   placeholder: '',
@@ -55,6 +65,12 @@ const displayText = computed(() => {
 })
 
 defineExpose({
+  /** `SelectOption` instance. */
   optionRef,
 })
+</script>
+
+<script lang="ts">
+/** Summary of the selection inside `MultiSelectTrigger`. */
+export default {}
 </script>

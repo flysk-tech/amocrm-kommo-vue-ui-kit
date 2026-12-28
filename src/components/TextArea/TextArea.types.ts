@@ -15,12 +15,12 @@ export interface TextAreaProps {
    */
   invalidDescription?: string
   /**
-   * Automatically adjust the field size.
+   * Fit the height to the text on every change of the value.
    * @default false
    */
   isAutosized?: boolean
   /**
-   * Maximum field height.
+   * Maximum field height in pixels.
    */
   maxHeight?: number
   /**

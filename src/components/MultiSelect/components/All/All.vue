@@ -29,7 +29,9 @@ import styles from '../Item/Item.module.scss'
 const DISPLAY_NAME = 'MultiSelect.All'
 
 const props = withDefaults(defineProps<{
+  /** Object with CSS theme properties, `MultiSelectItemTheme`. */
   theme: MultiSelectItemThemeType
+  /** Text of the item. */
   label?: string
 }>(), {
   label: 'Выбрать всё',
@@ -54,4 +56,9 @@ const handleClick = (e: MouseEvent) => {
   e.preventDefault()
   multiSelectContext.onToggleAll()
 }
+</script>
+
+<script lang="ts">
+/** "Select all" item at the top of `MultiSelectList`; hidden while a search query is entered. */
+export default {}
 </script>

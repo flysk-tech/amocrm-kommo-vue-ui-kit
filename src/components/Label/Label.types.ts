@@ -27,6 +27,7 @@ export interface LabelProps {
   textPlacement?: LabelPlacementType
   /**
    * Align the control with the text in the center.
+   * @default false
    */
   isCentered?: boolean
 }

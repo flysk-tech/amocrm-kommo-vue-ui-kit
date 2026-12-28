@@ -26,6 +26,11 @@ import styles from './Text.module.scss'
 
 type Props = TextProps & {}
 
+defineSlots<{
+  /** The text. */
+  default?: () => unknown
+}>()
+
 const props = withDefaults(defineProps<Props>(), {
   isEllipsis: false,
   maxRows: 1,

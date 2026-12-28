@@ -29,10 +29,16 @@ const props = withDefaults(defineProps<Props>(), {
 })
 
 const emit = defineEmits<{
+  /** Another radio button is selected: its value. */
   (e: 'change', value: string): void
 }>()
 
 const radiogroupRef = ref<HTMLDivElement | null>(null)
+
+defineSlots<{
+  /** `ItemRoot` components, one per option. */
+  default?: () => unknown
+}>()
 
 const handleChange = (event: Event) => {
   const target = event.target as HTMLInputElement
@@ -51,6 +57,7 @@ const context = reactive({
 provideRadioGroupContext(context as any)
 
 defineExpose({
+  /** Root element of the group. */
   radiogroupRef,
 })
 </script>

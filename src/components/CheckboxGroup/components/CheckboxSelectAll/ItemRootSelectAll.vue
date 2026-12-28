@@ -25,6 +25,11 @@ import styles from '../ItemRoot/ItemRoot.module.scss'
 
 const props = defineProps<ItemRootSelectAllProps>()
 
+defineSlots<{
+  /** `Label` with `CheckboxSelectAll`. */
+  default?: () => unknown
+}>()
+
 const groupContext = useCheckboxGroupContext(DISPLAY_NAME)
 const groupIsDisabled = computed(() => groupContext.isDisabled)
 
@@ -37,4 +42,9 @@ const contextValue = computed(() => {
 })
 
 provideCheckboxItemRootSelectAllContext(contextValue.value)
+</script>
+
+<script lang="ts">
+/** Wrapper of the "select all" checkbox inside `CheckboxGroup`. */
+export default {}
 </script>

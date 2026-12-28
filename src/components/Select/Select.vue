@@ -27,11 +27,18 @@ type Props = SelectProps
 const props = defineProps<Props>()
 
 const emit = defineEmits<{
+  /** An item is chosen. */
   (e: 'change', item: SelectItem): void
+  /** The trigger or the list asks to open or close; not emitted when an item is chosen. */
   (e: 'openChange', open: boolean): void
 }>()
 
 const selectRef = ref<HTMLDivElement | null>(null)
+
+defineSlots<{
+  /** `SelectTrigger` and `SelectList`. */
+  default?: () => unknown
+}>()
 const internalIsOpened = ref(props.isDefaultOpen ?? false)
 const internalHoveredIndex = ref(BASE_HOVER_INDEX)
 const internalDefaultValue = ref<SelectItem | undefined>(props.defaultValue)
@@ -90,6 +97,7 @@ const context = reactive({
 provideSelectContext(context as any)
 
 defineExpose({
+  /** Root element of the select. */
   selectRef,
 })
 </script>

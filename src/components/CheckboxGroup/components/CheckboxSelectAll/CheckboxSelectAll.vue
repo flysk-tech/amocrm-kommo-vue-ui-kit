@@ -59,6 +59,12 @@ const propsBasedOnInternalState = computed(() => {
 })
 
 defineExpose({
+  /** Inner `Checkbox` instance. */
   checkboxRef,
 })
+</script>
+
+<script lang="ts">
+/** The "select all" checkbox, placed inside `ItemRootSelectAll`. Its checked and indeterminate states follow the group, so only `theme` is needed. */
+export default {}
 </script>

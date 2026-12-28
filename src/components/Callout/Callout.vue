@@ -42,12 +42,20 @@ const props = withDefaults(defineProps<Props>(), {
 
 const calloutRef = ref<HTMLDivElement | null>(null)
 
+defineSlots<{
+  /** Message text. */
+  default?: () => unknown
+  /** Button or link shown next to the message. */
+  action?: () => unknown
+}>()
+
 const themeStyles = computed(() => {
   const { Icon, ...cssVars } = props.theme
   return cssVars
 })
 
 defineExpose({
+  /** Root element of the callout. */
   calloutRef,
 })
 </script>

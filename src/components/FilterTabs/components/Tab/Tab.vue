@@ -27,6 +27,11 @@ import styles from './Tab.module.scss'
 
 const DISPLAY_NAME = 'FilterTabs.Tab'
 
+defineSlots<{
+  /** Tab label. */
+  default?: () => unknown
+}>()
+
 type Props = TabProps & {
   class?: string
 }
@@ -52,6 +57,12 @@ const handleChange = () => {
 }
 
 defineExpose({
+  /** Native button element. */
   buttonRef,
 })
+</script>
+
+<script lang="ts">
+/** Button of one filter tab, placed inside `ItemRoot`. */
+export default {}
 </script>

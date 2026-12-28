@@ -62,6 +62,12 @@ const propsBasedOnType = computed(() => {
 })
 
 defineExpose({
+  /** `VisuallyHiddenInput` instance that holds the native radio. */
   inputRef,
 })
+</script>
+
+<script lang="ts">
+/** Radio button placed inside `ItemRoot`; name, value and checked state come from the group, so only `theme` is needed. */
+export default {}
 </script>

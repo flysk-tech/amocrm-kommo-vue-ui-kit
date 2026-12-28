@@ -32,3 +32,8 @@ const isActive = computed(() => context.activeValue.value === props.value)
 
 onBeforeUnmount(context.registerTrigger(() => props.value))
 </script>
+
+<script lang="ts">
+/** One tab inside `TabsList`. */
+export default {}
+</script>

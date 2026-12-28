@@ -24,20 +24,21 @@ export interface InputProps {
    */
   isInvalid?: boolean
   /**
-   * Adds an icon on the right.
+   * Text shown inside the field on the right; the `after` slot replaces it.
    */
   after?: string
   /**
-   * Error message
+   * Error message, shown when `isInvalid` is set.
    */
   invalidDescription?: string
   /**
-   * Error message placement
+   * Error message placement.
+   * @default 'bottom'
    */
   invalidDescriptionPlacement?: InputInvalidDescriptionPlacement
   /**
    * Object with CSS properties of the theme.
-   * Optional - if not provided, global CSS variables will be used.
+   * `InputLightTheme` is used when not provided.
    */
   theme?: InputTheme
 }

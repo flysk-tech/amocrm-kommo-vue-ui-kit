@@ -17,9 +17,17 @@ import Option from '../Option/Option.vue'
 
 const DISPLAY_NAME = 'Select.Value'
 
+defineSlots<{
+  /** Custom content instead of the selected option or the placeholder. */
+  default?: () => unknown
+}>()
+
 const props = withDefaults(defineProps<{
+  /** Text shown while nothing is selected. */
   placeholder?: string
+  /** CSS class of the text. */
   class?: string
+  /** `name` of the hidden input that holds the selected value, for forms. */
   name?: string
 }>(), {
   placeholder: '',
@@ -33,6 +41,12 @@ const shouldShowPlaceholder = computed(() => !selectContext.value)
 const optionRef = ref<InstanceType<typeof Option> | null>(null)
 
 defineExpose({
+  /** `SelectOption` instance. */
   optionRef,
 })
+</script>
+
+<script lang="ts">
+/** Selected option inside `SelectTrigger`. */
+export default {}
 </script>

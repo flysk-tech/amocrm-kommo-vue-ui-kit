@@ -14,7 +14,7 @@ export interface ItemProps {
    */
   title: string
   /**
-   * Content to the left of the title.
+   * Component rendered to the left of the title.
    */
   before?: any
 }

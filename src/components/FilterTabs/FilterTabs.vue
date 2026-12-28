@@ -28,10 +28,16 @@ const props = withDefaults(defineProps<Props>(), {
 })
 
 const emit = defineEmits<{
+  /** A tab is clicked: names of the active tabs and the clicked name (`undefined` for reset). */
   (e: 'change', updatedValues: string[], trigger?: string): void
 }>()
 
 const filterTabsRef = ref<HTMLDivElement | null>(null)
+
+defineSlots<{
+  /** `ItemRoot` components, one per tab. */
+  default?: () => unknown
+}>()
 const state = ref<string[]>([])
 
 const handleManageState = (name?: string) => {
@@ -89,6 +95,7 @@ watchEffect(() => {
 provideFilterTabsContext(context as any)
 
 defineExpose({
+  /** Root element of the tabs. */
   filterTabsRef,
 })
 </script>

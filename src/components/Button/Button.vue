@@ -78,7 +78,12 @@ defineSlots<{
 const { shouldShowInvalidAnimation, showInvalidAnimation } = useShowInvalidAnimation()
 const { shouldShowSuccessfulState, showSuccessfulState } = useShowSuccessfulState()
 
-defineExpose({ showInvalidAnimation, showSuccessfulState })
+defineExpose({
+  /** Shakes the button for 400 ms, then calls the optional `onAnimationEnd` callback. */
+  showInvalidAnimation,
+  /** Shows the success state for 1.5 s, then calls the optional `onAnimationEnd` callback. */
+  showSuccessfulState,
+})
 
 // The success state wins over loading; without its own text it keeps the label visible
 const isContentHidden = computed(() =>

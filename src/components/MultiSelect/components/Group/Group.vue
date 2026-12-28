@@ -31,23 +31,30 @@
 </template>
 
 <script setup lang="ts">
-import { computed, useSlots } from 'vue'
+import { computed, useSlots, type VNode } from 'vue'
 import Checkbox from '@/components/Checkbox/Checkbox.vue'
 import { CheckboxLightTheme } from '@/components/Checkbox/Checkbox.themes'
 import { useMultiSelectContext } from '../../MultiSelect.context'
 import type { MultiSelectGroup as MultiSelectGroupType } from '../../MultiSelect.types'
 import type { CheckedStyleType } from '@/components/Checkbox/Checkbox.types'
 import styles from './Group.module.scss'
+import type { MultiSelectGroupThemeType } from './Group.themes'
 
 const DISPLAY_NAME = 'MultiSelect.Group'
 
+defineSlots<{
+  /** `MultiSelectItem` components of the group. */
+  default?: () => VNode[]
+}>()
+
 const COLOR_PATTERN = /^(#[\da-f]{3,8}|rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*(0|1|0?\.\d+))?\s*\)|hsla?\(\s*\d{1,3}\s*,\s*\d{1,3}%\s*,\s*\d{1,3}%\s*(,\s*(0|1|0?\.\d+))?\s*\)|[a-z]{3,20})$/i
 
-import type { MultiSelectGroupThemeType } from './Group.themes'
-
 const props = withDefaults(defineProps<{
+  /** Group, `{ id, label, color? }`; items refer to `id` in their `group` field. */
   group: MultiSelectGroupType
+  /** Object with CSS theme properties, `MultiSelectGroupTheme`. */
   theme: MultiSelectGroupThemeType
+  /** Text of an empty group. */
   emptyText?: string
 }>(), {
   emptyText: 'Нет элементов',
@@ -98,4 +105,9 @@ const handleHeaderClick = () => {
     multiSelectContext.onToggleGroup(props.group.id)
   }
 }
+</script>
+
+<script lang="ts">
+/** Group with a header inside `MultiSelectList`; hidden when the search matches none of its items. */
+export default {}
 </script>

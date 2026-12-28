@@ -42,11 +42,14 @@ import type { TextAreaProps } from './TextArea.types'
 import styles from './TextArea.module.scss'
 
 type Props = TextAreaProps & {
+  /** Text of the field (`v-model`). Attributes such as `rows` and `placeholder` go to the `<textarea>`. */
   modelValue?: string | number
 }
 
 interface Emits {
+  /** The text is changed, for `v-model`. */
   (e: 'update:modelValue', value: string): void
+  /** The height was recalculated because of `isAutosized`. */
   (e: 'autosize'): void
 }
 
@@ -103,6 +106,7 @@ watch(
 )
 
 defineExpose({
+  /** Native `<textarea>` element. */
   textareaRef,
 })
 </script>

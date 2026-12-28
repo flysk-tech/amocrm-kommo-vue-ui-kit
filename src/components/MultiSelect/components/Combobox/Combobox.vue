@@ -40,9 +40,17 @@ import styles from './Combobox.module.scss'
 
 const DISPLAY_NAME = 'MultiSelect.Combobox'
 
+defineSlots<{
+  /** Replaces the arrow. */
+  after?: () => unknown
+}>()
+
 const props = withDefaults(defineProps<{
+  /** `MultiSelectComboboxTheme` or the borderless `MultiSelectComboboxInlineTheme`. */
   theme: MultiSelectComboboxThemeType
+  /** Placeholder of the input. */
   placeholder?: string
+  /** Groups, to show a group name instead of item names when whole groups are selected. */
   groups?: MultiSelectGroup[]
 }>(), {
   placeholder: 'Поиск...',
@@ -120,5 +128,13 @@ watch(() => multiSelectContext.isOpened, (opened) => {
   }
 })
 
-defineExpose({ inputRef })
+defineExpose({
+  /** Native input element. */
+  inputRef,
+})
+</script>
+
+<script lang="ts">
+/** Trigger with a search field: opens the list on focus, filters items while typing and shows the selection when closed. */
+export default {}
 </script>

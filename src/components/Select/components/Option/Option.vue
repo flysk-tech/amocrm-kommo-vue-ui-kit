@@ -13,6 +13,7 @@ import { TextPrimaryTheme, type TextTheme } from '@/components/Text'
 import styles from './Option.module.scss'
 
 const props = defineProps<{
+  /** CSS class of the wrapper. */
   class?: string
 }>()
 
@@ -23,7 +24,18 @@ const OptionTextTheme: TextTheme = {
 
 const optionRef = ref<HTMLSpanElement | null>(null)
 
+defineSlots<{
+  /** Option text. */
+  default?: () => unknown
+}>()
+
 defineExpose({
+  /** Wrapper element. */
   optionRef,
 })
+</script>
+
+<script lang="ts">
+/** Single-line text with an ellipsis for custom content of `SelectItem`, exported as `SelectOption`. */
+export default {}
 </script>

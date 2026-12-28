@@ -6,7 +6,7 @@ export interface ListProps {
    */
   theme: ListThemeType
   /**
-   * Flag indicates whether the component is in the open state.
+   * The list is rendered only when `true`.
    */
   isOpened?: boolean
   /**
