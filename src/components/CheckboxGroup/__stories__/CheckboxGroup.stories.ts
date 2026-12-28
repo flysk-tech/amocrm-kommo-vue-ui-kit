@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/vue3'
 import CheckboxGroup from '../CheckboxGroup.vue'
 import CheckboxGroupItemRoot from '../components/ItemRoot/ItemRoot.vue'
 import ItemRootSelectAll from '../components/CheckboxSelectAll/ItemRootSelectAll.vue'
-import Checkbox from '../components/Checkbox/Checkbox.vue'
+import CheckboxGroupCheckbox from '../components/Checkbox/Checkbox.vue'
 import CheckboxSelectAll from '../components/CheckboxSelectAll/CheckboxSelectAll.vue'
 import Label from '@/components/Label/Label.vue'
 import { LabelTheme } from '@/components/Label/Label.themes'
@@ -15,18 +15,17 @@ import { CheckboxGroupTheme, CheckboxGroupItemRootTheme } from '../index'
  *
  * - `CheckboxGroup` хранит состояние и сообщает о нём в `onChange(values, changed)`;
  * - `ItemRootSelectAll` > `Label` > `CheckboxSelectAll` для «Выбрать все»;
- * - `CheckboxGroupItemRoot` (`name`, `value`) > `Label` > флажок группы для каждого пункта.
+ * - `CheckboxGroupItemRoot` (`name`, `value`) > `Label` > `CheckboxGroupCheckbox` для каждого пункта.
  *
  * Состояние хранит сама группа, начальные отметки задаёт `isDefaultChecked` у пункта.
- * Флажок группы из примеров (`components/Checkbox`) пока не экспортируется из пакета:
- * `Checkbox` из корня пакета с состоянием группы не связан.
+ * `Checkbox` из корня пакета с состоянием группы не связан, внутри группы он не подходит.
  *
- * Импорт: `import { CheckboxGroup, CheckboxGroupItemRoot, ItemRootSelectAll, CheckboxSelectAll, CheckboxGroupTheme, CheckboxGroupItemRootTheme } from '@flysk-tech/amocrm-kommo-vue-ui-kit'`
+ * Импорт: `import { CheckboxGroup, CheckboxGroupItemRoot, CheckboxGroupCheckbox, ItemRootSelectAll, CheckboxSelectAll, CheckboxGroupTheme, CheckboxGroupItemRootTheme, CheckboxLightTheme, Label, LabelTheme } from '@flysk-tech/amocrm-kommo-vue-ui-kit'`
  */
 const meta = {
   title: 'Components/CheckboxGroup',
   component: CheckboxGroup,
-  subcomponents: { CheckboxGroupItemRoot, Checkbox, ItemRootSelectAll, CheckboxSelectAll },
+  subcomponents: { CheckboxGroupItemRoot, CheckboxGroupCheckbox, ItemRootSelectAll, CheckboxSelectAll },
   argTypes: {
     theme: { control: 'object', description: 'Тема оформления' },
     orientation: { control: 'select', options: ['horizontal', 'vertical'], description: 'Ориентация группы' },
@@ -42,7 +41,7 @@ type Story = StoryObj
 export const Default: Story = {
   args: { orientation: 'horizontal' },
   render: (args) => ({
-    components: { CheckboxGroup, CheckboxGroupItemRoot, ItemRootSelectAll, Checkbox, CheckboxSelectAll, Label },
+    components: { CheckboxGroup, CheckboxGroupItemRoot, ItemRootSelectAll, CheckboxGroupCheckbox, CheckboxSelectAll, Label },
     setup() {
       const handleChange = (values: unknown, changed: unknown) => console.log(values, changed)
 
@@ -57,12 +56,12 @@ export const Default: Story = {
         </ItemRootSelectAll>
         <CheckboxGroupItemRoot :theme="CheckboxGroupItemRootTheme" name="calls" value="calls" :isDefaultChecked="true">
           <Label :theme="LabelTheme" textPlacement="right" :isCentered="true" text="Звонки">
-            <Checkbox :theme="CheckboxLightTheme" />
+            <CheckboxGroupCheckbox :theme="CheckboxLightTheme" />
           </Label>
         </CheckboxGroupItemRoot>
         <CheckboxGroupItemRoot :theme="CheckboxGroupItemRootTheme" name="chats" value="chats" :isDisabled="true">
           <Label :theme="LabelTheme" textPlacement="right" :isCentered="true" text="Чаты">
-            <Checkbox :theme="CheckboxLightTheme" />
+            <CheckboxGroupCheckbox :theme="CheckboxLightTheme" />
           </Label>
         </CheckboxGroupItemRoot>
       </CheckboxGroup>
@@ -76,7 +75,7 @@ export const Default: Story = {
 export const Vertical: Story = {
   args: { orientation: 'vertical' },
   render: (args) => ({
-    components: { CheckboxGroup, CheckboxGroupItemRoot, ItemRootSelectAll, Checkbox, CheckboxSelectAll, Label },
+    components: { CheckboxGroup, CheckboxGroupItemRoot, ItemRootSelectAll, CheckboxGroupCheckbox, CheckboxSelectAll, Label },
     setup() {
       const handleChange = (values: unknown, changed: unknown) => console.log(values, changed)
 
@@ -91,12 +90,12 @@ export const Vertical: Story = {
         </ItemRootSelectAll>
         <CheckboxGroupItemRoot :theme="CheckboxGroupItemRootTheme" name="calls" value="calls" :isDefaultChecked="true">
           <Label :theme="LabelTheme" textPlacement="right" :isCentered="true" text="Звонки">
-            <Checkbox :theme="CheckboxLightTheme" />
+            <CheckboxGroupCheckbox :theme="CheckboxLightTheme" />
           </Label>
         </CheckboxGroupItemRoot>
         <CheckboxGroupItemRoot :theme="CheckboxGroupItemRootTheme" name="chats" value="chats" :isDisabled="true">
           <Label :theme="LabelTheme" textPlacement="right" :isCentered="true" text="Чаты">
-            <Checkbox :theme="CheckboxLightTheme" />
+            <CheckboxGroupCheckbox :theme="CheckboxLightTheme" />
           </Label>
         </CheckboxGroupItemRoot>
       </CheckboxGroup>
@@ -110,7 +109,7 @@ export const Vertical: Story = {
 export const Disabled: Story = {
   args: { isDisabled: true },
   render: (args) => ({
-    components: { CheckboxGroup, CheckboxGroupItemRoot, ItemRootSelectAll, Checkbox, CheckboxSelectAll, Label },
+    components: { CheckboxGroup, CheckboxGroupItemRoot, ItemRootSelectAll, CheckboxGroupCheckbox, CheckboxSelectAll, Label },
     setup() {
       const handleChange = (values: unknown, changed: unknown) => console.log(values, changed)
 
@@ -125,12 +124,12 @@ export const Disabled: Story = {
         </ItemRootSelectAll>
         <CheckboxGroupItemRoot :theme="CheckboxGroupItemRootTheme" name="calls" value="calls" :isDefaultChecked="true">
           <Label :theme="LabelTheme" textPlacement="right" :isCentered="true" text="Звонки">
-            <Checkbox :theme="CheckboxLightTheme" />
+            <CheckboxGroupCheckbox :theme="CheckboxLightTheme" />
           </Label>
         </CheckboxGroupItemRoot>
         <CheckboxGroupItemRoot :theme="CheckboxGroupItemRootTheme" name="chats" value="chats" :isDisabled="true">
           <Label :theme="LabelTheme" textPlacement="right" :isCentered="true" text="Чаты">
-            <Checkbox :theme="CheckboxLightTheme" />
+            <CheckboxGroupCheckbox :theme="CheckboxLightTheme" />
           </Label>
         </CheckboxGroupItemRoot>
       </CheckboxGroup>

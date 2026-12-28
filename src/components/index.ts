@@ -69,6 +69,8 @@ export {
   type ItemRootProps as CheckboxGroupItemRootProps,
   type ItemRootThemeType as CheckboxGroupItemRootThemeType,
   type LabelGroupOrientation as CheckboxGroupLabelGroupOrientation,
+  Checkbox as CheckboxGroupCheckbox,
+  type CheckboxProps as CheckboxGroupCheckboxProps,
   CheckboxSelectAll,
   ItemRootSelectAll,
   type ItemRootSelectAllProps,

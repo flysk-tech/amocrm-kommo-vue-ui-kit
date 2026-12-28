@@ -12,14 +12,14 @@ import { FilterTabsTheme, FilterTabsItemRootTheme, TabPrimaryTheme } from '../in
  * возьмите `Tabs`. Собирается так: `FilterTabs` > `ItemRoot` (`name`) > `Tab`. Выбор хранит сам компонент
  * и сообщает о нём в `@change(values, name)`, начальную вкладку задаёт `isDefaultActive`.
  *
- * Кнопка сброса из примеров (`ItemRootReset` > `TabReset`) пока не экспортируется из пакета.
+ * Кнопку сброса выбора собирают из `ItemRootReset` > `TabReset`.
  *
- * Импорт: `import { FilterTabs, ItemRoot, Tab, FilterTabsTheme, FilterTabsItemRootTheme, TabPrimaryTheme } from '@flysk-tech/amocrm-kommo-vue-ui-kit'`
+ * Импорт: `import { FilterTabs, ItemRoot, Tab, ItemRootReset, TabReset, FilterTabsTheme, FilterTabsItemRootTheme, TabPrimaryTheme } from '@flysk-tech/amocrm-kommo-vue-ui-kit'`
  */
 const meta = {
   title: 'Components/FilterTabs',
   component: FilterTabs,
-  subcomponents: { ItemRoot, Tab },
+  subcomponents: { ItemRoot, Tab, ItemRootReset, TabReset },
   argTypes: {
     theme: { control: 'object', description: 'Тема оформления' },
     orientation: { control: 'select', options: ['horizontal', 'vertical'], description: 'Ориентация вкладок' },
