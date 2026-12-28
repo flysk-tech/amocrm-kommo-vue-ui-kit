@@ -1,4 +1,5 @@
-import { addons } from 'storybook/internal/manager-api';
+import { addons } from 'storybook/manager-api';
+import './addons/themes/register.js';
 
 // Минималистичная конфигурация как в React версии
 // Темы обрабатываются через preview.ts

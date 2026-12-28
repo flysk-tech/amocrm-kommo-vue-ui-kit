@@ -1,7 +1,7 @@
-import { addons, types } from 'storybook/internal/manager-api'
+import { addons, types } from 'storybook/manager-api'
 import { GLOBALS_UPDATED } from 'storybook/internal/core-events'
-import ThemeToggleButton from './ThemeToggleButton'
-import { getTheme } from './themeConfig'
+import ThemeToggleButton from './ThemeToggleButton.js'
+import { getTheme } from './themeConfig.js'
 
 const ADDON_ID = 'themes'
 

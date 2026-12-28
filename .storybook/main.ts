@@ -1,5 +1,4 @@
 import type { StorybookConfig } from '@storybook/vue3-vite';
-import { resolve } from 'path';
 
 const config: StorybookConfig = {
   "stories": [
@@ -10,7 +9,6 @@ const config: StorybookConfig = {
   "addons": [
     "@storybook/addon-links",
     "@storybook/addon-docs",
-    "./addons/themes/register.js"
   ],
   "framework": {
     "name": "@storybook/vue3-vite",
@@ -28,7 +26,7 @@ const config: StorybookConfig = {
     config.resolve = config.resolve || {};
     config.resolve.alias = {
       ...config.resolve.alias,
-      '@storybook-utils': resolve(__dirname, './'),
+      '@storybook-utils': import.meta.dirname,
     };
 
     return config
