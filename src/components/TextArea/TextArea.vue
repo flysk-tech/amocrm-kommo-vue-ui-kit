@@ -18,7 +18,10 @@
             [styles.placeholder_visible]: isPlaceholderVisibleOnFocus
           }
         ]"
-        :style="{ maxHeight: maxHeight ? `${maxHeight}px` : undefined }"
+        :style="{
+          maxHeight: maxHeight ? `${maxHeight}px` : undefined,
+          minHeight: rows ? ONE_LINE_HEIGHT : undefined
+        }"
         :rows="rows"
         :disabled="isDisabled"
         :readonly="isReadOnly"
@@ -45,6 +48,10 @@ import Text from '@/components/Text/Text.vue'
 import type { TextAreaProps } from './TextArea.types'
 import { TextAreaInvalidTextTheme } from './TextArea.themes'
 import styles from './TextArea.module.scss'
+
+// With `rows` the theme's minimum height gives way to the requested number of lines
+const ONE_LINE_HEIGHT =
+  'calc(var(--crm-ui-kit-textarea-line-height) + var(--crm-ui-kit-textarea-padding-top) + var(--crm-ui-kit-textarea-padding-bottom))'
 
 type Props = TextAreaProps & {
   /** Text of the field (`v-model`). Attributes such as `placeholder` go to the `<textarea>`. */

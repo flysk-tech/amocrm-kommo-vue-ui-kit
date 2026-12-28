@@ -15,6 +15,24 @@ export default defineConfig({
   },
 
   test: {
+    coverage: {
+      provider: 'v8',
+      reporter: ['text', 'json', 'html'],
+      exclude: [
+        'node_modules/',
+        'src/**/*.stories.{js,ts}',
+        'src/**/*.d.ts',
+        'src/**/*.e2e.test.{js,ts}',
+        'src/**/*.e2e-playground.{js,ts,vue}',
+        'dist/',
+        'playground/',
+        'docs/',
+        '.storybook/',
+        'storybook-static/',
+        'playwright/',
+        'playwright-report/'
+      ]
+    },
     projects: [
       {
         extends: true,
@@ -24,24 +42,6 @@ export default defineConfig({
           environment: 'jsdom',
           include: ['src/**/__tests__/**/*.test.{js,mjs,cjs,ts,mts,cts,jsx,tsx}'],
           exclude: ['src/**/*.e2e.test.{js,ts}', 'node_modules/**', 'dist/**'],
-          coverage: {
-            provider: 'v8',
-            reporter: ['text', 'json', 'html'],
-            exclude: [
-              'node_modules/',
-              'src/**/*.stories.{js,ts}',
-              'src/**/*.d.ts',
-              'src/**/*.e2e.test.{js,ts}',
-              'src/**/*.e2e-playground.{js,ts,vue}',
-              'dist/',
-              'playground/',
-              'docs/',
-              '.storybook/',
-              'storybook-static/',
-              'playwright/',
-              'playwright-report/'
-            ]
-          },
           setupFiles: ['./tests/setup.ts']
         }
       },

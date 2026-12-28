@@ -5,10 +5,6 @@ export type CheckedStyleType = 'mark' | 'indeterminate'
 
 export type BaseCheckboxProps = {
   /**
-   * Checked state for `v-model`. Takes precedence over `isChecked` and `isDefaultChecked`.
-   */
-  modelValue?: boolean
-  /**
    * Type of icon.
    *
    * @default mark

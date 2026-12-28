@@ -46,7 +46,11 @@ import type { CheckboxProps } from './Checkbox.types'
 import { isTouchableDevice } from '@/lib/utils'
 import styles from './Checkbox.module.scss'
 
-type Props = CheckboxProps
+// Not part of `CheckboxProps`: Vue casts an absent Boolean prop to `false` in wrappers built on that type
+type Props = CheckboxProps & {
+  /** Checked state for `v-model`. Takes precedence over `isChecked` and `isDefaultChecked`. */
+  modelValue?: boolean
+}
 
 const props = withDefaults(defineProps<Props>(), {
   checkedStyle: 'mark',

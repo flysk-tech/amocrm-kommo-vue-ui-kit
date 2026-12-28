@@ -29,7 +29,11 @@ import VisuallyHiddenInput from '@/components/VisuallyHiddenInput/VisuallyHidden
 import type { SwitcherProps } from './Switcher.types'
 import styles from './Switcher.module.scss'
 
-type Props = SwitcherProps
+// Not part of `SwitcherProps`: Vue casts an absent Boolean prop to `false` in wrappers built on that type
+type Props = SwitcherProps & {
+  /** Checked state for `v-model`. Takes precedence over `isChecked` and `isDefaultChecked`. */
+  modelValue?: boolean
+}
 
 // Explicit `undefined` disables Boolean casting: an absent model must not mean "unchecked"
 const props = withDefaults(defineProps<Props>(), {

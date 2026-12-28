@@ -157,7 +157,7 @@ const getGroupItems = (groupId: string | number): MultiSelectItem[] => {
 
 // The group checkbox works with the items the search shows, hidden ones keep their state
 const getShownGroupItems = (groupId: string | number): MultiSelectItem[] =>
-  getGroupItems(groupId).filter(isItemMatchingSearch)
+  getGroupItems(groupId).filter(item => !currentIsOpen.value || isItemMatchingSearch(item))
 
 const isGroupAllSelected = (groupId: string | number): boolean => {
   const groupItems = getShownGroupItems(groupId)

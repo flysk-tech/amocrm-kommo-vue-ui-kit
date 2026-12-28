@@ -7,6 +7,20 @@ import dts from 'vite-plugin-dts'
 import svgLoader from 'vite-svg-loader'
 
 // Library mode bundles all CSS into one file; `./theme` also needs the variables alone
+// `style.css` is the name of the bundle before 0.3.0, consumers import it by path
+const legacyStyleName = (): Plugin => ({
+  name: 'legacy-style-name',
+  enforce: 'post',
+  generateBundle(_options, bundle) {
+    const styles = bundle['styles/index.css']
+    // Storybook builds with this config too and has no library bundle. For the package
+    // `check-package.mjs` fails when the file is missing
+    if (styles?.type !== 'asset') return
+
+    this.emitFile({ type: 'asset', fileName: 'styles/style.css', source: styles.source })
+  }
+})
+
 const themeCss = (): Plugin => ({
   name: 'theme-css',
   generateBundle() {
@@ -26,6 +40,7 @@ export default defineConfig(({ command }) => {
       vue(),
       svgLoader(),
       themeCss(),
+      legacyStyleName(),
       ...(isProduction ? [dts({
         tsconfigPath: './tsconfig.build.json',
         include: ['src/**/*'],
