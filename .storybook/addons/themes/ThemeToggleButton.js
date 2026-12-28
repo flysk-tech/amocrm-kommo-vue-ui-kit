@@ -1,9 +1,9 @@
 import React, { useCallback, useEffect } from 'react'
-import { IconButton } from 'storybook/internal/components'
+import { Button } from 'storybook/internal/components'
 import { SunIcon, MoonIcon } from '@storybook/icons'
 import { useGlobals, addons } from 'storybook/manager-api'
 import { FORCE_RE_RENDER } from 'storybook/internal/core-events'
-import { getTheme } from './themeConfig'
+import { getTheme } from './themeConfig.js'
 
 const ADDON_ID = 'themes'
 
@@ -31,9 +31,12 @@ const ThemeToggleButton = () => {
   const icon = currentTheme === 'default' ? SunIcon : MoonIcon
   const title = currentTheme === 'default' ? 'Switch to dark theme' : 'Switch to light theme'
 
-  return React.createElement(IconButton, {
+  return React.createElement(Button, {
     key: ADDON_ID,
     title: title,
+    ariaLabel: title,
+    variant: 'ghost',
+    padding: 'small',
     onClick: toggleTheme
   }, React.createElement(icon))
 }
