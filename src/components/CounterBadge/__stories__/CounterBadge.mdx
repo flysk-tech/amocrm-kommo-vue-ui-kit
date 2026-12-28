@@ -1,0 +1,30 @@
+import { Title, Meta, Canvas, Controls, Description } from '@storybook/addon-docs/blocks';
+import * as CounterBadgeStories from './CounterBadge.stories';
+
+<Meta of={CounterBadgeStories} />
+
+<Title>CounterBadge</Title>
+
+<Description />
+
+<Canvas of={CounterBadgeStories.Default} />
+
+## Использование
+
+```vue
+<template>
+  <CounterBadge :theme="CounterBadgePrimaryTheme">{{ unreadCount }}</CounterBadge>
+</template>
+
+<script setup lang="ts">
+import { CounterBadge, CounterBadgePrimaryTheme } from '@flysk-tech/amocrm-kommo-vue-ui-kit'
+</script>
+```
+
+## Большое значение
+
+<Canvas of={CounterBadgeStories.LargeValue} />
+
+## Props
+
+<Controls />

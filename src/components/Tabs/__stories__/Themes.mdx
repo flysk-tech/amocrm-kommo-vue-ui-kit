@@ -1,0 +1,16 @@
+import { Title, Meta } from '@storybook/addon-docs/blocks';
+import * as TabsStories from './Tabs.stories';
+import { ThemeVisualization } from '@storybook-utils/components';
+import { TabsPrimaryTheme } from '../Tabs.themes';
+
+<Meta title="Components/Tabs/Themes" of={TabsStories} />
+
+<Title>Темы</Title>
+
+## TabsPrimaryTheme
+
+```typescript
+import { TabsPrimaryTheme } from '@flysk-tech/amocrm-kommo-vue-ui-kit'
+```
+
+<ThemeVisualization theme={TabsPrimaryTheme} of={TabsStories.Default} />

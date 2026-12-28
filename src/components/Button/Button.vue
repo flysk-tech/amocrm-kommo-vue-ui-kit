@@ -6,6 +6,7 @@
       styles.button,
       {
         [styles.invalid]: shouldShowInvalidAnimation,
+        [styles.loading]: isLoading,
         [styles.success]: shouldShowSuccessfulState,
         [styles.disabled]: isDisabled
       }
@@ -16,21 +17,20 @@
   >
     <span :class="styles.content">
       <!-- Состояние успеха -->
-      <span v-if="shouldShowSuccessfulState">
+      <span v-if="shouldShowSuccessfulState && successfulStateText">
         {{ successfulStateText }}
-        <slot v-if="!successfulStateText" />
       </span>
 
       <!-- Состояние загрузки -->
-      <span v-else-if="isLoading" :class="styles.spinner_container">
+      <span v-else-if="isLoading && !shouldShowSuccessfulState" :class="styles.spinner_container">
         <Spinner
           :theme="isDisabled ? spinnerThemes.disabledTheme : spinnerThemes.defaultTheme"
           :is-centered="true"
         />
       </span>
 
-      <!-- Обычное состояние -->
-      <template v-else>
+      <!-- Обычное содержимое: в загрузке и успехе скрыто, но держит размер кнопки -->
+      <span :class="[styles.inner, { [styles.invisible]: isContentHidden }]">
         <span v-if="before" :class="styles.before">
           <slot name="before">{{ before }}</slot>
         </span>
@@ -42,7 +42,7 @@
         <span v-if="after" :class="styles.after">
           <slot name="after">{{ after }}</slot>
         </span>
-      </template>
+      </span>
     </span>
   </button>
 </template>
@@ -62,13 +62,28 @@ const props = withDefaults(defineProps<ButtonProps>(), {
 })
 
 const emit = defineEmits<{
+  /** Button is clicked. Not emitted while loading or disabled (see `isClickableWhileDisabled`). */
   (e: 'click', event: MouseEvent): void
+}>()
+
+defineSlots<{
+  /** Button label. */
+  default?: () => unknown
+  /** Content before the label, rendered only when the `before` prop is set. */
+  before?: () => unknown
+  /** Content after the label, rendered only when the `after` prop is set. */
+  after?: () => unknown
 }>()
 
 const { shouldShowInvalidAnimation, showInvalidAnimation } = useShowInvalidAnimation()
 const { shouldShowSuccessfulState, showSuccessfulState } = useShowSuccessfulState()
 
 defineExpose({ showInvalidAnimation, showSuccessfulState })
+
+// The success state wins over loading; without its own text it keeps the label visible
+const isContentHidden = computed(() =>
+  shouldShowSuccessfulState.value ? Boolean(props.successfulStateText) : props.isLoading
+)
 
 // Mapping тем для Spinner - точно как в React версии
 const spinnerThemes = computed(() => {

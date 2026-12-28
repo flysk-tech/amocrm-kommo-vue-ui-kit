@@ -42,10 +42,14 @@ export * from './Link'
 // Feedback components
 export * from './Spinner'
 export * from './Callout'
+export * from './Skeleton'
+export * from './Badge'
+export * from './CounterBadge'
 
 // Complex components
 export * from './Accordion'
 export * from './FilterTabs'
+export * from './Tabs'
 
 // CheckboxGroup — namespaced to avoid ItemRoot/ItemRootProps/LabelGroupOrientation collisions
 export {

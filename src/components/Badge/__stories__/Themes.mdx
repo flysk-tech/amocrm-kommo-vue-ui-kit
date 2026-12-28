@@ -1,0 +1,39 @@
+import { Title, Meta } from '@storybook/addon-docs/blocks';
+import * as BadgeStories from './Badge.stories';
+import { ThemeVisualization } from '@storybook-utils/components';
+import {
+  BadgeNeutralTheme,
+  BadgePromoTheme,
+  BadgeInfoTheme,
+  BadgeSafetyTheme,
+  BadgeWarningTheme,
+  BadgeDangerTheme,
+} from '../Badge.themes';
+
+<Meta title="Components/Badge/Themes" of={BadgeStories} />
+
+<Title>Темы</Title>
+
+## BadgeNeutralTheme
+
+<ThemeVisualization theme={BadgeNeutralTheme} of={BadgeStories.Default} />
+
+## BadgePromoTheme
+
+<ThemeVisualization theme={BadgePromoTheme} of={BadgeStories.Promo} />
+
+## BadgeInfoTheme
+
+<ThemeVisualization theme={BadgeInfoTheme} of={BadgeStories.Info} />
+
+## BadgeSafetyTheme
+
+<ThemeVisualization theme={BadgeSafetyTheme} of={BadgeStories.Safety} />
+
+## BadgeWarningTheme
+
+<ThemeVisualization theme={BadgeWarningTheme} of={BadgeStories.Warning} />
+
+## BadgeDangerTheme
+
+<ThemeVisualization theme={BadgeDangerTheme} of={BadgeStories.Danger} />

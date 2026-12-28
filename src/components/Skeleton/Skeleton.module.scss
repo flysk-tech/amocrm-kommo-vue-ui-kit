@@ -1,0 +1,54 @@
+@keyframes skeletonAnimation {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(800px);
+  }
+}
+
+.inline {
+  display: inline-block;
+}
+
+// `visibility: hidden` hides the content and takes it out of Tab navigation and
+// the accessibility tree; the placeholder layer turns visibility back on
+.skeleton {
+  position: relative;
+  isolation: isolate;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+// Clipping lives on this layer: `overflow: hidden` on the wrapper would move an
+// inline-block baseline and change the size of the wrapper when loading ends
+.layer {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  overflow: hidden;
+  border-radius: var(--crm-ui-kit-skeleton-border-radius);
+  visibility: visible;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -800px;
+    right: 0;
+    background-image: var(--crm-ui-kit-skeleton-background);
+    background-position: 362px 0;
+    background-size: 800px 100%;
+    forced-color-adjust: none;
+    animation: skeletonAnimation 1.5s linear infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .layer::before {
+    background-position: 0 0;
+    animation: none;
+  }
+}

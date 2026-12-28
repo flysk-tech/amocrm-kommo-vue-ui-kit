@@ -34,8 +34,17 @@ type ButtonThemeKey =
   | '--crm-ui-kit-button-spinner-border-width'
   | '--crm-ui-kit-button-spinner-border-style';
 
+// Optional so that custom themes written before these keys still type-check
+type ButtonFocusThemeKey =
+  | '--crm-ui-kit-button-focus-visible-outline-color'
+  | '--crm-ui-kit-button-focus-visible-outline-width'
+  | '--crm-ui-kit-button-focus-visible-outline-style'
+  | '--crm-ui-kit-button-focus-visible-outline-offset';
+
 export type ButtonThemeType = {
   [K in ButtonThemeKey]: string;
+} & {
+  [K in ButtonFocusThemeKey]?: string;
 };
 
 // Базовые значения темы Button
@@ -68,6 +77,11 @@ const ButtonBaseThemeValues = {
   '--crm-ui-kit-button-spinner-border-width': '2px',
   '--crm-ui-kit-button-spinner-circle-size': '16px',
   '--crm-ui-kit-button-spinner-border-style': 'solid',
+
+  '--crm-ui-kit-button-focus-visible-outline-color': 'var(--crm-ui-kit-palette-focus-visible-color)',
+  '--crm-ui-kit-button-focus-visible-outline-width': 'var(--crm-ui-kit-palette-focus-visible-outline-width)',
+  '--crm-ui-kit-button-focus-visible-outline-style': 'var(--crm-ui-kit-palette-focus-visible-outline-style)',
+  '--crm-ui-kit-button-focus-visible-outline-offset': 'var(--crm-ui-kit-palette-focus-visible-outline-offset)',
 }
 
 // Нейтральная тема Button - адаптирована под наши CSS переменные

@@ -1,0 +1,60 @@
+import { Title, Meta, Canvas, Controls, Description } from '@storybook/addon-docs/blocks';
+import * as TabsStories from './Tabs.stories';
+
+<Meta of={TabsStories} />
+
+<Title>Tabs</Title>
+
+<Description />
+
+<Canvas of={TabsStories.Default} />
+
+## Использование
+
+```vue
+<template>
+  <Tabs :theme="TabsPrimaryTheme" v-model="activeTab" @change="handleChange">
+    <TabsList>
+      <TabsTrigger value="general">Общие</TabsTrigger>
+      <TabsTrigger value="team">Команда</TabsTrigger>
+    </TabsList>
+    <TabsContent value="general">Общие настройки</TabsContent>
+    <TabsContent value="team">Настройки команды</TabsContent>
+  </Tabs>
+</template>
+
+<script setup lang="ts">
+import { ref } from 'vue'
+import {
+  Tabs,
+  TabsList,
+  TabsTrigger,
+  TabsContent,
+  TabsPrimaryTheme,
+} from '@flysk-tech/amocrm-kommo-vue-ui-kit'
+
+const activeTab = ref('general')
+const handleChange = (value: string) => console.log(value)
+</script>
+```
+
+Содержимое неактивной панели удаляется со страницы, поэтому введённое в ней не сохраняется при переключении.
+Если нужно сохранить, храните значения в родителе.
+
+У `TabsList` и `TabsContent` нет отступов между собой, задайте их сами.
+
+## Управление из родителя
+
+<Canvas of={TabsStories.Controlled} />
+
+## Props
+
+<Controls />
+
+### TabsTrigger
+
+- `value` (обязательный): значение вкладки.
+
+### TabsContent
+
+- `value` (обязательный): значение вкладки, которой принадлежит панель.

@@ -1,7 +1,9 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import { render, fireEvent } from '@testing-library/vue'
+import { mount } from '@vue/test-utils'
+import { nextTick } from 'vue'
 import Button from '../Button.vue'
-import { ButtonPrimaryTheme } from '../Button.themes'
+import { ButtonPrimaryTheme, ButtonNeutralTheme, ButtonSecondaryTheme } from '../Button.themes'
 import buttonStyles from '../Button.module.scss'
 
 describe('Button', () => {
@@ -119,8 +121,53 @@ describe('Button', () => {
     const button = getByRole('button')
     expect(button).toBeDisabled()
 
-    // Проверяем что текст загрузки не виден (заменен спиннером)
-    expect(button).not.toHaveTextContent('Loading')
+    // The label stays in the DOM to keep the button size, but is hidden
+    expect(button).toHaveClass(buttonStyles.loading)
+    expect(button.querySelector(`.${buttonStyles.invisible}`)).toHaveTextContent('Loading')
+  })
+
+  it('shows the success text over the hidden label and restores the label', async () => {
+    vi.useFakeTimers()
+    const wrapper = mount(Button, {
+      props: { theme: ButtonPrimaryTheme, successfulStateText: 'Saved!' },
+      slots: { default: 'Save' },
+    })
+
+    wrapper.vm.showSuccessfulState()
+    await nextTick()
+
+    expect(wrapper.text()).toContain('Saved!')
+    expect(wrapper.find(`.${buttonStyles.invisible}`).text()).toBe('Save')
+
+    vi.advanceTimersByTime(1500)
+    await nextTick()
+
+    expect(wrapper.text()).toBe('Save')
+    expect(wrapper.find(`.${buttonStyles.invisible}`).exists()).toBe(false)
+    vi.useRealTimers()
+  })
+
+  it('keeps the label visible on success without success text', async () => {
+    vi.useFakeTimers()
+    const wrapper = mount(Button, {
+      props: { theme: ButtonPrimaryTheme, isLoading: true },
+      slots: { default: 'Save' },
+    })
+
+    wrapper.vm.showSuccessfulState()
+    await nextTick()
+
+    expect(wrapper.find(`.${buttonStyles.invisible}`).exists()).toBe(false)
+    expect(wrapper.find(`.${buttonStyles.spinner_container}`).exists()).toBe(false)
+    vi.useRealTimers()
+  })
+
+  it('defines focus-visible variables in every theme', () => {
+    for (const theme of [ButtonPrimaryTheme, ButtonNeutralTheme, ButtonSecondaryTheme]) {
+      expect(theme['--crm-ui-kit-button-focus-visible-outline-color']).toBe(
+        'var(--crm-ui-kit-palette-focus-visible-color)'
+      )
+    }
   })
 
   it('does not emit click when loading', async () => {
