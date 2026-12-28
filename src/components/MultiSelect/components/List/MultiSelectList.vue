@@ -115,9 +115,14 @@ const items = computed(() => {
 
 const itemsCount = computed(() => items.value.length)
 
+// Keyboard navigation skips the items hidden by the search
+const shownItems = computed(() =>
+  items.value.filter(item => multiSelectContext.isItemMatchingSearch(item))
+)
+
 const itemsMap = computed(() => {
   const map: Record<string, number> = {}
-  items.value.forEach((item, index) => {
+  shownItems.value.forEach((item, index) => {
     if (item?.value !== undefined) {
       map[String(item.value)] = index
     }
@@ -125,38 +130,18 @@ const itemsMap = computed(() => {
   return map
 })
 
-// Local hovered index for keyboard navigation
-const localHoveredIndex = ref(-1)
-
-// Sync local index when context hovered value changes externally
-const currentHoveredIndex = computed(() => {
-  const val = multiSelectContext.hoveredItemValue
-  if (val === null) return -1
-  const idx = itemsMap.value[String(val)]
-  return idx ?? -1
-})
-
-// Update local when list opens
-watch(
-  () => multiSelectContext.isOpened,
-  (opened) => {
-    if (opened) {
-      localHoveredIndex.value = currentHoveredIndex.value
-    }
-  }
-)
-
 const handleKeyDown = (event: KeyboardEvent) => {
-  const total = itemsCount.value
-  let idx = localHoveredIndex.value
+  const total = shownItems.value.length
+  const hovered = multiSelectContext.hoveredItemValue
+  // -1 when nothing is highlighted or the highlighted item is hidden
+  let idx = hovered === null ? -1 : (itemsMap.value[String(hovered)] ?? -1)
 
   switch (event.code) {
     case 'ArrowDown':
       event.preventDefault()
       if (idx < total - 1) {
         idx++
-        localHoveredIndex.value = idx
-        const item = items.value[idx]
+        const item = shownItems.value[idx]
         if (item) {
           multiSelectContext.onHoveredItemChange(item.value)
         }
@@ -167,8 +152,7 @@ const handleKeyDown = (event: KeyboardEvent) => {
       event.preventDefault()
       if (idx > 0) {
         idx--
-        localHoveredIndex.value = idx
-        const item = items.value[idx]
+        const item = shownItems.value[idx]
         if (item) {
           multiSelectContext.onHoveredItemChange(item.value)
         }
@@ -179,7 +163,7 @@ const handleKeyDown = (event: KeyboardEvent) => {
     case 'Space':
       event.preventDefault()
       if (idx >= 0 && idx < total) {
-        const item = items.value[idx]
+        const item = shownItems.value[idx]
         if (item) {
           multiSelectContext.onToggleItem(item)
         }
@@ -219,8 +203,8 @@ watch(
 defineExpose({
   /** Native `<ul>` element, `null` while closed. */
   listRef,
-  /** Items found in the slot, in keyboard navigation order. */
-  items,
+  /** Items shown by the search, in keyboard navigation order. */
+  items: shownItems,
   /** Index in `items` by item value. */
   itemsMap,
 })

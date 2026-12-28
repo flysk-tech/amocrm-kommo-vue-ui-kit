@@ -2,7 +2,8 @@
   <slot v-if="$slots.default" />
   <template v-else>
     <Option ref="optionRef" :class="props.class">
-      {{ shouldShowPlaceholder ? placeholder : selectContext.value?.option }}
+      <OptionContent v-if="selectContext.value" :item="selectContext.value" />
+      <template v-else>{{ placeholder }}</template>
     </Option>
   </template>
 
@@ -10,10 +11,11 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { ref } from 'vue'
 import VisuallyHiddenInput from '@/components/VisuallyHiddenInput/VisuallyHiddenInput.vue'
 import { useSelectContext } from '../../Select.context'
 import Option from '../Option/Option.vue'
+import OptionContent from '../Option/OptionContent'
 
 const DISPLAY_NAME = 'Select.Value'
 
@@ -35,8 +37,6 @@ const props = withDefaults(defineProps<{
 })
 
 const selectContext = useSelectContext(DISPLAY_NAME)
-
-const shouldShowPlaceholder = computed(() => !selectContext.value)
 
 const optionRef = ref<InstanceType<typeof Option> | null>(null)
 

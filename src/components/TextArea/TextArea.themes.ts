@@ -1,3 +1,5 @@
+import { TextPrimaryTheme, type TextTheme } from '@/components/Text/Text.themes'
+
 type TextAreaThemeKey =
   | '--crm-ui-kit-textarea-font-size'
   | '--crm-ui-kit-textarea-font-weight'
@@ -25,8 +27,16 @@ type TextAreaThemeKey =
   | '--crm-ui-kit-textarea-scrollbar-thumb-background'
   | '--crm-ui-kit-textarea-scrollbar-offset'
 
+// Optional so that hand-written themes without them stay valid; the stylesheet has fallbacks
+type TextAreaThemeOptionalKey =
+  | '--crm-ui-kit-textarea-scrollbar-width'
+  | '--crm-ui-kit-textarea-scrollbar-thumb-offset'
+  | '--crm-ui-kit-textarea-scrollbar-thumb-border-radius'
+
 export type TextAreaTheme = {
   [K in TextAreaThemeKey]: string
+} & {
+  [K in TextAreaThemeOptionalKey]?: string
 }
 
 const TextAreaBaseValues: Omit<
@@ -42,7 +52,7 @@ const TextAreaBaseValues: Omit<
     'var(--crm-ui-kit-palette-placeholder-primary)',
   '--crm-ui-kit-textarea-error-border-color':
     'var(--crm-ui-kit-palette-border-error)',
-  '--crm-ui-kit-textarea-error-color': 'var(--crm-ui-kit-color-error)',
+  '--crm-ui-kit-textarea-error-color': 'var(--crm-ui-kit-palette-text-error)',
   '--crm-ui-kit-textarea-error-placeholder-color':
     'var(--crm-ui-kit-palette-placeholder-primary)',
   '--crm-ui-kit-textarea-background-color':
@@ -55,7 +65,8 @@ const TextAreaBaseValues: Omit<
   '--crm-ui-kit-textarea-padding-top': '8px',
   '--crm-ui-kit-textarea-padding-horizontal': '9px',
   '--crm-ui-kit-textarea-padding-bottom': '7px',
-  '--crm-ui-kit-textarea-border-radius': '3px',
+  '--crm-ui-kit-textarea-border-radius':
+    'var(--crm-ui-kit-border-radius-default)',
   '--crm-ui-kit-textarea-spacing': '4px',
   '--crm-ui-kit-textarea-width': '100%',
   '--crm-ui-kit-textarea-min-height': '56px',
@@ -63,7 +74,11 @@ const TextAreaBaseValues: Omit<
   '--crm-ui-kit-textarea-border-style': 'solid',
   '--crm-ui-kit-textarea-scrollbar-thumb-background':
     'var(--crm-ui-kit-palette-scrollbar-thumb-background)',
-  '--crm-ui-kit-textarea-scrollbar-offset': '4px',
+  '--crm-ui-kit-textarea-scrollbar-offset': '1px',
+  '--crm-ui-kit-textarea-scrollbar-width': '6px',
+  '--crm-ui-kit-textarea-scrollbar-thumb-offset': '1px',
+  '--crm-ui-kit-textarea-scrollbar-thumb-border-radius':
+    'var(--crm-ui-kit-palette-scrollbar-thumb-border-radius)',
 }
 
 export const TextareaLightTheme: TextAreaTheme = {
@@ -76,4 +91,9 @@ export const TextareaDarkTheme: TextAreaTheme = {
   ...TextAreaBaseValues,
   '--crm-ui-kit-textarea-border-color':
     'var(--crm-ui-kit-palette-border-primary)',
+}
+
+export const TextAreaInvalidTextTheme: TextTheme = {
+  ...TextPrimaryTheme,
+  '--crm-ui-kit-text-color': 'var(--crm-ui-kit-textarea-error-color)',
 }

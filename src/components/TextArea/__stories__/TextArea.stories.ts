@@ -11,7 +11,8 @@ const themeMap = {
 
 /**
  * Многострочное поле с `v-model`. Тема: `TextareaLightTheme` или `TextareaDarkTheme`.
- * `rows`, `placeholder` и другие атрибуты уходят на тег `<textarea>`. `isAutosized` подгоняет высоту
+ * `rows` задаёт начальную высоту в строках (по умолчанию 2),
+ * `placeholder` и другие атрибуты уходят на тег `<textarea>`. `isAutosized` подгоняет высоту
  * при изменении текста, `maxHeight` ограничивает её. Ошибку показывают `isInvalid` и `invalidDescription`.
  *
  * Импорт: `import { TextArea, TextareaLightTheme } from '@flysk-tech/amocrm-kommo-vue-ui-kit'`
@@ -41,6 +42,10 @@ const meta = {
     invalidDescription: {
       control: 'text',
       description: 'Текст описания ошибки'
+    },
+    rows: {
+      control: 'number',
+      description: 'Начальная высота в строках'
     },
     maxHeight: {
       control: 'number',
@@ -122,6 +127,28 @@ export const Autosize: Story = {
     docs: {
       description: {
         story: 'TextArea с автоматическим изменением высоты до maxHeight.'
+      }
+    }
+  }
+}
+
+export const Rows: Story = {
+  render: () => ({
+    components: { TextArea },
+    setup() {
+      return { TextareaLightTheme }
+    },
+    template: `
+      <div style="width: 100%; display: flex; flex-direction: column; gap: 10px;">
+        <TextArea :theme="TextareaLightTheme" placeholder="rows = 1" :rows="1" />
+        <TextArea :theme="TextareaLightTheme" placeholder="rows = 5" :rows="5" />
+      </div>
+    `
+  }),
+  parameters: {
+    docs: {
+      description: {
+        story: 'Начальная высота в строках.'
       }
     }
   }

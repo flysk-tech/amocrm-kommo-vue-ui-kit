@@ -29,9 +29,6 @@
   line-height: var(--crm-ui-kit-textarea-line-height);
   font-weight: var(--crm-ui-kit-textarea-font-weight);
   color: var(--crm-ui-kit-textarea-color);
-  /* Only for Firefox */
-  scrollbar-color: var(--crm-ui-kit-palette-scrollbar-thumb-background) inherit;
-
   outline: none;
   border: none;
   border-radius: inherit;
@@ -47,6 +44,33 @@
     color: transparent;
   }
 
+  &::-webkit-scrollbar {
+    width: var(--crm-ui-kit-textarea-scrollbar-width, 6px);
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  /* Transparent border insets the thumb on every side */
+  &::-webkit-scrollbar-thumb {
+    border: var(--crm-ui-kit-textarea-scrollbar-thumb-offset, 1px) solid
+      transparent;
+    border-radius: var(
+      --crm-ui-kit-textarea-scrollbar-thumb-border-radius,
+      var(--crm-ui-kit-palette-scrollbar-thumb-border-radius)
+    );
+    background: var(--crm-ui-kit-textarea-scrollbar-thumb-background);
+    background-clip: padding-box;
+  }
+
+  /* Only for Firefox: Chrome 121+ ignores ::-webkit-scrollbar once scrollbar-color or scrollbar-width is set */
+  @supports not selector(::-webkit-scrollbar) {
+    scrollbar-width: thin;
+    scrollbar-color: var(--crm-ui-kit-textarea-scrollbar-thumb-background)
+      transparent;
+  }
+
   &:disabled {
     background: var(--crm-ui-kit-textarea-disabled-background-color);
     color: var(--crm-ui-kit-textarea-disabled-color);
@@ -59,7 +83,6 @@
 }
 
 .invalid_description {
-  color: var(--crm-ui-kit-textarea-error-color);
   margin-top: var(--crm-ui-kit-textarea-spacing);
 }
 

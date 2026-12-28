@@ -87,6 +87,11 @@
   resolved "https://registry.yarnpkg.com/@bcoe/v8-coverage/-/v8-coverage-1.0.2.tgz#bbe12dca5b4ef983a0d0af4b07b9bc90ea0ababa"
   integrity sha512-6zABk/ECA/QYSCQ1NGiVwwbQerUCZ+TQbp64Q3AgmfNvurHH0j8TtXa1qbShXA6qqkpAj4V5W8pP6mLe1mcMqA==
 
+"@blazediff/core@1.9.1":
+  version "1.9.1"
+  resolved "https://registry.yarnpkg.com/@blazediff/core/-/core-1.9.1.tgz#ad61c4ec48dc11a2913b9753c8c74902e05e8f14"
+  integrity sha512-ehg3jIkYKulZh+8om/O25vkvSsXXwC+skXmyA87FFx6A/45eqOkZsBltMw/TVteb0mloiGT8oGRTcjRAz66zaA==
+
 "@csstools/color-helpers@^5.1.0":
   version "5.1.0"
   resolved "https://registry.yarnpkg.com/@csstools/color-helpers/-/color-helpers-5.1.0.tgz#106c54c808cabfd1ab4c602d8505ee584c2996ef"
@@ -1255,6 +1260,13 @@
   resolved "https://registry.yarnpkg.com/@standard-schema/spec/-/spec-1.1.0.tgz#a79b55dbaf8604812f52d140b2c9ab41bc150bb8"
   integrity sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w==
 
+"@storybook/addon-a11y@^11.1.0":
+  version "11.1.2"
+  resolved "https://registry.yarnpkg.com/@storybook/addon-a11y/-/addon-a11y-11.1.2.tgz#be82cbd90d6abd2875fa14ff1552fefb2d6ee8b0"
+  integrity sha512-I2LTJq99tHMFAhE3Fd3vw8vjUXvGh5ty6fWm4DXmSPdyBHWhZf9Z+WmLDsRRTQAyOX1xs0Yw8ykr5xeBCwjsqw==
+  dependencies:
+    axe-core "^4.2.0"
+
 "@storybook/addon-docs@^11.1.0":
   version "11.1.2"
   resolved "https://registry.yarnpkg.com/@storybook/addon-docs/-/addon-docs-11.1.2.tgz#f59898cfd0975ad79b0b084fcd7472b0b8dbf7c7"
@@ -1270,6 +1282,13 @@
   version "11.1.2"
   resolved "https://registry.yarnpkg.com/@storybook/addon-links/-/addon-links-11.1.2.tgz#c3134a52caa83fcdfb15eaa241e61a544fc7fa99"
   integrity sha512-oSF5Sve3RkQFklWq7CGQmmjR4KxtdDMPy0FwhJs7XkMvoyINo84cLhmenK8/JqtqEzK7us4Od29rO9pC61geJg==
+
+"@storybook/addon-vitest@^11.1.0":
+  version "11.1.2"
+  resolved "https://registry.yarnpkg.com/@storybook/addon-vitest/-/addon-vitest-11.1.2.tgz#be81f94f8575d991e4babcf2f14b9a4b26b5b9fa"
+  integrity sha512-VBdiCfbUa2BcYGUYCs+V4NlEvzZFU7gLlO+ki4dFI2pczEMao7pBj2X7ncGmEWsaPgPi1cV8np+3jbGRl846JA==
+  dependencies:
+    "@storybook/icons" "^2.0.2"
 
 "@storybook/builder-vite@11.1.2":
   version "11.1.2"
@@ -1676,6 +1695,29 @@
   integrity sha512-y8jggAgWIHNKA9/L15iEosqYrxIev4pj2akrYMfJ2VSLpLjRSJOakEj36g/QF1pxwN+I68B1PfayJ6kPREBdAA==
   dependencies:
     "@rolldown/pluginutils" "^1.1.2"
+
+"@vitest/browser-playwright@4.1.12":
+  version "4.1.12"
+  resolved "https://registry.yarnpkg.com/@vitest/browser-playwright/-/browser-playwright-4.1.12.tgz#73acf1d5414b4a58da0de2ed8904d790d3d07802"
+  integrity sha512-bU/TcyiBwFUijaIltxKXxgpQmLu9njO/t6G9wiD2LjSFX6SfmyUOf+pOJ8N26KsvhFOHWfVdzNS6P62ab/ONlA==
+  dependencies:
+    "@vitest/browser" "4.1.12"
+    "@vitest/mocker" "4.1.12"
+    tinyrainbow "^3.1.0"
+
+"@vitest/browser@4.1.12":
+  version "4.1.12"
+  resolved "https://registry.yarnpkg.com/@vitest/browser/-/browser-4.1.12.tgz#c5c2d67411127ce2896c6424bf3c074e081ccf28"
+  integrity sha512-Yl/6JIxJrcMlWMqKPoRkMhZy9sDpaAXdSJ+90hMVEJVE94tVysjp34SXTwCXJSIXjAtW2ha33qEjMeGG0G/Z0Q==
+  dependencies:
+    "@blazediff/core" "1.9.1"
+    "@vitest/mocker" "4.1.12"
+    "@vitest/utils" "4.1.12"
+    magic-string "^0.30.21"
+    pngjs "^7.0.0"
+    sirv "^3.0.2"
+    tinyrainbow "^3.1.0"
+    ws "^8.19.0"
 
 "@vitest/coverage-v8@^4.0.0":
   version "4.1.12"
@@ -2236,6 +2278,11 @@ available-typed-arrays@^1.0.7:
   integrity sha512-wvUjBtSGN7+7SjNpq/9M2Tg350UZD3q62IFZLbRAR1bSMlCo1ZaeW+BJ+D090e4hIIZLBcTDWe4Mh4jvUDajzQ==
   dependencies:
     possible-typed-array-names "^1.0.0"
+
+axe-core@^4.2.0:
+  version "4.14.1"
+  resolved "https://registry.yarnpkg.com/axe-core/-/axe-core-4.14.1.tgz#14d8a6f3f085afd126b8b5ca1e42e50e17fb1d99"
+  integrity sha512-FHfa+lmNjQZfJz1q8wKqIDwC6DExcHt/pkjNQb09a3NPjCKg2rhu5qb2S4r76ASyFNNtuFooJpZe37OgudVGtQ==
 
 babel-walk@3.0.0-canary-5:
   version "3.0.0-canary-5"
@@ -4332,6 +4379,11 @@ playwright@1.47.0:
   optionalDependencies:
     fsevents "2.3.2"
 
+pngjs@^7.0.0:
+  version "7.0.0"
+  resolved "https://registry.yarnpkg.com/pngjs/-/pngjs-7.0.0.tgz#a8b7446020ebbc6ac739db6c5415a65d17090e26"
+  integrity sha512-LKWqWJRhstyYo9pGvgor/ivk2w94eSjE3RGVuzLGlr3NmD8bf7RcYGze1mNdEHRP6TRP6rMuDHk5t44hnTRyow==
+
 possible-typed-array-names@^1.0.0:
   version "1.1.0"
   resolved "https://registry.yarnpkg.com/possible-typed-array-names/-/possible-typed-array-names-1.1.0.tgz#93e3582bc0e5426586d9d07b79ee40fc841de4ae"
@@ -5501,6 +5553,11 @@ ws@^8.18.0:
   version "8.18.3"
   resolved "https://registry.yarnpkg.com/ws/-/ws-8.18.3.tgz#b56b88abffde62791c639170400c93dcb0c95472"
   integrity sha512-PEIGCY5tSlUt50cqyMXfCzX+oOPqN0vuGqWzbcJ2xvnkzkq46oOpz7dQaTDBdfICb4N14+GARUDw2XV2N4tvzg==
+
+ws@^8.19.0:
+  version "8.23.4"
+  resolved "https://registry.yarnpkg.com/ws/-/ws-8.23.4.tgz#b941c4bfdb8c3c2388b522115b31de6044acc734"
+  integrity sha512-fCvBW950sCPQdxt9hnxMvBNfEuoVX+yoX47AfFV1lrNkH2UVa51ek9M44MbNYqJ8yL6akB3JNdzSYGjeDv3DMw==
 
 xml-name-validator@^4.0.0:
   version "4.0.0"

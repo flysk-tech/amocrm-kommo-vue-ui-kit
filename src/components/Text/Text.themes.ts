@@ -54,6 +54,13 @@ export const TextSecondaryDarkTheme: TextTheme = {
 
 export const TextErrorTheme: TextTheme = {
   ...TextBaseSizesTheme,
-  '--crm-ui-kit-text-color': 'var(--crm-ui-kit-color-error)',
+  '--crm-ui-kit-text-color': 'var(--crm-ui-kit-palette-text-error)',
+  '--crm-ui-kit-text-font': 'PT Sans',
+};
+
+/** Takes the text colour of the parent element. */
+export const TextInheritColorTheme: TextTheme = {
+  ...TextBaseSizesTheme,
+  '--crm-ui-kit-text-color': 'inherit',
   '--crm-ui-kit-text-font': 'PT Sans',
 };

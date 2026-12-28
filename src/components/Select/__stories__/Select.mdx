@@ -12,6 +12,12 @@ import * as SelectStories from './Select.stories'
 
 <CodeBlock of={SelectStories.Default} />
 
+## Содержимое пункта и подсказка
+
+`option` это строка или компонент (для разметки по месту подойдёт `() => h(...)`). Пункт и кнопка списка показывают `title` как всплывающую подсказку. У строки без `title` подсказкой служит сама строка, для компонента `title` обязателен. Если у `SelectItem` свой слот, подсказку пункту задают атрибутом `title`.
+
+<Canvas of={SelectStories.CustomContent} />
+
 ## Props
 
 <Controls />

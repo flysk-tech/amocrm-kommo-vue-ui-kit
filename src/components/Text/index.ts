@@ -5,6 +5,7 @@ export {
   TextSecondaryLightTheme,
   TextSecondaryDarkTheme,
   TextErrorTheme,
+  TextInheritColorTheme,
   TextBaseSizesTheme,
   type TextTheme
 } from './Text.themes'

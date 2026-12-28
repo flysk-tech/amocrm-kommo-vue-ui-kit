@@ -2,5 +2,5 @@ import type { CheckboxProps as CheckboxCoreProps } from '@/components/Checkbox/C
 
 export type CheckboxProps = Omit<
   CheckboxCoreProps,
-  'onChange' | 'value' | 'isDisabled' | 'isChecked' | 'isDefaultChecked'
+  'onChange' | 'value' | 'isDisabled' | 'isChecked' | 'isDefaultChecked' | 'modelValue'
 >

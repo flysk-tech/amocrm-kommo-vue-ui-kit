@@ -15,7 +15,9 @@ describe('Skeleton', () => {
     expect(element.getAttribute('aria-hidden')).toBe('true')
     expect(element.style.width).toBe('120px')
     expect(element.style.height).toBe('1rem')
-    expect(element.style.getPropertyValue('--crm-ui-kit-skeleton-border-radius')).toBe('3px')
+    expect(element.style.getPropertyValue('--crm-ui-kit-skeleton-border-radius')).toBe(
+      'var(--crm-ui-kit-border-radius-default)'
+    )
     expect(wrapper.find(`.${styles.layer}`).exists()).toBe(true)
   })
 

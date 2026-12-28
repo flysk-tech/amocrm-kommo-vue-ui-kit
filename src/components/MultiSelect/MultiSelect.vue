@@ -116,7 +116,7 @@ const handleToggleItem = (item: MultiSelectItem) => {
 }
 
 const handleToggleGroup = (groupId: string | number) => {
-  const groupItems = allItems.value.filter(item => item.group === groupId)
+  const groupItems = getShownGroupItems(groupId)
   if (groupItems.length === 0) return
 
   const allSelected = groupItems.every(item => currentValues.value.has(item.value))
@@ -155,13 +155,17 @@ const getGroupItems = (groupId: string | number): MultiSelectItem[] => {
   return allItems.value.filter(item => item.group === groupId)
 }
 
+// The group checkbox works with the items the search shows, hidden ones keep their state
+const getShownGroupItems = (groupId: string | number): MultiSelectItem[] =>
+  getGroupItems(groupId).filter(item => !currentIsOpen.value || isItemMatchingSearch(item))
+
 const isGroupAllSelected = (groupId: string | number): boolean => {
-  const groupItems = getGroupItems(groupId)
+  const groupItems = getShownGroupItems(groupId)
   return groupItems.length > 0 && groupItems.every(item => currentValues.value.has(item.value))
 }
 
 const isGroupPartiallySelected = (groupId: string | number): boolean => {
-  const groupItems = getGroupItems(groupId)
+  const groupItems = getShownGroupItems(groupId)
   const selectedCount = groupItems.filter(item => currentValues.value.has(item.value)).length
   return selectedCount > 0 && selectedCount < groupItems.length
 }

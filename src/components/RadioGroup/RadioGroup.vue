@@ -29,6 +29,8 @@ const props = withDefaults(defineProps<Props>(), {
 })
 
 const emit = defineEmits<{
+  /** Another radio button is selected: its value, for `v-model`. */
+  (e: 'update:modelValue', value: string): void
   /** Another radio button is selected: its value. */
   (e: 'change', value: string): void
 }>()
@@ -42,14 +44,15 @@ defineSlots<{
 
 const handleChange = (event: Event) => {
   const target = event.target as HTMLInputElement
+  emit('update:modelValue', target.value)
   emit('change', target.value)
 }
 
 // Use reactive getters for proper reactivity propagation
 const context = reactive({
   get name() { return props.name },
-  get value() { return props.value },
-  get defaultValue() { return props.defaultValue },
+  get value() { return props.modelValue ?? props.value },
+  get defaultValue() { return props.modelValue === undefined ? props.defaultValue : undefined },
   get isDisabled() { return props.isDisabled },
   onChange: handleChange,
 })

@@ -1,6 +1,7 @@
 <template>
   <li
     ref="itemRef"
+    :title="title"
     v-bind="$attrs"
     :class="[
       styles.item,
@@ -14,15 +15,18 @@
     @click="handleClick"
   >
     <slot>
-      <Option>{{ item.option }}</Option>
+      <Option>
+        <OptionContent :item="item" />
+      </Option>
     </slot>
   </li>
 </template>
 
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { ref, computed, useSlots } from 'vue'
 import { useSelectContext } from '../../Select.context'
-import type { SelectItem } from '../../Select.types'
+import type { AnySelectItem } from '../../Select.types'
+import OptionContent, { getSelectItemTitle } from '../Option/OptionContent'
 import Option from '../Option/Option.vue'
 import type { SelectItemThemeType } from './Item.themes'
 import styles from './Item.module.scss'
@@ -35,8 +39,8 @@ defineSlots<{
 }>()
 
 const props = defineProps<{
-  /** The option, `{ value, option }`. */
-  item: SelectItem
+  /** The option, `{ value, option, title? }`; `option` is a string or a component. */
+  item: AnySelectItem
   /** Position in the list, used for the keyboard hover. */
   index: number
   /** CSS class of the item. */
@@ -51,6 +55,11 @@ const itemRef = ref<HTMLLIElement | null>(null)
 
 const isSelected = computed(() => selectContext.value?.value === props.item.value)
 const isHovered = computed(() => selectContext.hoveredIndex === props.index)
+
+const slots = useSlots()
+
+// With custom content the tooltip is up to the parent, which can pass `title` itself
+const title = computed(() => (slots.default ? undefined : getSelectItemTitle(props.item)))
 
 const handleClick = (e: MouseEvent) => {
   e.preventDefault()

@@ -320,3 +320,58 @@ describe('Input', () => {
     expect(input.classList.contains('custom-class')).toBe(false)
   })
 })
+
+describe('Input before/after areas', () => {
+  const renderWithSlots = () =>
+    render(Input, {
+      props: { theme: InputLightTheme },
+      attrs: { placeholder: basePlaceholderText },
+      slots: {
+        before: '<span>before text</span>',
+        after: '<span>after text</span><button type="button">clear</button>',
+      },
+    })
+
+  it('should render the before slot ahead of the input', () => {
+    const { container } = renderWithSlots()
+
+    const before = container.querySelector(`.${styles.before}`)
+    const input = screen.getByPlaceholderText(basePlaceholderText)
+    expect(before).toHaveTextContent('before text')
+    expect(before!.nextElementSibling).toBe(input)
+    expect(input).toHaveClass(styles.has_before)
+  })
+
+  it('should not render the before area without the slot', () => {
+    const { container } = render(Input, { props: { theme: InputLightTheme } })
+
+    expect(container.querySelector(`.${styles.before}`)).toBeNull()
+  })
+
+  it.each(['before text', 'after text'])('should focus the input on click on "%s"', async (text) => {
+    renderWithSlots()
+
+    await userEvent.click(screen.getByText(text))
+
+    expect(screen.getByPlaceholderText(basePlaceholderText)).toHaveFocus()
+  })
+
+  it('should leave focus on an interactive element inside a slot', async () => {
+    renderWithSlots()
+
+    await userEvent.click(screen.getByRole('button'))
+
+    expect(screen.getByRole('button')).toHaveFocus()
+  })
+
+  it('should focus the input when an ancestor of the component is focusable', async () => {
+    render({
+      components: { Input },
+      template: '<div tabindex="-1"><Input><template #before><span>icon</span></template></Input></div>',
+    })
+
+    await userEvent.click(screen.getByText('icon'))
+
+    expect(screen.getByRole('textbox')).toHaveFocus()
+  })
+})

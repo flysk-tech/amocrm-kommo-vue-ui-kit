@@ -35,7 +35,7 @@ import BaseList from '@/components/List/List.vue'
 import type { ListThemeType } from '@/components/List'
 import { useSelectContext } from '../../Select.context'
 import { useOnOutsideClick } from '@/composables/useOnOutsideClick'
-import type { SelectItem } from '../../Select.types'
+import type { AnySelectItem } from '../../Select.types'
 
 const DISPLAY_NAME = 'Select.List'
 
@@ -60,12 +60,12 @@ const listRef = ref<InstanceType<typeof BaseList> | null>(null)
 const slots = useSlots()
 
 // Options in keyboard navigation order, refreshed on every render
-let items: SelectItem[] = []
+let items: AnySelectItem[] = []
 
 // The keyboard position; until an arrow is pressed it is the selected option
 const getHoveredIndex = () => {
   items = flattenVNodes(slots.default?.() ?? [])
-    .map((child) => child.props?.item as SelectItem)
+    .map((child) => child.props?.item as AnySelectItem)
     .filter(Boolean)
 
   if (selectContext.hoveredIndex >= 0) return selectContext.hoveredIndex

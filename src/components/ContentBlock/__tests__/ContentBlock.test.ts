@@ -63,7 +63,7 @@ describe('ContentBlock', () => {
     expect(element).toHaveStyle({
       '--crm-ui-kit-content-block-box-sizing': 'border-box',
       '--crm-ui-kit-content-block-padding': '18px 18px 29px',
-      '--crm-ui-kit-content-block-border-radius': '3px',
+      '--crm-ui-kit-content-block-border-radius': 'var(--crm-ui-kit-border-radius-default)',
     })
   })
 

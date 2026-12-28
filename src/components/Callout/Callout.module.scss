@@ -28,3 +28,15 @@
 .action {
   flex-shrink: 0;
 }
+
+// Room for the 24px cross, so that neither the text nor the action runs under it
+.closable {
+  position: relative;
+  padding-right: calc(var(--crm-ui-kit-callout-padding) + 32px);
+}
+
+.closeButton {
+  position: absolute;
+  top: var(--crm-ui-kit-callout-padding);
+  right: var(--crm-ui-kit-callout-padding);
+}

@@ -1,4 +1,6 @@
+import { amoNativeColors } from '@storybook-utils/utils/a11y'
 import type { Meta, StoryObj } from '@storybook/vue3'
+import { ref } from 'vue'
 import { CanvasCentered } from '@storybook-utils/constants'
 import Callout from '../Callout.vue'
 import Text from '@/components/Text/Text.vue'
@@ -54,7 +56,8 @@ import { Callout, CalloutWarningTheme } from '@flysk-tech/amocrm-kommo-vue-ui-ki
 /**
  * Плашка с важным сообщением. Вид и иконку задаёт тема: `CalloutInfoTheme`, `CalloutSuccessTheme`,
  * `CalloutWarningTheme` или `CalloutErrorTheme`. Иконку убирает `:isIconAvailable="false"`,
- * кнопку рядом с текстом кладут в слот `action`.
+ * кнопку рядом с текстом кладут в слот `action`,
+ * крестик включает `isClosable`, по нажатию приходит событие `close`.
  *
  * Импорт: `import { Callout, CalloutInfoTheme } from '@flysk-tech/amocrm-kommo-vue-ui-kit'`
  */
@@ -141,7 +144,8 @@ export const CalloutWarning: Story = {
 }
 
 export const WithAction: Story = {
-  parameters: { docs: { source: { code: ACTION_USAGE, language: 'html' } } },
+  parameters: {
+    a11y: amoNativeColors, docs: { source: { code: ACTION_USAGE, language: 'html' } } },
   render: () => ({
     components: { Callout, Text, Button },
     setup() {
@@ -154,6 +158,39 @@ export const WithAction: Story = {
           <template #action>
             <Button :theme="ButtonPrimaryTheme">Оплатить</Button>
           </template>
+        </Callout>
+      </div>
+    `,
+  }),
+}
+
+const CLOSABLE_USAGE = `
+import { ref } from 'vue'
+import { Text, TextPrimaryTheme } from '@flysk-tech/amocrm-kommo-vue-ui-kit/Text'
+import { Callout, CalloutInfoTheme } from '@flysk-tech/amocrm-kommo-vue-ui-kit/Callout'
+
+const isVisible = ref(true)
+
+<template>
+  <Callout v-if="isVisible" :theme="CalloutInfoTheme" isClosable @close="isVisible = false">
+    <Text :theme="TextPrimaryTheme" size="m">Lorem ipsum dolor sit amet.</Text>
+  </Callout>
+</template>
+`
+
+export const Closable: Story = {
+  parameters: { docs: { source: { code: CLOSABLE_USAGE, language: 'html' } } },
+  render: () => ({
+    components: { Callout, Text },
+    setup() {
+      const isVisible = ref(true)
+
+      return { isVisible, CalloutInfoTheme, TextPrimaryTheme }
+    },
+    template: `
+      <div style="width: 520px; max-width: 100%">
+        <Callout v-if="isVisible" :theme="CalloutInfoTheme" isClosable @close="isVisible = false">
+          <Text :theme="TextPrimaryTheme" size="m">Расшифровка появится через несколько минут.</Text>
         </Callout>
       </div>
     `,

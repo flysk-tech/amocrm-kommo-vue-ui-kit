@@ -12,7 +12,7 @@ export type BadgeThemeType = {
 
 const BadgeBaseThemeValues = {
   '--crm-ui-kit-badge-height': '20px',
-  '--crm-ui-kit-badge-border-radius': '3px',
+  '--crm-ui-kit-badge-border-radius': 'var(--crm-ui-kit-border-radius-default)',
   '--crm-ui-kit-badge-padding': '0 8px',
   '--crm-ui-kit-badge-font-weight': '700',
 }

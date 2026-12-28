@@ -13,6 +13,10 @@ const preview: Preview = {
         date: /Date$/,
       },
     },
+    a11y: {
+      // Violations fail `yarn test:stories`
+      test: 'error',
+    },
     backgrounds: {
       disable: true,
     },

@@ -112,7 +112,7 @@ describe('Text', () => {
       const { container } = renderText({ theme: TextErrorTheme })
       const span = container.querySelector('span')
       expect(span).toHaveStyle({
-        '--crm-ui-kit-text-color': 'var(--crm-ui-kit-color-error)',
+        '--crm-ui-kit-text-color': 'var(--crm-ui-kit-palette-text-error)',
       })
     })
   })

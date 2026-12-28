@@ -2,7 +2,7 @@
   <div
     v-bind="$attrs"
     ref="blockRef"
-    :class="styles.block"
+    :class="[styles.block, theme['--crm-ui-kit-content-block-border'] && styles.bordered]"
     :style="theme"
   >
     <slot />
