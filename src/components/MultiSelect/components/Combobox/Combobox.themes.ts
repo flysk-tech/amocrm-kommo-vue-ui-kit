@@ -25,7 +25,8 @@ export const MultiSelectComboboxTheme: MultiSelectComboboxThemeType = {
   '--crm-ui-kit-multiselect-combobox-placeholder-color': 'var(--crm-ui-kit-palette-placeholder-primary)',
   '--crm-ui-kit-multiselect-combobox-background-color': 'var(--crm-ui-kit-palette-background-primary)',
   '--crm-ui-kit-multiselect-combobox-border': '1px solid var(--crm-ui-kit-palette-border-default)',
-  '--crm-ui-kit-multiselect-combobox-border-radius': '3px',
+  '--crm-ui-kit-multiselect-combobox-border-radius':
+    'var(--crm-ui-kit-border-radius-default)',
   '--crm-ui-kit-multiselect-combobox-hover-border-color': 'var(--crm-ui-kit-palette-border-default)',
   '--crm-ui-kit-multiselect-combobox-focus-border-color': 'var(--crm-ui-kit-palette-border-active)',
   '--crm-ui-kit-multiselect-combobox-error-border-color': 'var(--crm-ui-kit-color-error)',

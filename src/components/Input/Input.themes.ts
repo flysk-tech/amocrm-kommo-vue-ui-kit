@@ -37,6 +37,9 @@ type InputThemeKey =
 
 export type InputTheme = {
   [K in InputThemeKey]: string;
+} & {
+  // Optional so that hand-written themes without it stay valid
+  '--crm-ui-kit-input-before-min-width'?: string;
 };
 
 const InputBaseValues: Omit<
@@ -61,7 +64,7 @@ const InputBaseValues: Omit<
     'var(--crm-ui-kit-palette-placeholder-primary)',
   '--crm-ui-kit-input-error-placeholder-color':
     'var(--crm-ui-kit-palette-placeholder-primary)',
-  '--crm-ui-kit-input-error-description-color': 'var(--crm-ui-kit-color-error)',
+  '--crm-ui-kit-input-error-description-color': 'var(--crm-ui-kit-palette-text-error)',
   '--crm-ui-kit-input-background-color':
     'var(--crm-ui-kit-palette-background-primary)',
   '--crm-ui-kit-input-font-size': 'var(--crm-ui-kit-base-font-size)',
@@ -70,10 +73,11 @@ const InputBaseValues: Omit<
   '--crm-ui-kit-input-disabled-opacity': '0.6',
   '--crm-ui-kit-input-disabled-background-color': 'transparent',
   '--crm-ui-kit-input-error-placement-right-width': '250px',
+  '--crm-ui-kit-input-before-min-width': '36px',
   '--crm-ui-kit-input-after-min-width': '36px',
   '--crm-ui-kit-input-error-description-offset-placement-bottom': '5px',
   '--crm-ui-kit-input-error-description-offset-placement-right': '10px',
-  '--crm-ui-kit-input-border-radius': '3px',
+  '--crm-ui-kit-input-border-radius': 'var(--crm-ui-kit-border-radius-default)',
   '--crm-ui-kit-input-padding-right': '9px',
   '--crm-ui-kit-input-padding-left': '9px',
   '--crm-ui-kit-input-height': '34px',

@@ -19,9 +19,9 @@ const themeMap = {
 }
 
 /**
- * Флажок без подписи, подпись даёт обёртка `Label`. `v-model` не поддерживается:
- * состояние передают в `isChecked` и обновляют в `@change`, либо задают `isDefaultChecked`
- * и оставляют хранение самому полю.
+ * Флажок без подписи, подпись даёт обёртка `Label`. Состояние связывают через `v-model`.
+ * Можно также передать `isChecked` и обновлять его в `@change` или задать `isDefaultChecked`
+ * и оставить хранение самому полю.
  *
  * Импорт: `import { Checkbox, CheckboxLightTheme, Label, CheckboxLabelTheme } from '@flysk-tech/amocrm-kommo-vue-ui-kit'`
  */
@@ -54,6 +54,25 @@ export const Default: Story = {
       </Label>
     `,
   }),
+}
+
+export const VModel: Story = {
+  render: (args) => ({
+    components: { Checkbox, Label },
+    setup() {
+      const checked = ref(true)
+
+      return { args, checked, CheckboxLabelTheme, CheckboxLightTheme }
+    },
+    template: `
+      <Label :theme="CheckboxLabelTheme" textPlacement="right" :isCentered="true" :text="checked ? 'Включено' : 'Выключено'">
+        <Checkbox :theme="CheckboxLightTheme" v-bind="args" v-model="checked" />
+      </Label>
+    `,
+  }),
+  parameters: {
+    docs: { description: { story: 'Состояние связано через `v-model`.' } },
+  },
 }
 
 export const Uncontrolled: Story = {

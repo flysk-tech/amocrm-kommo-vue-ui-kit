@@ -1,3 +1,4 @@
+import { amoNativeColors } from '@storybook-utils/utils/a11y'
 import type { Meta, StoryObj } from '@storybook/vue3'
 
 import FilterTabs from '../FilterTabs.vue'
@@ -55,6 +56,7 @@ export const Default: Story = {
     `,
   }),
   parameters: {
+    a11y: amoNativeColors,
     docs: { description: { story: 'Одиночный выбор и кнопка «Выбрать все».' } },
   },
 }
@@ -83,6 +85,7 @@ export const MultiSelect: Story = {
     `,
   }),
   parameters: {
+    a11y: amoNativeColors,
     docs: { description: { story: 'Можно выбрать несколько вкладок сразу.' } },
   },
 }

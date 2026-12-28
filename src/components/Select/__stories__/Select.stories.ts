@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/vue3'
-import { ref } from 'vue'
+import { h, ref } from 'vue'
 
 import Select from '../Select.vue'
 import SelectTrigger from '../components/Button/Button.vue'
@@ -70,7 +70,8 @@ const handleChange = (item) => {
  * - `SelectTrigger` (`SelectButtonLightTheme` или `SelectButtonDarkTheme`) открывает список,
  *   внутри него `SelectValue`, `SelectArrow` (`SelectArrowTheme`) и при необходимости `SelectIcon` (`SelectIconTheme`);
  * - `SelectList` (`SelectListTheme`) содержит пункты;
- * - `SelectItem` (`SelectItemTheme`) получает `item` вида `{ value, option }` и порядковый `index`,
+ * - `SelectItem` (`SelectItemTheme`) получает `item` вида `{ value, option, title }` и порядковый `index`;
+ *   `option` это строка, VNode или компонент, `title` задаёт подсказку (для не строки обязателен),
  *   свой вид текста внутри него даёт `SelectOption`.
  *
  * Значение передают в `value` и обновляют в `@change(item)`, либо задают `defaultValue`.
@@ -296,4 +297,35 @@ export const SelectButtonDark: Story = {
       </Select>
     `,
   }),
+}
+
+export const CustomContent: Story = {
+  render: () => ({
+    components: { Select, SelectTrigger, SelectValue, SelectArrow, SelectList, SelectItem },
+    setup() {
+      const items = [
+        { value: 'call', option: h('span', [h('b', 'Звонок'), ', 15 минут']), title: 'Звонок, 15 минут' },
+        { value: 'meeting', option: 'Встреча с клиентом в офисе', title: 'Встреча в офисе, 1 час' },
+      ]
+
+      return {
+        items,
+        SelectRootTheme, SelectButtonLightTheme, SelectArrowTheme, SelectListTheme, SelectItemTheme,
+      }
+    },
+    template: `
+      <Select :theme="SelectRootTheme" :defaultValue="items[0]">
+        <SelectTrigger :theme="SelectButtonLightTheme">
+          <SelectValue />
+          <SelectArrow :theme="SelectArrowTheme" />
+        </SelectTrigger>
+        <SelectList :theme="SelectListTheme">
+          <SelectItem v-for="(item, index) in items" :key="item.value" :theme="SelectItemTheme" :item="item" :index="index" />
+        </SelectList>
+      </Select>
+    `,
+  }),
+  parameters: {
+    docs: { description: { story: 'Своя разметка в пункте и подсказка из `title`.' } },
+  },
 }

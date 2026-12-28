@@ -29,6 +29,6 @@ export const Default: Story = {
 export const Disabled: Story = {
   render: () => ({
     components: { BaseInput },
-    template: '<BaseInput :isDisabled="true" value="Отключенное поле" />',
+    template: '<BaseInput :isDisabled="true" value="Отключенное поле" aria-label="Название сделки" />',
   }),
 }

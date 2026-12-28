@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { render, screen } from '@testing-library/vue'
 import userEvent from '@testing-library/user-event'
+import { defineComponent, ref } from 'vue'
 import Switcher from '../Switcher.vue'
 import { SwitcherPrimaryTheme } from '../Switcher.themes'
 import styles from '../Switcher.module.scss'
@@ -146,5 +147,56 @@ describe('Switcher', () => {
     renderSwitcher({}, { 'aria-label': 'Toggle notifications' })
     const switchEl = screen.getByRole('switch')
     expect(switchEl).toHaveAttribute('aria-label', 'Toggle notifications')
+  })
+})
+
+describe('Switcher v-model', () => {
+  const Host = defineComponent({
+    components: { Switcher },
+    props: { initial: { type: Boolean, default: false } },
+    setup(props) {
+      const checked = ref(props.initial)
+      const seenInChange: boolean[] = []
+      const onChange = () => seenInChange.push(checked.value)
+
+      return { checked, seenInChange, onChange, theme: SwitcherPrimaryTheme }
+    },
+    template: `
+      <Switcher :theme="theme" v-model="checked" @change="onChange" />
+      <span data-testid="model">{{ checked }}</span>
+      <span data-testid="seen">{{ seenInChange.join() }}</span>
+      <button @click="checked = !checked">toggle</button>
+    `,
+  })
+
+  it('should update the model before the change listener runs', async () => {
+    render(Host)
+
+    await userEvent.click(screen.getByRole('checkbox'))
+
+    expect(screen.getByTestId('model')).toHaveTextContent('true')
+    expect(screen.getByTestId('seen')).toHaveTextContent('true')
+  })
+
+  it('should follow model changes made by the parent', async () => {
+    render(Host, { props: { initial: true } })
+    const input = screen.getByRole('checkbox')
+    expect(input).toBeChecked()
+
+    await userEvent.click(screen.getByRole('button'))
+
+    expect(input).not.toBeChecked()
+  })
+
+  it('should prefer modelValue over isChecked and isDefaultChecked', () => {
+    renderSwitcher({ modelValue: false, isChecked: true, isDefaultChecked: true })
+
+    expect(screen.getByRole('switch')).not.toBeChecked()
+  })
+
+  it('should not override the native checked attribute when modelValue is absent', () => {
+    renderSwitcher({}, { checked: true })
+
+    expect(screen.getByRole('switch')).toBeChecked()
   })
 })

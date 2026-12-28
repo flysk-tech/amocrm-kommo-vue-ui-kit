@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/vue'
-import { defineComponent } from 'vue'
+import { defineComponent, nextTick, ref } from 'vue'
 import { RadioGroup, RadioGroupTheme, RadioGroupItemRootTheme, RadioPrimaryTheme } from '..'
 import { ItemRoot } from '../components/ItemRoot'
 import { Radio } from '../components/Radio'
@@ -179,5 +179,46 @@ describe('RadioGroup', () => {
 
     const group = screen.getByRole('radiogroup')
     expect(group).toBeInTheDocument()
+  })
+})
+
+describe('RadioGroup v-model', () => {
+  it('should prefer modelValue over value and defaultValue', () => {
+    renderRadioGroup({ modelValue: 'option2', value: 'option1', defaultValue: 'option1' })
+
+    expect(screen.getByDisplayValue('option2')).toBeChecked()
+    expect(screen.getByDisplayValue('option1')).not.toBeChecked()
+  })
+
+  it('should emit update:modelValue with the selected value', () => {
+    const onUpdate = vi.fn()
+    renderRadioGroup({ modelValue: 'option1', 'onUpdate:modelValue': onUpdate })
+
+    fireEvent.click(screen.getByDisplayValue('option2'))
+
+    expect(onUpdate).toHaveBeenCalledWith('option2')
+  })
+
+  it('should follow modelValue changes made by the parent', async () => {
+    const selected = ref('option1')
+    render({
+      components: { RadioGroup, ItemRoot, Radio },
+      setup: () => ({ selected, RadioGroupTheme, RadioGroupItemRootTheme, RadioPrimaryTheme }),
+      template: `
+        <RadioGroup :theme="RadioGroupTheme" name="group" v-model="selected">
+          <ItemRoot value="option1" :theme="RadioGroupItemRootTheme">
+            <Radio :theme="RadioPrimaryTheme" />
+          </ItemRoot>
+          <ItemRoot value="option2" :theme="RadioGroupItemRootTheme">
+            <Radio :theme="RadioPrimaryTheme" />
+          </ItemRoot>
+        </RadioGroup>
+      `,
+    })
+
+    selected.value = 'option2'
+    await nextTick()
+
+    expect(screen.getByDisplayValue('option2')).toBeChecked()
   })
 })

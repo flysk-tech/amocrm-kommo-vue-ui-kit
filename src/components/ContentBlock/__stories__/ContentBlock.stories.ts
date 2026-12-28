@@ -3,10 +3,15 @@ import type { Meta, StoryObj } from '@storybook/vue3'
 import ContentBlock from '../ContentBlock.vue'
 import Text from '@/components/Text/Text.vue'
 import { TextPrimaryTheme } from '@/components/Text/Text.themes'
-import { ContentBlockTheme } from '../ContentBlock.themes'
+import {
+  ContentBlockTheme,
+  ContentBlockPrimaryTheme,
+  ContentBlockSecondaryTheme,
+} from '../ContentBlock.themes'
 
 /**
- * Блок с фоном и тенью для карточек и групп настроек. Содержимое кладут в слот по умолчанию.
+ * Блок с фоном для карточек и групп настроек. `ContentBlockPrimaryTheme` (она же `ContentBlockTheme`)
+ * даёт тень, `ContentBlockSecondaryTheme` рамку. Содержимое кладут в слот по умолчанию.
  *
  * Импорт: `import { ContentBlock, ContentBlockTheme } from '@flysk-tech/amocrm-kommo-vue-ui-kit'`
  */
@@ -28,6 +33,31 @@ export const Default: Story = {
     setup() { return { args, ContentBlockTheme, TextPrimaryTheme } },
     template: `
       <ContentBlock :theme="ContentBlockTheme" v-bind="args">
+        <Text :theme="TextPrimaryTheme" size="l">Настройки расшифровки звонков.</Text>
+      </ContentBlock>
+    `,
+  }),
+}
+
+export const Secondary: Story = {
+  render: () => ({
+    components: { ContentBlock, Text },
+    setup() { return { ContentBlockSecondaryTheme, TextPrimaryTheme } },
+    template: `
+      <ContentBlock :theme="ContentBlockSecondaryTheme">
+        <Text :theme="TextPrimaryTheme" size="l">Настройки расшифровки звонков.</Text>
+      </ContentBlock>
+    `,
+  }),
+}
+
+export const Primary: Story = {
+  tags: ['!dev'],
+  render: () => ({
+    components: { ContentBlock, Text },
+    setup() { return { ContentBlockPrimaryTheme, TextPrimaryTheme } },
+    template: `
+      <ContentBlock :theme="ContentBlockPrimaryTheme">
         <Text :theme="TextPrimaryTheme" size="l">Настройки расшифровки звонков.</Text>
       </ContentBlock>
     `,

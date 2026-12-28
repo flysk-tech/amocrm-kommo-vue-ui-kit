@@ -254,3 +254,25 @@ describe('TextArea', () => {
     expect(element.classList.contains(styles.textarea)).toBe(true)
   })
 })
+
+describe('TextArea rows and error text', () => {
+  it('should pass rows to the textarea', () => {
+    renderTextArea({ rows: 5 })
+
+    expect(screen.getByPlaceholderText(basePlaceholderText)).toHaveAttribute('rows', '5')
+  })
+
+  it('should not set rows by default', () => {
+    renderTextArea()
+
+    expect(screen.getByPlaceholderText(basePlaceholderText)).not.toHaveAttribute('rows')
+  })
+
+  it('should paint the error text with the error colour', () => {
+    renderTextArea({ isInvalid: true, invalidDescription: 'Required' })
+
+    expect(screen.getByText('Required')).toHaveStyle({
+      '--crm-ui-kit-text-color': 'var(--crm-ui-kit-textarea-error-color)',
+    })
+  })
+})

@@ -12,7 +12,8 @@ const SkeletonBaseThemeValues = {
 
 export const SkeletonPrimaryTheme: SkeletonThemeType = {
   ...SkeletonBaseThemeValues,
-  '--crm-ui-kit-skeleton-border-radius': '3px',
+  '--crm-ui-kit-skeleton-border-radius':
+    'var(--crm-ui-kit-border-radius-default)',
 }
 
 export const SkeletonCirclePrimaryTheme: SkeletonThemeType = {

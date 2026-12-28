@@ -1,6 +1,7 @@
 <template>
   <SelectButton
     ref="buttonRef"
+    :title="title"
     v-bind="$attrs"
     :theme="theme"
     :is-disabled="selectContext.isDisabled"
@@ -12,10 +13,11 @@
 </template>
 
 <script setup lang="ts">
-import { ref, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
 import SelectButton from '@/components/SelectButton/SelectButton.vue'
 import type { SelectButtonThemeType } from '@/components/SelectButton'
 import { useSelectContext } from '../../Select.context'
+import { getSelectItemTitle } from '../Option/OptionContent'
 
 const DISPLAY_NAME = 'Select.Button'
 
@@ -32,6 +34,11 @@ defineProps<{
 const selectContext = useSelectContext(DISPLAY_NAME)
 
 const buttonRef = ref<InstanceType<typeof SelectButton> | null>(null)
+
+// Lets a truncated value be read without opening the list
+const title = computed(() =>
+  selectContext.value ? getSelectItemTitle(selectContext.value) : undefined
+)
 
 const handleToggle = () => {
   selectContext.onOpen(!selectContext.isOpened)

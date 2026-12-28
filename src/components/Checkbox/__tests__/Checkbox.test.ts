@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { render, screen } from '@testing-library/vue'
 import userEvent from '@testing-library/user-event'
+import { defineComponent, ref } from 'vue'
 import Checkbox from '../Checkbox.vue'
 import { CheckboxLightTheme, CheckboxDarkTheme } from '../Checkbox.themes'
 import styles from '../Checkbox.module.scss'
@@ -184,5 +185,56 @@ describe('Checkbox', () => {
     renderCheckbox({}, { 'aria-label': 'Accept terms' })
     const checkbox = screen.getByRole('checkbox')
     expect(checkbox).toHaveAttribute('aria-label', 'Accept terms')
+  })
+})
+
+describe('Checkbox v-model', () => {
+  const Host = defineComponent({
+    components: { Checkbox },
+    props: { initial: { type: Boolean, default: false } },
+    setup(props) {
+      const checked = ref(props.initial)
+      const seenInChange: boolean[] = []
+      const onChange = () => seenInChange.push(checked.value)
+
+      return { checked, seenInChange, onChange, theme: CheckboxLightTheme }
+    },
+    template: `
+      <Checkbox :theme="theme" v-model="checked" @change="onChange" />
+      <span data-testid="model">{{ checked }}</span>
+      <span data-testid="seen">{{ seenInChange.join() }}</span>
+      <button @click="checked = !checked">toggle</button>
+    `,
+  })
+
+  it('should update the model before the change listener runs', async () => {
+    render(Host)
+
+    await userEvent.click(screen.getByRole('checkbox'))
+
+    expect(screen.getByTestId('model')).toHaveTextContent('true')
+    expect(screen.getByTestId('seen')).toHaveTextContent('true')
+  })
+
+  it('should follow model changes made by the parent', async () => {
+    render(Host, { props: { initial: true } })
+    const input = screen.getByRole('checkbox')
+    expect(input).toBeChecked()
+
+    await userEvent.click(screen.getByRole('button'))
+
+    expect(input).not.toBeChecked()
+  })
+
+  it('should prefer modelValue over isChecked and isDefaultChecked', () => {
+    renderCheckbox({ modelValue: false, isChecked: true, isDefaultChecked: true })
+
+    expect(screen.getByRole('checkbox')).not.toBeChecked()
+  })
+
+  it('should not override the native checked attribute when modelValue is absent', () => {
+    renderCheckbox({}, { checked: true })
+
+    expect(screen.getByRole('checkbox')).toBeChecked()
   })
 })

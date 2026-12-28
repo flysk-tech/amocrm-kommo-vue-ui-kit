@@ -7,9 +7,9 @@ import { LabelTheme } from '@/components/Label/Label.themes'
 import { SwitcherPrimaryTheme } from '../Switcher.themes'
 
 /**
- * Переключатель «вкл/выкл», подпись даёт обёртка `Label`. `v-model` не поддерживается:
- * состояние передают в `isChecked` и обновляют в `@change`, либо задают `isDefaultChecked`
- * и оставляют хранение самому полю.
+ * Переключатель «вкл/выкл», подпись даёт обёртка `Label`. Состояние связывают через `v-model`.
+ * Можно также передать `isChecked` и обновлять его в `@change` или задать `isDefaultChecked`
+ * и оставить хранение самому полю.
  *
  * Импорт: `import { Switcher, SwitcherPrimaryTheme, Label, LabelTheme } from '@flysk-tech/amocrm-kommo-vue-ui-kit'`
  */
@@ -40,6 +40,25 @@ export const Default: Story = {
       </Label>
     `,
   }),
+}
+
+export const VModel: Story = {
+  render: (args) => ({
+    components: { Switcher, Label },
+    setup() {
+      const checked = ref(true)
+
+      return { args, checked, LabelTheme, SwitcherPrimaryTheme }
+    },
+    template: `
+      <Label :theme="LabelTheme" textPlacement="right" :isCentered="true" :text="checked ? 'Включено' : 'Выключено'">
+        <Switcher :theme="SwitcherPrimaryTheme" v-bind="args" v-model="checked" />
+      </Label>
+    `,
+  }),
+  parameters: {
+    docs: { description: { story: 'Состояние связано через `v-model`.' } },
+  },
 }
 
 export const Uncontrolled: Story = {

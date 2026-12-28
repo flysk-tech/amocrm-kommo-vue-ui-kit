@@ -30,6 +30,17 @@ jobs:
       - run: yarn install --frozen-lockfile
       - run: yarn test --run
 
+  story-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: yarn
+      - run: yarn install --frozen-lockfile
+      - run: yarn test:stories
+
   build:
     runs-on: ubuntu-latest
     steps:
@@ -41,3 +52,22 @@ jobs:
       - run: yarn install --frozen-lockfile
       - run: yarn build:package
       - run: npm pack --dry-run
+
+  visual-tests:
+    # Snapshots are shot on arm64 in this exact image (see scripts/generate_env.docker.sh)
+    runs-on: ubuntu-24.04-arm
+    container:
+      image: mcr.microsoft.com/playwright:v1.47.0-focal
+      options: --ipc=host --user root
+    env:
+      HOME: /root
+    steps:
+      - uses: actions/checkout@v4
+      # The image ships Node 20.17, older than Vite 7 declares; the tests run fine on it
+      - run: corepack enable && yarn install --frozen-lockfile --ignore-engines --ignore-scripts
+      - run: yarn test:e2e:ci
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: visual-diff
+          path: __diff_output__

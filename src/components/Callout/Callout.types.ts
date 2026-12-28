@@ -10,4 +10,9 @@ export interface CalloutProps {
    * @default true
    */
   isIconAvailable?: boolean
+  /**
+   * Shows a close cross in the top right corner that emits `close`.
+   * @default false
+   */
+  isClosable?: boolean
 }

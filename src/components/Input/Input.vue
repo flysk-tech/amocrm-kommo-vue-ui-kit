@@ -9,6 +9,7 @@
       ]"
     >
       <div
+        ref="containerRef"
         :class="[
           styles.input_container,
           {
@@ -16,11 +17,18 @@
             [styles.disabled]: isDisabled
           }
         ]"
+        @mousedown="handleContainerMouseDown"
       >
+        <div v-if="$slots.before" :class="styles.before">
+          <slot name="before" />
+        </div>
         <BaseInput
           v-bind="inputAttrs"
           ref="inputRef"
-          :class="{ [styles.has_after]: Boolean(after) || Boolean($slots.after) }"
+          :class="{
+            [styles.has_before]: Boolean($slots.before),
+            [styles.has_after]: Boolean(after) || Boolean($slots.after)
+          }"
           :is-disabled="isDisabled"
           :is-readonly="isReadonly"
           :is-placeholder-visible-on-focus="isPlaceholderVisibleOnFocus"
@@ -94,7 +102,9 @@ const props = withDefaults(defineProps<Props>(), {
 const emit = defineEmits<Emits>()
 
 defineSlots<{
-  /** Icon or button inside the field on the right. */
+  /** Icon or button inside the field on the left. A click on a non-interactive part focuses the input. */
+  before?: () => unknown
+  /** Icon or button inside the field on the right. A click on a non-interactive part focuses the input. */
   after?: () => unknown
 }>()
 
@@ -108,6 +118,24 @@ const effectiveTheme = computed(() => props.theme || InputLightTheme)
 const invalidTextTheme = computed(() => ({
   ...InputInvalidTextTheme
 }))
+
+const containerRef = ref<HTMLDivElement | null>(null)
+
+const INTERACTIVE_SELECTOR =
+  'input, textarea, select, button, a[href], label, [tabindex], [role="button"], [contenteditable="true"]'
+
+// A press on the free area of the field focuses the input, interactive slot content keeps its behaviour
+const handleContainerMouseDown = (event: MouseEvent) => {
+  const container = containerRef.value
+  const interactive = (event.target as Element).closest(INTERACTIVE_SELECTOR)
+
+  if (interactive && container?.contains(interactive)) return
+
+  // Keeps the browser from moving focus away after the input gets it
+  event.preventDefault()
+  // The native input inside `BaseInput`
+  ;(inputRef.value as unknown as { inputRef: HTMLInputElement | null })?.inputRef?.focus()
+}
 
 // Обработчики событий
 const handleInput = (event: Event) => {

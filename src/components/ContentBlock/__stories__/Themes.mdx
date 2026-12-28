@@ -1,7 +1,11 @@
 import { Title, Meta, Canvas } from '@storybook/addon-docs/blocks'
 import * as ContentBlock from './ContentBlock.stories'
 import { ThemeVisualization } from '@storybook-utils/components'
-import { ContentBlockTheme } from '../ContentBlock.themes'
+import {
+  ContentBlockTheme,
+  ContentBlockPrimaryTheme,
+  ContentBlockSecondaryTheme,
+} from '../ContentBlock.themes'
 
 <Meta title="Components/ContentBlock/Themes" of={ContentBlock} />
 
@@ -16,3 +20,21 @@ import { ContentBlockTheme } from '@flysk-tech/amocrm-kommo-vue-ui-kit'
 ```
 
 <ThemeVisualization theme={ContentBlockTheme} />
+
+## ContentBlockPrimaryTheme
+
+Та же тема, что и `ContentBlockTheme`.
+
+```typescript
+import { ContentBlockPrimaryTheme } from '@flysk-tech/amocrm-kommo-vue-ui-kit'
+```
+
+<ThemeVisualization theme={ContentBlockPrimaryTheme} />
+
+## ContentBlockSecondaryTheme
+
+```typescript
+import { ContentBlockSecondaryTheme } from '@flysk-tech/amocrm-kommo-vue-ui-kit'
+```
+
+<ThemeVisualization theme={ContentBlockSecondaryTheme} />

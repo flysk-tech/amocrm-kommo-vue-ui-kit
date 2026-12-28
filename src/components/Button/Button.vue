@@ -13,6 +13,7 @@
     ]"
     :style="theme"
     :disabled="(isDisabled || isLoading) && !isClickableWhileDisabled"
+    :aria-busy="isLoading || undefined"
     @click="handleClick"
   >
     <span :class="styles.content">
@@ -30,7 +31,10 @@
       </span>
 
       <!-- Обычное содержимое: в загрузке и успехе скрыто, но держит размер кнопки -->
-      <span :class="[styles.inner, { [styles.invisible]: isContentHidden }]">
+      <span
+        :class="[styles.inner, { [styles.invisible]: isContentHidden }]"
+        :aria-hidden="isReplacedBySuccessText || undefined"
+      >
         <span v-if="before" :class="styles.before">
           <slot name="before">{{ before }}</slot>
         </span>
@@ -88,6 +92,10 @@ defineExpose({
 // The success state wins over loading; without its own text it keeps the label visible
 const isContentHidden = computed(() =>
   shouldShowSuccessfulState.value ? Boolean(props.successfulStateText) : props.isLoading
+)
+
+const isReplacedBySuccessText = computed(
+  () => shouldShowSuccessfulState.value && Boolean(props.successfulStateText)
 )
 
 // Mapping тем для Spinner - точно как в React версии

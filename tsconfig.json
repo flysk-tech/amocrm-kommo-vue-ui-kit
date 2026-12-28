@@ -6,7 +6,8 @@
     "src/**/*.vue",
     "tests/**/*",
     "docs/**/*",
-    ".storybook/constants/**/*"
+    ".storybook/constants/**/*",
+    ".storybook/utils/a11y.ts"
   ],
   "exclude": [
     "src/**/__tests__/*",

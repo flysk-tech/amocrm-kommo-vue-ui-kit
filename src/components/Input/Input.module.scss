@@ -74,11 +74,24 @@
   }
 }
 
+.before,
 .after {
-  min-width: var(--crm-ui-kit-input-after-min-width);
   display: flex;
   align-self: center;
   justify-content: center;
+  flex-shrink: 0;
+}
+
+.before {
+  min-width: var(--crm-ui-kit-input-before-min-width, 36px);
+}
+
+.after {
+  min-width: var(--crm-ui-kit-input-after-min-width);
+}
+
+.has_before {
+  padding-left: 0;
 }
 
 .has_after {

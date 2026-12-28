@@ -45,6 +45,10 @@ export interface RadioGroupProps {
    */
   orientation?: LabelGroupOrientation
   /**
+   * Selected value for `v-model`. Takes precedence over `value` and `defaultValue`.
+   */
+  modelValue?: string
+  /**
    * Selected value when the parent stores it; update it in `@change`.
    */
   value?: string

@@ -1,5 +1,6 @@
 <template>
-  <span
+  <component
+    :is="as"
     v-bind="$attrs"
     :class="[
       styles.text,
@@ -16,7 +17,7 @@
     }"
   >
     <slot />
-  </span>
+  </component>
 </template>
 
 <script setup lang="ts">
@@ -32,6 +33,7 @@ defineSlots<{
 }>()
 
 const props = withDefaults(defineProps<Props>(), {
+  as: 'span',
   isEllipsis: false,
   maxRows: 1,
   style: () => ({})

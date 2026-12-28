@@ -61,19 +61,21 @@ const ButtonBaseThemeValues = {
 
   '--crm-ui-kit-button-border-width': '1px',
   '--crm-ui-kit-button-border-style': 'solid',
-  '--crm-ui-kit-button-border-radius': '3px',
+  '--crm-ui-kit-button-border-radius':
+    'var(--crm-ui-kit-border-radius-default)',
 
   '--crm-ui-kit-button-hover-border-width': '1px',
   '--crm-ui-kit-button-hover-border-style': 'solid',
-  '--crm-ui-kit-button-hover-border-radius': '3px',
+  '--crm-ui-kit-button-hover-border-radius':
+    'var(--crm-ui-kit-border-radius-default)',
 
   '--crm-ui-kit-button-success-color': 'var(--crm-ui-kit-color-white)',
   '--crm-ui-kit-button-success-background-color': 'var(--crm-ui-kit-color-mustard-yellow)',
   '--crm-ui-kit-button-success-hover-background-color': 'var(--crm-ui-kit-color-amber)',
   '--crm-ui-kit-button-success-border-color': 'var(--crm-ui-kit-color-goldenrod)',
 
-  '--crm-ui-kit-button-spinner-border-color': 'var(--crm-ui-kit-color-bright-blue)',
-  '--crm-ui-kit-button-spinner-disabled-border-color': 'var(--crm-ui-kit-color-bright-blue)',
+  '--crm-ui-kit-button-spinner-border-color': 'var(--crm-ui-kit-palette-spinner-border-color)',
+  '--crm-ui-kit-button-spinner-disabled-border-color': 'var(--crm-ui-kit-palette-spinner-border-color)',
   '--crm-ui-kit-button-spinner-border-width': '2px',
   '--crm-ui-kit-button-spinner-circle-size': '16px',
   '--crm-ui-kit-button-spinner-border-style': 'solid',
@@ -117,7 +119,7 @@ export const ButtonPrimaryTheme: ButtonThemeType = {
   '--crm-ui-kit-button-hover-border-color': 'var(--crm-ui-kit-color-cerulean-blue)',
 
   '--crm-ui-kit-button-spinner-border-color': 'var(--crm-ui-kit-color-white)',
-  '--crm-ui-kit-button-spinner-disabled-border-color': 'var(--crm-ui-kit-color-bright-blue)',
+  '--crm-ui-kit-button-spinner-disabled-border-color': 'var(--crm-ui-kit-palette-spinner-border-color)',
 }
 
 // Вторичная тема Button
@@ -136,4 +138,98 @@ export const ButtonSecondaryTheme: ButtonThemeType = {
   '--crm-ui-kit-button-hover-background-color': 'inherit',
   '--crm-ui-kit-button-hover-border-color': 'transparent',
   '--crm-ui-kit-button-hover-color': 'var(--crm-ui-kit-palette-text-secondary-light)',
+}
+
+/** Filled button for a destructive action. */
+export const ButtonDangerPrimaryTheme: ButtonThemeType = {
+  ...ButtonPrimaryTheme,
+  '--crm-ui-kit-button-border-color': 'var(--crm-ui-kit-color-error)',
+  '--crm-ui-kit-button-background-color': 'var(--crm-ui-kit-color-froly)',
+
+  '--crm-ui-kit-button-hover-background-color': 'var(--crm-ui-kit-color-deep-blush)',
+  '--crm-ui-kit-button-hover-border-color': 'transparent',
+}
+
+/** Text button for a destructive action. */
+export const ButtonDangerTertiaryTheme: ButtonThemeType = {
+  ...ButtonSecondaryTheme,
+  '--crm-ui-kit-button-color': 'var(--crm-ui-kit-palette-text-error)',
+  '--crm-ui-kit-button-hover-color': 'var(--crm-ui-kit-color-indian-red)',
+  '--crm-ui-kit-button-spinner-border-color': 'var(--crm-ui-kit-color-error)',
+  '--crm-ui-kit-button-spinner-disabled-border-color': 'var(--crm-ui-kit-button-spinner-border-color)',
+  '--crm-ui-kit-button-disabled-color': 'var(--crm-ui-kit-color-error)',
+}
+
+const ButtonIconBaseThemeValues = {
+  '--crm-ui-kit-button-height': '36px',
+  '--crm-ui-kit-button-padding': '0 7px',
+  '--crm-ui-kit-button-spinner-disabled-border-color': 'var(--crm-ui-kit-button-spinner-border-color)',
+}
+
+const ButtonIconSmallBaseThemeValues = {
+  '--crm-ui-kit-button-height': '24px',
+  '--crm-ui-kit-button-padding': '0 3px',
+  '--crm-ui-kit-button-spinner-circle-size': '12px',
+  '--crm-ui-kit-button-spinner-disabled-border-color': 'var(--crm-ui-kit-button-spinner-border-color)',
+}
+
+/** Icon button with a border, 36px high. */
+export const ButtonIconSecondaryTheme: ButtonThemeType = {
+  ...ButtonNeutralTheme,
+  ...ButtonIconBaseThemeValues,
+}
+
+/** Icon button without a border, 36px high. */
+export const ButtonIconGhostTheme: ButtonThemeType = {
+  ...ButtonSecondaryTheme,
+  ...ButtonIconBaseThemeValues,
+  '--crm-ui-kit-button-color': 'var(--crm-ui-kit-palette-text-primary)',
+  '--crm-ui-kit-button-hover-color': 'var(--crm-ui-kit-palette-text-primary)',
+  '--crm-ui-kit-button-disabled-color': 'var(--crm-ui-kit-palette-text-primary)',
+  '--crm-ui-kit-button-hover-background-color': 'var(--crm-ui-kit-palette-background-secondary-800)',
+}
+
+/** Icon button without a border for a destructive action, 36px high. */
+export const ButtonIconDangerGhostTheme: ButtonThemeType = {
+  ...ButtonDangerTertiaryTheme,
+  ...ButtonIconBaseThemeValues,
+  '--crm-ui-kit-button-hover-color': 'var(--crm-ui-kit-color-error)',
+  '--crm-ui-kit-button-hover-background-color': 'var(--crm-ui-kit-palette-background-secondary-800)',
+}
+
+/** `ButtonIconGhostTheme`, 24px high. */
+export const ButtonIconSmallGhostTheme: ButtonThemeType = {
+  ...ButtonIconGhostTheme,
+  ...ButtonIconSmallBaseThemeValues,
+}
+
+/** `ButtonIconDangerGhostTheme`, 24px high. */
+export const ButtonIconSmallDangerGhostTheme: ButtonThemeType = {
+  ...ButtonIconDangerGhostTheme,
+  ...ButtonIconSmallBaseThemeValues,
+}
+
+/** Compact 24px button with a border and regular text. */
+export const ButtonContextTheme: ButtonThemeType = {
+  ...ButtonNeutralTheme,
+  '--crm-ui-kit-button-height': '24px',
+  '--crm-ui-kit-button-padding': '0 8px',
+
+  '--crm-ui-kit-button-font-size': '13px',
+  '--crm-ui-kit-button-line-height': '15px',
+  '--crm-ui-kit-button-font-weight': '400',
+
+  '--crm-ui-kit-button-spinner-circle-size': '12px',
+  '--crm-ui-kit-button-spinner-border-width': '1.4px',
+  '--crm-ui-kit-button-spinner-disabled-border-color': 'var(--crm-ui-kit-button-spinner-border-color)',
+}
+
+/** Icon version of `ButtonContextTheme` with a muted icon colour. */
+export const ButtonIconContextTheme: ButtonThemeType = {
+  ...ButtonContextTheme,
+  '--crm-ui-kit-button-padding': '0 3px',
+
+  '--crm-ui-kit-button-color': 'var(--crm-ui-kit-palette-text-secondary-light)',
+  '--crm-ui-kit-button-hover-color': 'var(--crm-ui-kit-palette-text-secondary-light)',
+  '--crm-ui-kit-button-disabled-color': 'var(--crm-ui-kit-palette-text-secondary-light)',
 }

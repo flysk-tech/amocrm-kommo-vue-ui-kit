@@ -5,6 +5,7 @@ import {
   TextSecondaryDarkTheme,
   TextSecondaryLightTheme,
   TextErrorTheme,
+  TextInheritColorTheme,
   type TextTheme
 } from '../Text.themes'
 import type { TextSizes } from '../Text.types'
@@ -16,6 +17,7 @@ const themeMap: Record<string, TextTheme> = {
   TextSecondaryDarkTheme,
   TextSecondaryLightTheme,
   TextErrorTheme,
+  TextInheritColorTheme,
 }
 
 const USAGE = `import { Text, TextPrimaryTheme } from '@flysk-tech/amocrm-kommo-vue-ui-kit'
@@ -30,7 +32,8 @@ function App() {
 
 /**
  * Текст с размером из набора `s`, `m`, `ms`, `l`, `xl` (`size` обязателен). Цвет задаёт тема:
- * `TextPrimaryTheme`, `TextSecondaryLightTheme`, `TextSecondaryDarkTheme` или `TextErrorTheme`.
+ * `TextPrimaryTheme`, `TextSecondaryLightTheme`, `TextSecondaryDarkTheme`, `TextErrorTheme`
+ * или `TextInheritColorTheme` (цвет родителя). `as` меняет тег, по умолчанию `span`.
  * `isEllipsis` обрезает одну строку многоточием, `maxRows` ограничивает число строк.
  *
  * Импорт: `import { Text, TextPrimaryTheme } from '@flysk-tech/amocrm-kommo-vue-ui-kit'`
@@ -189,5 +192,33 @@ export const TextError: Story = {
       return { TextErrorTheme }
     },
     template: '<Text :theme="TextErrorTheme" size="l">Обычный текст</Text>',
+  }),
+}
+
+export const AsTag: Story = {
+  render: () => ({
+    components: { Text },
+    setup() {
+      return { TextInheritColorTheme }
+    },
+    template: `
+      <div style="color: #2b62c2;">
+        <Text as="p" :theme="TextInheritColorTheme" size="l">Абзац в цвете родителя.</Text>
+      </div>
+    `,
+  }),
+  parameters: {
+    docs: { description: { story: 'Тег `p` и цвет родителя.' } },
+  },
+}
+
+export const TextInheritColor: Story = {
+  tags: ['!dev'],
+  render: () => ({
+    components: { Text },
+    setup() {
+      return { TextInheritColorTheme }
+    },
+    template: '<Text :theme="TextInheritColorTheme" size="l">Обычный текст</Text>',
   }),
 }

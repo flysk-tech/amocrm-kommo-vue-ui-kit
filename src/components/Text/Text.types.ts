@@ -1,8 +1,14 @@
+import type { Component } from 'vue'
 import type { TextTheme } from './Text.themes'
 
 export type TextSizes = 's' | 'm' | 'ms' | 'l' | 'xl'
 
 export interface TextProps {
+  /**
+   * Tag name or component that renders the text.
+   * @default 'span'
+   */
+  as?: string | Component
   /**
    * Text size.
    *

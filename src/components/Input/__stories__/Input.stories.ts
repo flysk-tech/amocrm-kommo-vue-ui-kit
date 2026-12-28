@@ -13,7 +13,8 @@ const invalidDescriptionPlacements: InputInvalidDescriptionPlacement[] = [
 /**
  * Однострочное поле с `v-model`. Тема необязательна, по умолчанию `InputLightTheme`;
  * есть ещё `InputDarkTheme`. `placeholder`, `type` и другие атрибуты уходят на тег `<input>`.
- * Ошибку показывают `isInvalid` и `invalidDescription`, справа внутри поля помещается слот `after`.
+ * Ошибку показывают `isInvalid` и `invalidDescription`, внутри поля слева помещается слот `before`,
+ * справа слот `after`. Нажатие на неинтерактивное содержимое этих слотов переводит фокус в поле.
  *
  * Импорт: `import { Input, InputLightTheme } from '@flysk-tech/amocrm-kommo-vue-ui-kit'`
  */
@@ -157,7 +158,7 @@ export const Disabled: Story = {
     setup() {
       return { args, InputLightTheme }
     },
-    template: `<Input :theme="InputLightTheme" v-bind="args" />`,
+    template: `<Input :theme="InputLightTheme" v-bind="args" aria-label="Название сделки" />`,
   }),
   parameters: {
     docs: {
@@ -179,7 +180,7 @@ export const Readonly: Story = {
     setup() {
       return { args, InputLightTheme }
     },
-    template: `<Input :theme="InputLightTheme" v-bind="args" />`,
+    template: `<Input :theme="InputLightTheme" v-bind="args" aria-label="Название сделки" />`,
   }),
   parameters: {
     docs: {
@@ -375,7 +376,7 @@ export const WithAfterSlot: Story = {
           placeholder="Пароль"
         >
           <template #after>
-            <button
+            <button aria-label="Показать пароль"
               @click="togglePassword"
               style="background: none; border: none; padding: 0 8px; cursor: pointer; color: #666; display: flex; align-items: center;"
             >
@@ -401,6 +402,29 @@ export const WithAfterSlot: Story = {
 
 Слот \`after\` позволяет добавлять любой контент справа от основного поля ввода.
         `
+      }
+    }
+  }
+}
+
+export const WithBefore: Story = {
+  render: (args) => ({
+    components: { Input },
+    setup() {
+      const value = ref('')
+
+      return { args, value, InputLightTheme }
+    },
+    template: `
+      <Input :theme="InputLightTheme" v-bind="args" v-model="value" placeholder="Сумма">
+        <template #before><span>₽</span></template>
+      </Input>
+    `,
+  }),
+  parameters: {
+    docs: {
+      description: {
+        story: 'Содержимое слева задаёт слот `before`.'
       }
     }
   }

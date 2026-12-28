@@ -15,9 +15,9 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, reactive, watch, getCurrentInstance } from 'vue'
+import { ref, shallowRef, computed, reactive, watch, getCurrentInstance } from 'vue'
 import { provideSelectContext, DISPLAY_NAME } from './Select.context'
-import type { SelectProps, SelectItem } from './Select.types'
+import type { SelectProps, AnySelectItem } from './Select.types'
 import styles from './Select.module.scss'
 
 const BASE_HOVER_INDEX = -1
@@ -28,7 +28,7 @@ const props = defineProps<Props>()
 
 const emit = defineEmits<{
   /** An item is chosen. */
-  (e: 'change', item: SelectItem): void
+  (e: 'change', item: AnySelectItem): void
   /** The trigger or the list asks to open or close, also with a controlled `isOpen`; not emitted when an item is chosen. */
   (e: 'openChange', open: boolean): void
 }>()
@@ -41,7 +41,7 @@ defineSlots<{
 }>()
 const internalIsOpened = ref(props.isDefaultOpen ?? false)
 const internalHoveredIndex = ref(BASE_HOVER_INDEX)
-const internalDefaultValue = ref<SelectItem | undefined>(props.defaultValue)
+const internalDefaultValue = shallowRef<AnySelectItem | undefined>(props.defaultValue)
 
 const isControlled = computed(() => props.value !== undefined)
 
@@ -76,7 +76,7 @@ watch(currentIsOpen, (open) => {
   }
 })
 
-const handleChange = (item: SelectItem) => {
+const handleChange = (item: AnySelectItem) => {
   if (!isControlled.value) {
     internalDefaultValue.value = item
   }
