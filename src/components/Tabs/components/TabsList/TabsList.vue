@@ -14,14 +14,17 @@ defineSlots<{
 }>()
 
 // Fails early when the list is used outside of Tabs
-useTabsContext('TabsList')
+const context = useTabsContext('TabsList')
 
 const handleKeyDown = (event: KeyboardEvent) => {
   const list = event.currentTarget as HTMLElement
   const tabs = Array.from(list.querySelectorAll<HTMLElement>('[role="tab"]'))
   const index = tabs.indexOf(event.target as HTMLElement)
 
-  if (index === -1) {
+  // Modified keys belong to the browser and the host page (e.g. Alt+Left goes back)
+  const isModified = event.altKey || event.ctrlKey || event.metaKey || event.shiftKey
+
+  if (index === -1 || isModified) {
     return
   }
 
@@ -38,5 +41,9 @@ const handleKeyDown = (event: KeyboardEvent) => {
 
   event.preventDefault()
   tabs[nextIndex].focus()
+
+  if (context.activationMode.value === 'automatic') {
+    tabs[nextIndex].click()
+  }
 }
 </script>

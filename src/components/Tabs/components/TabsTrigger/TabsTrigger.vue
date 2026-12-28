@@ -9,7 +9,6 @@
     :data-state="isActive ? 'active' : 'inactive'"
     :tabindex="isActive || !context.hasActiveTrigger.value ? 0 : -1"
     @click="context.select(value)"
-    @focus="handleFocus"
   >
     <slot />
   </button>
@@ -32,10 +31,4 @@ const context = useTabsContext('TabsTrigger')
 const isActive = computed(() => context.activeValue.value === props.value)
 
 onBeforeUnmount(context.registerTrigger(() => props.value))
-
-const handleFocus = () => {
-  if (context.activationMode.value === 'automatic') {
-    context.select(props.value)
-  }
-}
 </script>

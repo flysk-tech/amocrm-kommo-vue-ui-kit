@@ -214,6 +214,7 @@
     --crm-ui-kit-color-dark-gunmetal
   );
   --crm-ui-kit-palette-background-primary: var(--crm-ui-kit-color-yankees-blue);
+  --crm-ui-kit-palette-focus-visible-color: #4c8bf7;
   --crm-ui-kit-palette-background-primary-disabled: var(
     --crm-ui-kit-color-nato-blue
   );
