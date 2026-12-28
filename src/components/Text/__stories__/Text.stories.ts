@@ -202,7 +202,7 @@ export const AsTag: Story = {
       return { TextInheritColorTheme }
     },
     template: `
-      <div style="color: #2b62c2;">
+      <div style="color: var(--crm-ui-kit-palette-link-primary);">
         <Text as="p" :theme="TextInheritColorTheme" size="l">Абзац в цвете родителя.</Text>
       </div>
     `,
