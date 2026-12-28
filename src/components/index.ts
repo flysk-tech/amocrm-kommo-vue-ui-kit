@@ -42,6 +42,7 @@ export * from './Link'
 // Feedback components
 export * from './Spinner'
 export * from './Callout'
+export * from './Skeleton'
 
 // Complex components
 export * from './Accordion'

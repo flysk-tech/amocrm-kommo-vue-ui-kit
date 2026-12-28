@@ -1,0 +1,24 @@
+import { Title, Meta } from '@storybook/addon-docs/blocks';
+import * as SkeletonStories from './Skeleton.stories';
+import { ThemeVisualization } from '@storybook-utils/components';
+import { SkeletonPrimaryTheme, SkeletonCirclePrimaryTheme } from '../Skeleton.themes';
+
+<Meta title="Components/Skeleton/Themes" of={SkeletonStories} />
+
+<Title>Темы</Title>
+
+## SkeletonPrimaryTheme
+
+```typescript
+import { SkeletonPrimaryTheme } from '@flysk-tech/amocrm-kommo-vue-ui-kit'
+```
+
+<ThemeVisualization theme={SkeletonPrimaryTheme} of={SkeletonStories.Default} />
+
+## SkeletonCirclePrimaryTheme
+
+```typescript
+import { SkeletonCirclePrimaryTheme } from '@flysk-tech/amocrm-kommo-vue-ui-kit'
+```
+
+<ThemeVisualization theme={SkeletonCirclePrimaryTheme} of={SkeletonStories.Circle} />

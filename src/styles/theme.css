@@ -58,6 +58,7 @@
   --crm-ui-kit-color-zumthor: #e5eeff;
   --crm-ui-kit-color-orange-white: #fef7ec;
   --crm-ui-kit-color-japanese-indigo: #2b3d43;
+  --crm-ui-kit-color-petrol-blue: #224e6b;
 
   --crm-ui-kit-palette-text-primary: var(--crm-ui-kit-color-onyx);
   --crm-ui-kit-palette-text-secondary-light: var(
@@ -140,9 +141,23 @@
 
   --crm-ui-kit-palette-accordion-item-box-shadow: 0px 1px 6px 2px
     rgba(0, 19, 45, 0.06);
+
+  --crm-ui-kit-palette-skeleton-background: linear-gradient(
+    to right,
+    var(--crm-ui-kit-color-platinum) 8%,
+    var(--crm-ui-kit-color-light-gray) 18%,
+    var(--crm-ui-kit-color-platinum) 33%
+  );
 }
 
 :root[data-crm-ui-kit-theme='alternative'] {
+  --crm-ui-kit-palette-skeleton-background: linear-gradient(
+    to right,
+    var(--crm-ui-kit-color-dark-slate-gray) 8%,
+    var(--crm-ui-kit-color-petrol-blue) 18%,
+    var(--crm-ui-kit-color-dark-slate-gray) 33%
+  );
+
   --crm-ui-kit-palette-background-default: var(
     --crm-ui-kit-color-dark-gunmetal
   );

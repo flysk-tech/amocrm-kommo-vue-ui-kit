@@ -1,0 +1,39 @@
+import { Title, Meta, Canvas, Controls, Description } from '@storybook/addon-docs/blocks';
+import * as SkeletonStories from './Skeleton.stories';
+
+<Meta of={SkeletonStories} />
+
+<Title>Skeleton</Title>
+
+<Description />
+
+<Canvas of={SkeletonStories.Default} />
+
+## Использование
+
+```vue
+<template>
+  <Skeleton :theme="SkeletonPrimaryTheme" :isLoading="isLoading">
+    <p>{{ text }}</p>
+  </Skeleton>
+</template>
+
+<script setup lang="ts">
+import { Skeleton, SkeletonPrimaryTheme } from '@flysk-tech/amocrm-kommo-vue-ui-kit'
+</script>
+```
+
+Пока идёт загрузка, содержимое слота остаётся на странице, но его не видно, оно недоступно с клавиатуры и для программ чтения с экрана.
+Элементы внутри не отключаются: Enter в другом поле формы всё равно отправит форму через кнопку внутри заглушки.
+
+## Круг
+
+<Canvas of={SkeletonStories.Circle} />
+
+## Заглушка поверх содержимого
+
+<Canvas of={SkeletonStories.WithContent} />
+
+## Props
+
+<Controls />
