@@ -9,4 +9,6 @@ export {
   type ItemRootThemeType,
 } from './components/ItemRoot'
 
+export { ItemRootReset, TabReset, type ItemRootResetProps } from './components/ItemRootReset'
+
 export { Tab, TabPrimaryTheme, type TabProps, type TabThemeType } from './components/Tab'

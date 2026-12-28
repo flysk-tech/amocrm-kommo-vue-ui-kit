@@ -16,7 +16,7 @@ export interface SelectProps {
   isInvalid?: boolean
   /** Disables the select. */
   isDisabled?: boolean
-  /** Open state stored by the parent. While it is passed, `openChange` is not emitted. */
+  /** Open state stored by the parent. Update it in `@openChange`. */
   isOpen?: boolean
   /** The list is open on the first render. */
   isDefaultOpen?: boolean

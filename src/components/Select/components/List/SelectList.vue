@@ -5,7 +5,7 @@
       :class="props.class"
       :is-opened="selectContext.isOpened"
       :theme="theme"
-      :hovered-index="effectiveHoveredIndex"
+      :hovered-index="getHoveredIndex()"
       @hovered-index-change="handleHoveredIndexChange"
       @toggle="handleListToggle"
       @select="handleItemSelect"
@@ -19,7 +19,7 @@
     :class="props.class"
     :is-opened="selectContext.isOpened"
     :theme="theme"
-    :hovered-index="effectiveHoveredIndex"
+    :hovered-index="getHoveredIndex()"
     @hovered-index-change="handleHoveredIndexChange"
     @toggle="handleListToggle"
     @select="handleItemSelect"
@@ -30,6 +30,7 @@
 
 <script setup lang="ts">
 import { ref, computed, watch, useSlots, type VNode } from 'vue'
+import { flattenVNodes } from '@/lib/vue/flattenVNodes'
 import BaseList from '@/components/List/List.vue'
 import type { ListThemeType } from '@/components/List'
 import { useSelectContext } from '../../Select.context'
@@ -56,33 +57,20 @@ const selectContext = useSelectContext(DISPLAY_NAME)
 
 const listRef = ref<InstanceType<typeof BaseList> | null>(null)
 
-// Build items array from slot children for handleItemSelect
 const slots = useSlots()
-const items = computed(() => {
-  if (!slots.default) return [] as SelectItem[]
-  const children = slots.default()
-  return children.map((child) => {
-    return child.props?.item as SelectItem
-  }).filter(Boolean)
-})
 
-const itemsMap = computed(() => {
-  const map: Record<string, number> = {}
-  items.value.forEach((item, index) => {
-    if (item?.value !== undefined) {
-      map[String(item.value)] = index
-    }
-  })
-  return map
-})
+// Options in keyboard navigation order, refreshed on every render
+let items: SelectItem[] = []
 
-const effectiveHoveredIndex = computed(() => {
-  if (selectContext.value) {
-    const idx = itemsMap.value[String(selectContext.value.value)]
-    if (idx !== undefined) return idx
-  }
-  return selectContext.hoveredIndex
-})
+// The keyboard position; until an arrow is pressed it is the selected option
+const getHoveredIndex = () => {
+  items = flattenVNodes(slots.default?.() ?? [])
+    .map((child) => child.props?.item as SelectItem)
+    .filter(Boolean)
+
+  if (selectContext.hoveredIndex >= 0) return selectContext.hoveredIndex
+  return items.findIndex((item) => item.value === selectContext.value?.value)
+}
 
 const handleHoveredIndexChange = (index: number) => {
   selectContext.onHoveredIndexChange(index)
@@ -93,7 +81,7 @@ const handleListToggle = (toggle: boolean) => {
 }
 
 const handleItemSelect = (index: number) => {
-  const item = items.value[index]
+  const item = items[index]
   if (item && typeof selectContext.onChange === 'function') {
     selectContext.onChange(item)
   }
@@ -118,7 +106,9 @@ watch(
     if (opened) {
       listRef.value?.listRef?.focus()
     }
-  }
+  },
+  // The <ul> exists only after the DOM update
+  { flush: 'post' }
 )
 
 defineExpose({

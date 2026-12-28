@@ -1,9 +1,22 @@
-import { defineConfig } from 'vite'
+import { defineConfig, type Plugin } from 'vite'
 import { resolve } from 'path'
+import { readFileSync } from 'node:fs'
 import { fileURLToPath, URL } from 'node:url'
 import vue from '@vitejs/plugin-vue'
 import dts from 'vite-plugin-dts'
 import svgLoader from 'vite-svg-loader'
+
+// Library mode bundles all CSS into one file; `./theme` also needs the variables alone
+const themeCss = (): Plugin => ({
+  name: 'theme-css',
+  generateBundle() {
+    this.emitFile({
+      type: 'asset',
+      fileName: 'styles/theme.css',
+      source: readFileSync(resolve(__dirname, 'src/styles/theme.css'), 'utf8')
+    })
+  }
+})
 
 export default defineConfig(({ command }) => {
   const isProduction = command === 'build'
@@ -12,6 +25,7 @@ export default defineConfig(({ command }) => {
     plugins: [
       vue(),
       svgLoader(),
+      themeCss(),
       ...(isProduction ? [dts({
         tsconfigPath: './tsconfig.build.json',
         include: ['src/**/*'],

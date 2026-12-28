@@ -16,7 +16,7 @@ export * from './utils'
 export * from './components'
 
 // Версия библиотеки
-export const version = '0.0.1'
+export const version = '0.3.0'
 
 // Функция для установки библиотеки как плагина Vue
 import type { App } from 'vue'

@@ -15,7 +15,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, reactive, useAttrs, getCurrentInstance } from 'vue'
+import { ref, computed, reactive, watch, getCurrentInstance } from 'vue'
 import { provideSelectContext, DISPLAY_NAME } from './Select.context'
 import type { SelectProps, SelectItem } from './Select.types'
 import styles from './Select.module.scss'
@@ -29,7 +29,7 @@ const props = defineProps<Props>()
 const emit = defineEmits<{
   /** An item is chosen. */
   (e: 'change', item: SelectItem): void
-  /** The trigger or the list asks to open or close; not emitted when an item is chosen. */
+  /** The trigger or the list asks to open or close, also with a controlled `isOpen`; not emitted when an item is chosen. */
   (e: 'openChange', open: boolean): void
 }>()
 
@@ -61,11 +61,20 @@ const currentIsOpen = computed(() =>
 )
 
 const handleOpen = (open: boolean) => {
-  if (!(props.isDisabled ?? false) && !isOpenControlled.value) {
+  if (props.isDisabled ?? false) return
+
+  if (!isOpenControlled.value) {
     internalIsOpened.value = open
-    emit('openChange', open)
   }
+  emit('openChange', open)
 }
+
+// The next opening starts from the selected item again
+watch(currentIsOpen, (open) => {
+  if (!open) {
+    internalHoveredIndex.value = BASE_HOVER_INDEX
+  }
+})
 
 const handleChange = (item: SelectItem) => {
   if (!isControlled.value) {

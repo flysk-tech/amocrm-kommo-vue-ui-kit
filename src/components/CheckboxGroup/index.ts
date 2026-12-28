@@ -9,7 +9,7 @@ export {
   type ItemRootThemeType,
 } from './components/ItemRoot'
 
-export { Checkbox } from './components/Checkbox'
+export { Checkbox, type CheckboxProps } from './components/Checkbox'
 
 export {
   CheckboxSelectAll,
