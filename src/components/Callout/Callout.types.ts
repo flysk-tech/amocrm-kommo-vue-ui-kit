@@ -2,7 +2,7 @@ import type { CalloutThemeType } from './Callout.themes'
 
 export interface CalloutProps {
   /**
-   * Object with CSS theme properties
+   * Object with CSS theme properties and the `Icon` component of the callout.
    */
   theme: CalloutThemeType
   /**

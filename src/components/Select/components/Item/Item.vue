@@ -29,10 +29,19 @@ import styles from './Item.module.scss'
 
 const DISPLAY_NAME = 'Select.Item'
 
+defineSlots<{
+  /** Custom content instead of `item.option`. */
+  default?: () => unknown
+}>()
+
 const props = defineProps<{
+  /** The option, `{ value, option }`. */
   item: SelectItem
+  /** Position in the list, used for the keyboard hover. */
   index: number
+  /** CSS class of the item. */
   class?: string
+  /** Object with CSS theme properties. */
   theme: SelectItemThemeType
 }>()
 
@@ -52,6 +61,12 @@ const handleClick = (e: MouseEvent) => {
 }
 
 defineExpose({
+  /** Native `<li>` element. */
   itemRef,
 })
+</script>
+
+<script lang="ts">
+/** One option inside `SelectList`. */
+export default {}
 </script>

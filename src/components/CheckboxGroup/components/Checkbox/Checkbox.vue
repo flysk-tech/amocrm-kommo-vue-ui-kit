@@ -54,6 +54,12 @@ const handleChange = (e: Event) => {
 }
 
 defineExpose({
+  /** Inner `Checkbox` instance. */
   checkboxRef,
 })
+</script>
+
+<script lang="ts">
+/** Checkbox connected to the group state, placed inside `ItemRoot`; only `theme` is needed. It is not exported from the package root: the root `Checkbox` is the standalone one. */
+export default {}
 </script>

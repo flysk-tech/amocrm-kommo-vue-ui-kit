@@ -45,6 +45,11 @@ import styles from './Item.module.scss'
 
 const DISPLAY_NAME = 'Accordion.Item'
 
+defineSlots<{
+  /** Item content, shown while the item is opened. */
+  default?: () => unknown
+}>()
+
 type Props = ItemProps
 
 const props = withDefaults(defineProps<Props>(), {
@@ -70,6 +75,12 @@ const isActive = computed(() => {
 })
 
 defineExpose({
+  /** Root element of the item. */
   itemRef,
 })
+</script>
+
+<script lang="ts">
+/** One collapsible section of `Accordion`: a header with `title` and the content below it. */
+export default {}
 </script>

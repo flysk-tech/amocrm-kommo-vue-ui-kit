@@ -18,9 +18,15 @@ type Props = ContentBlockProps
 
 const props = defineProps<Props>()
 
+defineSlots<{
+  /** Block content. */
+  default?: () => unknown
+}>()
+
 const blockRef = ref<HTMLDivElement | null>(null)
 
 defineExpose({
+  /** Root element of the block. */
   blockRef,
 })
 </script>

@@ -25,7 +25,7 @@ export interface InlineInputProps {
    */
   invalidDescription?: string
   /**
-   * Adds an icon on the right.
+   * Text shown to the right of the input.
    */
   after?: any
   /**

@@ -30,6 +30,11 @@ const props = withDefaults(defineProps<Props>(), {
 
 const checkboxGroupRef = ref<HTMLDivElement | null>(null)
 
+defineSlots<{
+  /** `ItemRoot` and `ItemRootSelectAll` components. */
+  default?: () => unknown
+}>()
+
 const { register, state } = useCheckboxGroupState({
   onChange: toRef(props, 'onChange'),
   isDisabled: props.isDisabled,
@@ -50,6 +55,7 @@ watchEffect(() => {
 provideCheckboxGroupContext(context as any)
 
 defineExpose({
+  /** Root element of the group. */
   checkboxGroupRef,
 })
 </script>

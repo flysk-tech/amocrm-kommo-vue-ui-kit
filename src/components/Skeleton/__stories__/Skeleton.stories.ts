@@ -3,22 +3,18 @@ import type { Meta, StoryObj } from '@storybook/vue3'
 import Skeleton from '../Skeleton.vue'
 import { SkeletonPrimaryTheme, SkeletonCirclePrimaryTheme } from '../Skeleton.themes'
 
+/**
+ * Заглушка на месте содержимого, пока оно загружается.
+ *
+ * - без слота размер задают `width` и `height`;
+ * - со слотом заглушка повторяет размер содержимого и прячет его до конца загрузки;
+ * - тема `SkeletonCirclePrimaryTheme` делает круг, для аватаров.
+ *
+ * Импорт: `import { Skeleton, SkeletonPrimaryTheme } from '@flysk-tech/amocrm-kommo-vue-ui-kit'`
+ */
 const meta = {
   title: 'Components/Skeleton',
   component: Skeleton,
-  parameters: {
-    docs: {
-      description: {
-        component: `
-Заглушка на месте содержимого, пока оно загружается.
-
-- без слота размер задают \`width\` и \`height\`;
-- со слотом заглушка повторяет размер содержимого и прячет его до конца загрузки;
-- тема \`SkeletonCirclePrimaryTheme\` делает круг, для аватаров.
-        `,
-      },
-    },
-  },
   argTypes: {
     theme: { control: 'object', description: 'Объект с CSS переменными темы' },
     as: { control: 'inline-radio', options: ['div', 'span'], description: 'HTML тег обёртки' },

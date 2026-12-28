@@ -45,6 +45,12 @@ if (props.isChecked !== undefined) {
 }
 
 defineExpose({
+  /** `BaseInput` instance; its `inputRef` is the native input. */
   inputRef,
 })
+</script>
+
+<script lang="ts">
+/** Native input that is invisible but stays focusable and clickable; the base of `Checkbox`, `Radio` and `Switcher`. Native events such as `change` work on it. */
+export default {}
 </script>

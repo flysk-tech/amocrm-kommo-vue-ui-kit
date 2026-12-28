@@ -1,42 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/vue3'
-import { h } from 'vue'
+import { ref } from 'vue'
 
 import { Accordion, AccordionTheme, AccordionItemTheme } from '../index'
-import { Text, TextPrimaryTheme } from '@/components/Text'
-
-import SpinnerIcon from '@/icons/spinner.svg'
-import SettingsIcon from '@/icons/settings.svg'
-import CalendarIcon from '@/icons/calendar.svg'
-
-const items = [
-  {
-    value: '1',
-    title: 'Item 1',
-    children: h(Text, { theme: TextPrimaryTheme, size: 'l' }, () =>
-      'Lorem ipsum dolor sit amet consectetur adipisicing elit. Id asperiores voluptatum delectus, itaque soluta distinctio eos iure incidunt quod est cumque tenetur aut aspernatur excepturi ipsam pariatur perferendis libero? Facere reiciendis cumque numquam aperiam architecto sed non voluptate molestias distinctio exercitationem est voluptatem debitis, ducimus similique ipsum quibusdam error placeat.'
-    ),
-    before: h(SpinnerIcon, { style: { width: '20px', height: '20px' } }),
-    theme: AccordionItemTheme,
-  },
-  {
-    value: '2',
-    title: 'Item 2',
-    children: h(Text, { theme: TextPrimaryTheme, size: 'l' }, () =>
-      'Lorem ipsum dolor sit amet consectetur adipisicing elit. Id asperiores voluptatum delectus, itaque soluta distinctio eos iure incidunt quod est cumque tenetur aut aspernatur excepturi ipsam pariatur perferendis libero? Facere reiciendis cumque numquam aperiam architecto sed non voluptate molestias distinctio exercitationem est voluptatem debitis, ducimus similique ipsum quibusdam error placeat.'
-    ),
-    before: h(SettingsIcon, { style: { width: '20px', height: '20px' } }),
-    theme: AccordionItemTheme,
-  },
-  {
-    value: '3',
-    title: 'Item 3',
-    children: h(Text, { theme: TextPrimaryTheme, size: 'l' }, () =>
-      'Lorem ipsum dolor sit amet consectetur adipisicing elit. Id asperiores voluptatum delectus, itaque soluta distinctio eos iure incidunt quod est cumque tenetur aut aspernatur excepturi ipsam pariatur perferendis libero? Facere reiciendis cumque numquam aperiam architecto sed non voluptate molestias distinctio exercitationem est voluptatem debitis, ducimus similique ipsum quibusdam error placeat.'
-    ),
-    before: h(CalendarIcon, { style: { width: '20px', height: '20px' } }),
-    theme: AccordionItemTheme,
-  },
-]
+import AccordionItem from '../components/Item/Item.vue'
+import Text from '@/components/Text/Text.vue'
+import { TextPrimaryTheme } from '@/components/Text/Text.themes'
 
 const USAGE = `<script setup>
 import { Text, TextPrimaryTheme } from '@flysk-tech/amocrm-kommo-vue-ui-kit'
@@ -82,57 +50,75 @@ const items = [
 </template>
 `
 
+/**
+ * Список секций, которые раскрываются по клику на заголовок. Секции задаются компонентом `Accordion.Item`.
+ *
+ * - `type="single"` держит открытой одну секцию, с `isCollapsible` её можно закрыть повторным кликом;
+ * - `type="multiple"` позволяет открыть несколько, тогда `value` и `defaultValue` принимают массив;
+ * - `@change` передаёт новое значение: строку (или `undefined`) для `single`, массив строк для `multiple`.
+ *
+ * Импорт: `import { Accordion, AccordionTheme, AccordionItemTheme } from '@flysk-tech/amocrm-kommo-vue-ui-kit'`,
+ * секция доступна как `Accordion.Item`.
+ */
 const meta = {
   title: 'Components/Accordion',
   component: Accordion,
+  subcomponents: { 'Accordion.Item': AccordionItem },
   parameters: {
     layout: 'centered',
     docs: {
-      source: {
-        code: USAGE,
-        language: 'html',
-        type: 'code',
-      },
+      source: { code: USAGE, language: 'html', type: 'code' },
     },
   },
   argTypes: {
-    type: {
-      control: { type: 'radio' },
-      options: ['single', 'multiple'],
-    },
+    type: { control: { type: 'radio' }, options: ['single', 'multiple'] },
   },
-  args: {
-    theme: AccordionTheme,
-    defaultValue: items[0].value,
-  },
-  render: (args) => ({
-    components: { Accordion, AccordionItem: Accordion.Item },
-    setup() {
-      return { args, items }
-    },
-    template: `
-      <Accordion v-bind="args">
-        <AccordionItem
-          v-for="item in items"
-          :key="item.value"
-          :value="item.value"
-          :title="item.title"
-          :theme="item.theme"
-          :before="item.before"
-        >
-          <component :is="item.children" />
-        </AccordionItem>
-      </Accordion>
-    `,
-  }),
 } satisfies Meta<typeof Accordion>
 
 export default meta
 
-type Story = StoryObj<typeof meta>
+type Story = StoryObj
 
 export const Default: Story = {
-  args: {
-    type: 'single',
+  render: (args) => ({
+    components: { Accordion, AccordionItem, Text },
+    setup() {
+      return { args, AccordionTheme, AccordionItemTheme, TextPrimaryTheme }
+    },
+    template: `
+      <Accordion :theme="AccordionTheme" type="single" defaultValue="calls" v-bind="args">
+        <AccordionItem :theme="AccordionItemTheme" value="calls" title="Звонки">
+          <Text :theme="TextPrimaryTheme" size="l">Расшифровка и сводка каждого звонка.</Text>
+        </AccordionItem>
+        <AccordionItem :theme="AccordionItemTheme" value="chats" title="Чаты">
+          <Text :theme="TextPrimaryTheme" size="l">Переписка с клиентом по сделке.</Text>
+        </AccordionItem>
+      </Accordion>
+    `,
+  }),
+}
+
+export const Multiple: Story = {
+  render: () => ({
+    components: { Accordion, AccordionItem, Text },
+    setup() {
+      const opened = ref(['calls'])
+      const handleChange = (value: string[]) => { opened.value = value }
+
+      return { opened, handleChange, AccordionTheme, AccordionItemTheme, TextPrimaryTheme }
+    },
+    template: `
+      <Accordion :theme="AccordionTheme" type="multiple" :value="opened" @change="handleChange">
+        <AccordionItem :theme="AccordionItemTheme" value="calls" title="Звонки">
+          <Text :theme="TextPrimaryTheme" size="l">Расшифровка и сводка каждого звонка.</Text>
+        </AccordionItem>
+        <AccordionItem :theme="AccordionItemTheme" value="chats" title="Чаты">
+          <Text :theme="TextPrimaryTheme" size="l">Переписка с клиентом по сделке.</Text>
+        </AccordionItem>
+      </Accordion>
+    `,
+  }),
+  parameters: {
+    docs: { description: { story: 'Открытые секции хранит родитель, их может быть несколько.' } },
   },
 }

@@ -40,11 +40,14 @@ import { InlineInputInvalidTextTheme } from './InlineInput.themes'
 import styles from './InlineInput.module.scss'
 
 type Props = InlineInputProps & {
+  /** Input value (`v-model`). */
   modelValue?: string | number | null
 }
 
 interface Emits {
+  /** The text is changed, for `v-model`. */
   (e: 'update:modelValue', value: string): void
+  /** Native `input` event. */
   (e: 'input', event: Event): void
 }
 
@@ -76,6 +79,7 @@ const handleInput = (event: Event) => {
 const inputRef = ref<InstanceType<typeof BaseInput> | null>(null)
 
 defineExpose({
+  /** `BaseInput` instance; its `inputRef` is the native input. */
   inputRef,
 })
 </script>

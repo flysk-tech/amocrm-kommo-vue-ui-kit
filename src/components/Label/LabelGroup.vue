@@ -19,12 +19,21 @@ import styles from './Label.module.scss'
 type Props = LabelGroupProps & {}
 
 const props = defineProps<Props>()
-const slots = defineSlots<{ default?(): any }>()
+const slots = defineSlots<{
+  /** `Label` components. Each direct child gets its own spaced wrapper; a `v-for` counts as one child. */
+  default?(): any
+}>()
 const groupRef = ref<HTMLDivElement | null>(null)
 
 const childrenArray = computed(() => slots.default ? slots.default() : [])
 
 defineExpose({
+  /** Root element of the group. */
   groupRef,
 })
+</script>
+
+<script lang="ts">
+/** Stacks several `Label` components with the spacing from `LabelGroupTheme`. */
+export default {}
 </script>

@@ -10,204 +10,81 @@ import { TextareaLightTheme } from '@/components/TextArea/TextArea.themes'
 import { SwitcherPrimaryTheme } from '@/components/Switcher/Switcher.themes'
 import { LabelTheme, LabelGroupTheme } from '../Label.themes'
 
+/**
+ * Подпись к элементу формы. Элемент кладут в слот по умолчанию, подпись и пояснение задают пропсами
+ * `text`, `description` или одноимёнными слотами. `LabelGroup` расставляет отступы между подписями.
+ *
+ * Импорт: `import { Label, LabelGroup, LabelTheme, LabelGroupTheme } from '@flysk-tech/amocrm-kommo-vue-ui-kit'`
+ */
 const meta = {
   title: 'Components/Label',
   component: Label,
-  parameters: {
-    docs: {
-      description: {
-        component: `
-Компонент Label для создания подписей к элементам формы.
-
-## Возможности
-
-- **Размещение текста**: сверху, слева или справа от элемента
-- **Описание**: дополнительный текст под основной подпиской
-- **Центрирование**: выравнивание по центру
-- **Группировка**: компонент LabelGroup для объединения меток
-
-## Применение
-
-- Подписи к полям форм
-- Переключатели с описанием
-- Группы связанных элементов
-
-## Импорт
-
-\`\`\`typescript
-import { Label, LabelGroup, LabelTheme, LabelGroupTheme } from '@flysk-tech/amocrm-kommo-vue-ui-kit'
-\`\`\`
-
-## API
-
-### Props
-
-- \`theme\` - объект темы оформления (обязательный)
-- \`text\` - текст подписи (string или VNode)
-- \`description\` - дополнительное описание (string или VNode)
-- \`textPlacement\` - расположение текста ('top' | 'left' | 'right')
-- \`isCentered\` - центрировать содержимое
-- \`class\` - дополнительные CSS классы
-
-### Slots
-
-- \`default\` - элемент формы
-        `
-      }
-    }
-  },
-  args: {
-    theme: LabelTheme
-  },
+  subcomponents: { LabelGroup },
   argTypes: {
-    theme: {
-      control: 'object',
-      description: 'Объект с CSS переменными темы'
-    },
-    text: {
-      control: 'text',
-      description: 'Текст подписи'
-    },
-    description: {
-      control: 'text',
-      description: 'Дополнительное описание'
-    },
-    textPlacement: {
-      control: 'select',
-      options: ['top', 'left', 'right'],
-      description: 'Расположение текста'
-    },
-    isCentered: {
-      control: 'boolean',
-      description: 'Центрировать содержимое'
-    },
-  }
+    theme: { control: 'object', description: 'Объект с CSS переменными темы' },
+    text: { control: 'text', description: 'Текст подписи' },
+    description: { control: 'text', description: 'Дополнительное описание' },
+    textPlacement: { control: 'select', options: ['top', 'left', 'right'], description: 'Расположение текста' },
+    isCentered: { control: 'boolean', description: 'Центрировать содержимое' },
+  },
 } satisfies Meta<typeof Label>
 
 export default meta
 
-type Story = StoryObj<typeof meta>
+type Story = StoryObj
 
 export const Default: Story = {
   render: (args) => ({
-    components: { Label, Text, TextArea },
-    setup() {
-      return { args, TextPrimaryTheme, TextareaLightTheme }
-    },
+    components: { Label, TextArea },
+    setup() { return { args, LabelTheme, TextareaLightTheme } },
     template: `
-      <div style="width: 100%;">
-        <Label :theme="args.theme">
-          <template #default>
-            <div style="margin-bottom: 4px;">
-              <Text size="l" :theme="TextPrimaryTheme">
-                Как могут помочь наши партнеры?
-              </Text>
-            </div>
-            <TextArea
-              :theme="TextareaLightTheme"
-              placeholder="Как могут помочь наши партнеры?"
-            />
-          </template>
-        </Label>
-      </div>
-    `
+      <Label :theme="LabelTheme" text="Как могут помочь наши партнеры?" v-bind="args">
+        <TextArea :theme="TextareaLightTheme" placeholder="Опишите задачу" />
+      </Label>
+    `,
   }),
   parameters: {
-    docs: {
-      description: {
-        story: 'Базовый пример Label с текстовым полем.'
-      }
-    }
-  }
+    docs: { description: { story: 'Подпись над текстовым полем.' } },
+  },
 }
 
 export const Group: Story = {
-  render: (args) => ({
-    components: { Label, LabelGroup, Text, Switcher },
-    setup() {
-      const elements = [
-        { text: 'Расскажите о себе' },
-        { text: 'Предоставьте больше информации' }
-      ]
-      return {
-        args,
-        elements,
-        LabelTheme,
-        LabelGroupTheme,
-        TextPrimaryTheme,
-        TextSecondaryLightTheme,
-        SwitcherPrimaryTheme
-      }
-    },
+  render: () => ({
+    components: { Label, LabelGroup, Switcher },
+    setup() { return { LabelTheme, LabelGroupTheme, SwitcherPrimaryTheme } },
     template: `
-      <div style="width: 100%;">
-        <LabelGroup :theme="LabelGroupTheme">
-          <Label
-            v-for="element in elements"
-            :key="element.text"
-            :theme="LabelTheme"
-            textPlacement="right"
-          >
-            <Switcher :isDefaultChecked="false" :theme="SwitcherPrimaryTheme" />
-            <template #text>
-              <Text size="l" :theme="TextPrimaryTheme">
-                {{ element.text }}
-              </Text>
-            </template>
-            <template #description>
-              <Text size="s" :theme="TextSecondaryLightTheme">
-                Свернуть приложения чата в одну кнопку
-              </Text>
-            </template>
-          </Label>
-        </LabelGroup>
-      </div>
-    `
+      <LabelGroup :theme="LabelGroupTheme">
+        <Label :theme="LabelTheme" textPlacement="right" text="Расскажите о себе">
+          <Switcher :theme="SwitcherPrimaryTheme" />
+        </Label>
+        <Label :theme="LabelTheme" textPlacement="right" text="Предоставьте больше информации">
+          <Switcher :theme="SwitcherPrimaryTheme" />
+        </Label>
+      </LabelGroup>
+    `,
   }),
   parameters: {
-    docs: {
-      description: {
-        story: 'Пример группы Label с переключателями.'
-      }
-    }
-  }
+    docs: { description: { story: 'Группа подписей с переключателями.' } },
+  },
 }
 
 export const WithDescription: Story = {
-  render: (args) => ({
+  render: () => ({
     components: { Label, Text, Switcher },
-    setup() {
-      return {
-        args,
-        LabelTheme,
-        TextPrimaryTheme,
-        TextSecondaryLightTheme,
-        SwitcherPrimaryTheme
-      }
-    },
+    setup() { return { LabelTheme, TextPrimaryTheme, TextSecondaryLightTheme, SwitcherPrimaryTheme } },
     template: `
-      <div style="width: 100%;">
-        <Label :theme="LabelTheme" textPlacement="right">
-          <Switcher :isDefaultChecked="false" :theme="SwitcherPrimaryTheme" />
-          <template #text>
-            <Text size="l" :theme="TextPrimaryTheme">
-              Текст метки
-            </Text>
-          </template>
-          <template #description>
-            <Text size="s" :theme="TextSecondaryLightTheme">
-              Свернуть приложения чата в одну кнопку
-            </Text>
-          </template>
-        </Label>
-      </div>
-    `
+      <Label :theme="LabelTheme" textPlacement="right">
+        <Switcher :theme="SwitcherPrimaryTheme" />
+        <template #text>
+          <Text size="l" :theme="TextPrimaryTheme">Текст метки</Text>
+        </template>
+        <template #description>
+          <Text size="s" :theme="TextSecondaryLightTheme">Свернуть приложения чата в одну кнопку</Text>
+        </template>
+      </Label>
+    `,
   }),
   parameters: {
-    docs: {
-      description: {
-        story: 'Label с описанием и размещением текста справа.'
-      }
-    }
-  }
+    docs: { description: { story: 'Пояснение под подписью, текст справа от переключателя.' } },
+  },
 }

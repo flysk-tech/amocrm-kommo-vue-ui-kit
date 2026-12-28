@@ -17,13 +17,26 @@ const BASE_WIDTH = 20
 const BASE_HEIGHT = 20
 
 const props = defineProps<{
+  /** Object with CSS theme properties. */
   theme: SelectArrowThemeType
+  /** CSS class of the wrapper. */
   class?: string
 }>()
 
 const arrowRef = ref<HTMLSpanElement | null>(null)
 
+defineSlots<{
+  /** Custom icon instead of the chevron. */
+  default?: () => unknown
+}>()
+
 defineExpose({
+  /** Wrapper element. */
   arrowRef,
 })
+</script>
+
+<script lang="ts">
+/** Chevron inside `SelectTrigger`. */
+export default {}
 </script>

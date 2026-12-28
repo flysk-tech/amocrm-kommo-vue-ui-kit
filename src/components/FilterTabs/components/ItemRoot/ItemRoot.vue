@@ -22,6 +22,11 @@ import styles from './ItemRoot.module.scss'
 
 const props = defineProps<ItemRootProps>()
 
+defineSlots<{
+  /** One `Tab`. */
+  default?: () => unknown
+}>()
+
 const filterTabsContext = useFilterTabsContext(DISPLAY_NAME)
 const groupIsDisabled = computed(() => filterTabsContext.isDisabled)
 const { registerActiveName } = filterTabsContext
@@ -38,4 +43,9 @@ const contextValue = computed(() => {
 })
 
 provideTabItemRootContext(contextValue.value)
+</script>
+
+<script lang="ts">
+/** Wrapper of one `Tab` inside `FilterTabs`; gives the tab its `name` and disabled state. */
+export default {}
 </script>

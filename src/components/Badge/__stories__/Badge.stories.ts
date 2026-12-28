@@ -10,21 +10,17 @@ import {
   BadgeDangerTheme,
 } from '../Badge.themes'
 
+/**
+ * Цветная метка для статуса или тарифа. Для чисел возьмите `CounterBadge`.
+ *
+ * Есть шесть тем: нейтральная, промо, информационная, успешная, предупреждающая и опасная.
+ * Длинный текст обрезается многоточием.
+ *
+ * Импорт: `import { Badge, BadgeNeutralTheme } from '@flysk-tech/amocrm-kommo-vue-ui-kit'`
+ */
 const meta = {
   title: 'Components/Badge',
   component: Badge,
-  parameters: {
-    docs: {
-      description: {
-        component: `
-Цветная метка для статуса или тарифа. Для чисел возьмите \`CounterBadge\`.
-
-Есть шесть тем: нейтральная, промо, информационная, успешная, предупреждающая и опасная.
-Длинный текст обрезается многоточием.
-        `,
-      },
-    },
-  },
   argTypes: {
     theme: { control: 'object', description: 'Объект с CSS переменными темы' },
   },

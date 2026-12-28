@@ -9,62 +9,16 @@ const themeMap = {
   TextareaDarkTheme,
 }
 
+/**
+ * Многострочное поле с `v-model`. Тема: `TextareaLightTheme` или `TextareaDarkTheme`.
+ * `rows`, `placeholder` и другие атрибуты уходят на тег `<textarea>`. `isAutosized` подгоняет высоту
+ * при изменении текста, `maxHeight` ограничивает её. Ошибку показывают `isInvalid` и `invalidDescription`.
+ *
+ * Импорт: `import { TextArea, TextareaLightTheme } from '@flysk-tech/amocrm-kommo-vue-ui-kit'`
+ */
 const meta = {
   title: 'Components/TextArea',
   component: TextArea,
-  parameters: {
-    docs: {
-      description: {
-        component: `
-Компонент TextArea для многострочного текстового ввода.
-
-## Возможности
-
-- **Две темы**: Light и Dark
-- **Автоматический resize**: опция isAutosized
-- **Состояния**: обычное, ошибка, отключено
-- **Описание ошибки**: invalidDescription
-- **Настройка размера**: rows, maxHeight
-- **Кастомизация**: полная настройка через CSS переменные
-
-## Применение
-
-- Многострочный ввод текста
-- Комментарии и заметки
-- Описания и сообщения
-
-## Импорт
-
-\`\`\`typescript
-import { TextArea, TextareaLightTheme, TextareaDarkTheme } from '@flysk-tech/amocrm-kommo-vue-ui-kit'
-\`\`\`
-
-## API
-
-### Props
-
-- \`theme\` - объект темы оформления (обязательный)
-- \`isInvalid\` - отображать ошибку
-- \`isDisabled\` - отключить поле
-- \`isAutosized\` - автоматическое изменение высоты
-- \`invalidDescription\` - текст описания ошибки
-- \`maxHeight\` - максимальная высота при isAutosized
-- \`rows\` - количество строк
-- \`class\` - дополнительные CSS классы
-- \`v-model\` - двустороннее связывание значения (через v-bind="$attrs")
-
-### Events
-
-- \`@input\` - событие ввода текста (через v-bind="$attrs")
-- \`@change\` - событие изменения (через v-bind="$attrs")
-- \`@resize\` - событие изменения размера (для isAutosized)
-        `
-      }
-    }
-  },
-  args: {
-    theme: TextareaLightTheme,
-  },
   argTypes: {
     theme: {
       control: 'select',
@@ -97,17 +51,17 @@ import { TextArea, TextareaLightTheme, TextareaDarkTheme } from '@flysk-tech/amo
 
 export default meta
 
-type Story = StoryObj<typeof meta>
+type Story = StoryObj
 
 export const Default: Story = {
   render: (args) => ({
     components: { TextArea },
     setup() {
       const text = ref('')
-      return { args, text }
+      return { args, text, TextareaLightTheme }
     },
     template: `
-      <TextArea v-bind="args" v-model="text" placeholder="TextArea" :rows="2" />
+      <TextArea :theme="TextareaLightTheme" v-bind="args" v-model="text" placeholder="TextArea" :rows="2" />
     `
   }),
   parameters: {
@@ -123,19 +77,20 @@ export const States: Story = {
   render: (args) => ({
     components: { TextArea },
     setup() {
-      return { args }
+      return { args, TextareaLightTheme }
     },
     template: `
       <div style="width: 100%; display: flex; flex-direction: column; gap: 10px;">
-        <TextArea v-bind="args" placeholder="Idle" :rows="2" />
+        <TextArea :theme="TextareaLightTheme" v-bind="args" placeholder="Idle" :rows="2" />
         <TextArea
+          :theme="TextareaLightTheme"
           v-bind="args"
           :isInvalid="true"
           invalidDescription="Обязательное поле"
           placeholder="isInvalid"
           :rows="2"
         />
-        <TextArea v-bind="args" :isDisabled="true" placeholder="isDisabled" :rows="2" />
+        <TextArea :theme="TextareaLightTheme" v-bind="args" :isDisabled="true" placeholder="isDisabled" :rows="2" />
       </div>
     `
   }),
@@ -157,10 +112,10 @@ export const Autosize: Story = {
     components: { TextArea },
     setup() {
       const text = ref('')
-      return { args, text }
+      return { args, text, TextareaLightTheme }
     },
     template: `
-      <TextArea v-bind="args" v-model="text" placeholder="TextArea" :rows="2" />
+      <TextArea :theme="TextareaLightTheme" v-bind="args" v-model="text" placeholder="TextArea" :rows="2" />
     `
   }),
   parameters: {
@@ -174,10 +129,22 @@ export const Autosize: Story = {
 
 export const TextareaLight: Story = {
   tags: ['!autodocs'],
-  args: { theme: TextareaLightTheme }
+  render: () => ({
+    components: { TextArea },
+    setup() {
+      return { TextareaLightTheme }
+    },
+    template: '<TextArea :theme="TextareaLightTheme" placeholder="TextArea" :rows="2" />',
+  }),
 }
 
 export const TextareaDark: Story = {
   tags: ['!autodocs'],
-  args: { theme: TextareaDarkTheme }
+  render: () => ({
+    components: { TextArea },
+    setup() {
+      return { TextareaDarkTheme }
+    },
+    template: '<TextArea :theme="TextareaDarkTheme" placeholder="TextArea" :rows="2" />',
+  }),
 }

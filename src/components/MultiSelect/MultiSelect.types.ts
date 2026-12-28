@@ -14,15 +14,25 @@ export interface MultiSelectGroup {
 }
 
 export interface MultiSelectProps {
+  /** Object with CSS theme properties. */
   theme: MultiSelectRootThemeType
+  /** `'single'` closes the list after a choice; `'multi'` (default) shows checkboxes and keeps it open. */
   mode?: 'single' | 'multi'
+  /** Group headers get a checkbox that toggles the whole group. */
   groupSelectable?: boolean
+  /** Selected items when the parent stores them; update them in `@change`. */
   value?: MultiSelectItem[]
+  /** Items selected on the first render when the component stores them itself. */
   defaultValue?: MultiSelectItem[]
+  /** All available items. Required in practice: selection, groups and "select all" are computed from it. */
   items?: MultiSelectItem[]
+  /** Error state of the trigger. */
   isInvalid?: boolean
+  /** Disables the select. */
   isDisabled?: boolean
+  /** Open state stored by the parent; follow `openChange` to update it. */
   isOpen?: boolean
+  /** The list is open on the first render. */
   isDefaultOpen?: boolean
 }
 

@@ -3,8 +3,6 @@ import { ref } from 'vue'
 
 import Checkbox from '../Checkbox.vue'
 import Label from '@/components/Label/Label.vue'
-import Text from '@/components/Text/Text.vue'
-import { TextPrimaryTheme } from '@/components/Text/Text.themes'
 import {
   CheckboxLightTheme,
   CheckboxSmallLightTheme,
@@ -20,199 +18,141 @@ const themeMap = {
   CheckboxSmallDarkTheme,
 }
 
+/**
+ * Флажок без подписи, подпись даёт обёртка `Label`. `v-model` не поддерживается:
+ * состояние передают в `isChecked` и обновляют в `@change`, либо задают `isDefaultChecked`
+ * и оставляют хранение самому полю.
+ *
+ * Импорт: `import { Checkbox, CheckboxLightTheme, Label, CheckboxLabelTheme } from '@flysk-tech/amocrm-kommo-vue-ui-kit'`
+ */
 const meta = {
   title: 'Components/Checkbox',
   component: Checkbox,
-  args: {
-    theme: CheckboxLightTheme,
-  },
   argTypes: {
-    theme: {
-      control: 'select',
-      options: Object.keys(themeMap),
-      mapping: themeMap,
-    },
-    checkedStyle: {
-      control: 'select',
-      options: ['mark', 'indeterminate'],
-    },
-    isInvalid: {
-      control: 'boolean',
-    },
-  }
+    theme: { control: 'select', options: Object.keys(themeMap), mapping: themeMap },
+    checkedStyle: { control: 'select', options: ['mark', 'indeterminate'] },
+    isInvalid: { control: 'boolean' },
+  },
 } satisfies Meta<typeof Checkbox>
 
 export default meta
 
-type Story = StoryObj<typeof meta>
+type Story = StoryObj
 
 export const Default: Story = {
   render: (args) => ({
-    components: { Checkbox, Label, Text },
+    components: { Checkbox, Label },
     setup() {
       const checked = ref(true)
-      const onChange = (e: Event) => {
-        checked.value = (e.target as HTMLInputElement).checked
-      }
-      return { args, checked, onChange, CheckboxLabelTheme, TextPrimaryTheme }
+      const onChange = (e: Event) => { checked.value = (e.target as HTMLInputElement).checked }
+
+      return { args, checked, onChange, CheckboxLightTheme, CheckboxLabelTheme }
     },
     template: `
-      <Label
-        :theme="CheckboxLabelTheme"
-        textPlacement="right"
-        :isCentered="true"
-        text="Нажми на меня"
-      >
-        <Checkbox v-bind="args" :isChecked="checked" @change="onChange" />
+      <Label :theme="CheckboxLabelTheme" textPlacement="right" :isCentered="true" text="Нажми на меня">
+        <Checkbox :theme="CheckboxLightTheme" v-bind="args" :isChecked="checked" @change="onChange" />
       </Label>
-    `
+    `,
   }),
 }
 
 export const Uncontrolled: Story = {
   render: (args) => ({
-    components: { Checkbox, Label, Text },
-    setup() {
-      return { args, CheckboxLabelTheme, TextPrimaryTheme }
-    },
+    components: { Checkbox, Label },
+    setup() { return { args, CheckboxLightTheme, CheckboxLabelTheme } },
     template: `
-      <Label
-        :theme="CheckboxLabelTheme"
-        textPlacement="right"
-        :isCentered="true"
-        text="Нажми на меня"
-      >
-        <Checkbox v-bind="args" :isDefaultChecked="true" />
+      <Label :theme="CheckboxLabelTheme" textPlacement="right" :isCentered="true" text="Нажми на меня">
+        <Checkbox :theme="CheckboxLightTheme" v-bind="args" :isDefaultChecked="true" />
       </Label>
-    `
+    `,
   }),
 }
 
 export const CheckedStyles: Story = {
-  render: (args) => ({
-    components: { Checkbox, Label, Text },
-    setup() {
-      const items = [
-        { value: 'mark', label: 'Отметка' },
-        { value: 'indeterminate', label: 'Индетерминированное' }
-      ]
-      return { args, items, CheckboxLabelTheme, TextPrimaryTheme }
-    },
+  render: () => ({
+    components: { Checkbox, Label },
+    setup() { return { CheckboxLightTheme, CheckboxLabelTheme } },
     template: `
       <div style="display: flex; flex-direction: column; gap: 12px;">
-        <Label
-          v-for="item in items"
-          :key="item.value"
-          :theme="CheckboxLabelTheme"
-          textPlacement="right"
-          :isCentered="true"
-          :text="item.label"
-        >
-          <Checkbox v-bind="args" :checkedStyle="item.value" :isDefaultChecked="true" />
+        <Label :theme="CheckboxLabelTheme" textPlacement="right" :isCentered="true" text="Отмечен">
+          <Checkbox :theme="CheckboxLightTheme" checkedStyle="mark" :isDefaultChecked="true" />
+        </Label>
+        <Label :theme="CheckboxLabelTheme" textPlacement="right" :isCentered="true" text="Отмечена часть">
+          <Checkbox :theme="CheckboxLightTheme" checkedStyle="indeterminate" :isDefaultChecked="true" />
         </Label>
       </div>
-    `
+    `,
   }),
 }
 
 export const States: Story = {
-  render: (args) => ({
-    components: { Checkbox, Label, Text },
-    setup() {
-      const states = [
-        { label: 'Отключен', props: { isDisabled: true } },
-        { label: 'Ошибка', props: { isInvalid: true } },
-        { label: 'Выбран', props: { isDefaultChecked: true } }
-      ]
-      return { args, states, CheckboxLabelTheme, TextPrimaryTheme }
-    },
+  render: () => ({
+    components: { Checkbox, Label },
+    setup() { return { CheckboxLightTheme, CheckboxLabelTheme } },
     template: `
       <div style="display: flex; flex-direction: column; gap: 12px;">
-        <Label
-          v-for="(state, index) in states"
-          :key="index"
-          :theme="CheckboxLabelTheme"
-          textPlacement="right"
-          :isCentered="true"
-          :text="state.label"
-        >
-          <Checkbox v-bind="{ ...args, ...state.props }" />
+        <Label :theme="CheckboxLabelTheme" textPlacement="right" :isCentered="true" text="Отключен">
+          <Checkbox :theme="CheckboxLightTheme" :isDisabled="true" />
+        </Label>
+        <Label :theme="CheckboxLabelTheme" textPlacement="right" :isCentered="true" text="Ошибка">
+          <Checkbox :theme="CheckboxLightTheme" :isInvalid="true" />
+        </Label>
+        <Label :theme="CheckboxLabelTheme" textPlacement="right" :isCentered="true" text="Выбран">
+          <Checkbox :theme="CheckboxLightTheme" :isDefaultChecked="true" />
         </Label>
       </div>
-    `
+    `,
   }),
 }
 
 export const CheckboxLight: Story = {
   tags: ['!autodocs'],
-  args: { theme: CheckboxLightTheme },
-  render: (args) => ({
+  render: () => ({
     components: { Checkbox, Label },
-    setup() {
-      const checked = ref(false)
-      const onChange = (e: Event) => { checked.value = (e.target as HTMLInputElement).checked }
-      return { args, checked, onChange, CheckboxLabelTheme }
-    },
+    setup() { return { CheckboxLightTheme, CheckboxLabelTheme } },
     template: `
       <Label :theme="CheckboxLabelTheme" textPlacement="right" :isCentered="true" text="Нажми на меня">
-        <Checkbox v-bind="args" :isChecked="checked" @change="onChange" />
+        <Checkbox :theme="CheckboxLightTheme" />
       </Label>
-    `
+    `,
   }),
 }
 
 export const CheckboxDark: Story = {
   tags: ['!autodocs'],
-  args: { theme: CheckboxDarkTheme },
-  render: (args) => ({
+  render: () => ({
     components: { Checkbox, Label },
-    setup() {
-      const checked = ref(false)
-      const onChange = (e: Event) => { checked.value = (e.target as HTMLInputElement).checked }
-      return { args, checked, onChange, CheckboxLabelTheme }
-    },
+    setup() { return { CheckboxDarkTheme, CheckboxLabelTheme } },
     template: `
       <Label :theme="CheckboxLabelTheme" textPlacement="right" :isCentered="true" text="Нажми на меня">
-        <Checkbox v-bind="args" :isChecked="checked" @change="onChange" />
+        <Checkbox :theme="CheckboxDarkTheme" />
       </Label>
-    `
+    `,
   }),
 }
 
 export const CheckboxSmallLight: Story = {
   tags: ['!autodocs'],
-  args: { theme: CheckboxSmallLightTheme },
-  render: (args) => ({
-    components: { Checkbox, Label, Text },
-    setup() {
-      return { args, CheckboxLabelTheme, TextPrimaryTheme }
-    },
+  render: () => ({
+    components: { Checkbox, Label },
+    setup() { return { CheckboxSmallLightTheme, CheckboxLabelTheme } },
     template: `
-      <Label :theme="CheckboxLabelTheme" textPlacement="right" :isCentered="true">
-        <Checkbox v-bind="args" :isDefaultChecked="true" />
-        <template #text>
-          <Text size="s" :theme="TextPrimaryTheme">Нажми на меня</Text>
-        </template>
+      <Label :theme="CheckboxLabelTheme" textPlacement="right" :isCentered="true" text="Нажми на меня">
+        <Checkbox :theme="CheckboxSmallLightTheme" :isDefaultChecked="true" />
       </Label>
-    `
-  })
+    `,
+  }),
 }
 
 export const CheckboxSmallDark: Story = {
   tags: ['!autodocs'],
-  args: { theme: CheckboxSmallDarkTheme },
-  render: (args) => ({
-    components: { Checkbox, Label, Text },
-    setup() {
-      return { args, CheckboxLabelTheme, TextPrimaryTheme }
-    },
+  render: () => ({
+    components: { Checkbox, Label },
+    setup() { return { CheckboxSmallDarkTheme, CheckboxLabelTheme } },
     template: `
-      <Label :theme="CheckboxLabelTheme" textPlacement="right" :isCentered="true">
-        <Checkbox v-bind="args" :isDefaultChecked="true" />
-        <template #text>
-          <Text size="s" :theme="TextPrimaryTheme">Нажми на меня</Text>
-        </template>
+      <Label :theme="CheckboxLabelTheme" textPlacement="right" :isCentered="true" text="Нажми на меня">
+        <Checkbox :theme="CheckboxSmallDarkTheme" :isDefaultChecked="true" />
       </Label>
-    `
-  })
+    `,
+  }),
 }

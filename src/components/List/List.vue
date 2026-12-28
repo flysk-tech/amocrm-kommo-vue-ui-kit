@@ -30,14 +30,20 @@ const props = withDefaults(defineProps<Props>(), {
 })
 
 const emit = defineEmits<{
+  /** Enter or Space is pressed on the hovered item. */
   (e: 'select', index: number): void
+  /** Escape is pressed; the argument is `false`. */
   (e: 'toggle', toggle: boolean): void
+  /** Arrow up or down moves the hover. */
   (e: 'hoveredIndexChange', index: number): void
 }>()
 
 const listRef = ref<HTMLUListElement | null>(null)
 
-const slots = defineSlots()
+const slots = defineSlots<{
+  /** `<li>` items. */
+  default?: () => unknown[]
+}>()
 const itemsLength = computed(() => {
   if (!slots.default) return 0
   const children = slots.default()
@@ -76,6 +82,12 @@ const handleKeyDown = (event: KeyboardEvent) => {
 }
 
 defineExpose({
+  /** Native `<ul>` element, `null` while closed. */
   listRef,
 })
+</script>
+
+<script lang="ts">
+/** Keyboard-navigable dropdown list, the base of `SelectList`. The parent stores the open state and the hovered index. */
+export default {}
 </script>

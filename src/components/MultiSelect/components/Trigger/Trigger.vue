@@ -19,7 +19,13 @@ import { useMultiSelectContext } from '../../MultiSelect.context'
 
 const DISPLAY_NAME = 'MultiSelect.Trigger'
 
+defineSlots<{
+  /** `MultiSelectValue` and other button content. */
+  default?: () => unknown
+}>()
+
 defineProps<{
+  /** Object with CSS theme properties, `SelectButtonLightTheme` or `SelectButtonDarkTheme`. */
   theme: SelectButtonThemeType
 }>()
 
@@ -42,6 +48,12 @@ watch(
 )
 
 defineExpose({
+  /** `SelectButton` instance. */
   buttonRef,
 })
+</script>
+
+<script lang="ts">
+/** Button trigger of `MultiSelect`, an alternative to `MultiSelectCombobox`. */
+export default {}
 </script>

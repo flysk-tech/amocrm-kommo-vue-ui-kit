@@ -26,3 +26,8 @@ defineSlots<{
 const context = useTabsContext('TabsContent')
 const isActive = computed(() => context.activeValue.value === props.value)
 </script>
+
+<script lang="ts">
+/** Panel of the tab with the same `value`. */
+export default {}
+</script>

@@ -45,8 +45,12 @@ export interface CheckboxContextProps {
 }
 
 export interface CheckboxGroupProps {
+  /** Called after a click with the state of all checkboxes and the source of the change. */
   onChange: CheckboxGroupChangeEvent
+  /** Layout of the items, `'vertical'` by default. */
   orientation?: LabelGroupOrientation
+  /** Object with CSS theme properties. */
   theme: CheckboxGroupThemeType
+  /** Disables all checkboxes of the group. */
   isDisabled?: boolean
 }

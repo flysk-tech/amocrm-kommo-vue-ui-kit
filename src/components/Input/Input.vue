@@ -54,6 +54,7 @@ import BaseInput from '@/components/BaseInput/BaseInput.vue'
 import styles from './Input.module.scss'
 
 type Props = InputProps & {
+  /** Input value (`v-model`). */
   modelValue?: string | number | null
 }
 
@@ -67,10 +68,15 @@ const inputAttrs = computed(() => {
 })
 
 interface Emits {
+  /** The text is changed, for `v-model`. */
   (e: 'update:modelValue', value: string): void
+  /** Native `input` event. */
   (e: 'input', event: Event): void
+  /** Native `change` event. */
   (e: 'change', event: Event): void
+  /** The input got focus. */
   (e: 'focus', event: FocusEvent): void
+  /** The input lost focus. */
   (e: 'blur', event: FocusEvent): void
 }
 
@@ -86,6 +92,11 @@ const props = withDefaults(defineProps<Props>(), {
 })
 
 const emit = defineEmits<Emits>()
+
+defineSlots<{
+  /** Icon or button inside the field on the right. */
+  after?: () => unknown
+}>()
 
 // Ref для input элемента
 const inputRef = ref<HTMLInputElement | null>(null)
@@ -119,6 +130,7 @@ const handleBlur = (event: FocusEvent) => {
 
 // Экспорт ref для доступа к элементу input
 defineExpose({
+  /** `BaseInput` instance; its `inputRef` is the native input. */
   inputRef
 })
 </script>

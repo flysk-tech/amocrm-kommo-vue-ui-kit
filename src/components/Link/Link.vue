@@ -18,9 +18,15 @@ type Props = LinkProps
 
 const props = defineProps<Props>()
 
+defineSlots<{
+  /** Link text. */
+  default?: () => unknown
+}>()
+
 const linkRef = ref<HTMLAnchorElement | null>(null)
 
 defineExpose({
+  /** Native `<a>` element. */
   linkRef,
 })
 </script>

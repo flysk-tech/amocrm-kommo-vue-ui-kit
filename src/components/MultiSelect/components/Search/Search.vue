@@ -21,7 +21,9 @@ import styles from './Search.module.scss'
 const DISPLAY_NAME = 'MultiSelect.Search'
 
 const props = withDefaults(defineProps<{
+  /** Object with CSS theme properties, `MultiSelectSearchTheme`. */
   theme: MultiSelectSearchThemeType
+  /** Placeholder of the input. */
   placeholder?: string
 }>(), {
   placeholder: 'Поиск...',
@@ -46,4 +48,9 @@ watch(
     }
   }
 )
+</script>
+
+<script lang="ts">
+/** Search field inside `MultiSelectList`, for use with `MultiSelectTrigger` (the combobox has its own). */
+export default {}
 </script>

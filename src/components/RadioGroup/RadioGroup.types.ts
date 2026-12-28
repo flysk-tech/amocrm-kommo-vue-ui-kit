@@ -45,11 +45,11 @@ export interface RadioGroupProps {
    */
   orientation?: LabelGroupOrientation
   /**
-   * Currently selected value.
+   * Selected value when the parent stores it; update it in `@change`.
    */
   value?: string
   /**
-   * The initial selected value.
+   * Value selected on the first render when the inputs store the state themselves.
    */
   defaultValue?: string
   /**

@@ -32,10 +32,16 @@ const props = withDefaults(defineProps<Props>(), {
 })
 
 const emit = defineEmits<{
+  /** Clicked, or Enter / Space is pressed. */
   (e: 'toggle'): void
 }>()
 
 const buttonRef = ref<HTMLButtonElement | null>(null)
+
+defineSlots<{
+  /** Button content. */
+  default?: () => unknown
+}>()
 
 const ENTER = 'Enter'
 const SPACEBAR = 'Space'
@@ -52,6 +58,12 @@ const handleKeyDown = (e: KeyboardEvent) => {
 }
 
 defineExpose({
+  /** Native button element. */
   buttonRef,
 })
+</script>
+
+<script lang="ts">
+/** Button that looks like a select field, the base of `SelectTrigger` and `MultiSelectTrigger`. */
+export default {}
 </script>

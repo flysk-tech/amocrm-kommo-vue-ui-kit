@@ -47,3 +47,8 @@ const handleKeyDown = (event: KeyboardEvent) => {
   }
 }
 </script>
+
+<script lang="ts">
+/** Row of tabs inside `Tabs`; arrows, Home and End move between them. */
+export default {}
+</script>

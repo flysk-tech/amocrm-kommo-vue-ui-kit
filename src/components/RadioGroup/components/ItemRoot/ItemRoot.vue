@@ -21,6 +21,11 @@ import styles from './ItemRoot.module.scss'
 
 const props = defineProps<ItemRootProps>()
 
+defineSlots<{
+  /** `Label` with the `Radio` of this option. */
+  default?: () => unknown
+}>()
+
 const radioGroupContext = useRadioGroupContext(DISPLAY_NAME)
 const groupIsDisabled = computed(() => radioGroupContext.isDisabled)
 
@@ -31,4 +36,9 @@ const contextValue = computed(() => {
 })
 
 provideRadioItemRootContext(contextValue.value)
+</script>
+
+<script lang="ts">
+/** Wrapper of one option inside `RadioGroup`; gives its `Radio` the value and state. Props are read once on mount. */
+export default {}
 </script>

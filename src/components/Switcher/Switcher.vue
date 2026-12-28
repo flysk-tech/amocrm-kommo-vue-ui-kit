@@ -32,6 +32,7 @@ const props = defineProps<Props>()
 const inputRef = ref<InstanceType<typeof VisuallyHiddenInput> | null>(null)
 
 defineExpose({
+  /** `VisuallyHiddenInput` instance that holds the native checkbox. */
   inputRef,
 })
 </script>

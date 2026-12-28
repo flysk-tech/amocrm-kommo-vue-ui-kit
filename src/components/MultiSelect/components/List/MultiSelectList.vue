@@ -55,10 +55,19 @@ import styles from './MultiSelectList.module.scss'
 
 const DISPLAY_NAME = 'MultiSelect.List'
 
+defineSlots<{
+  /** `MultiSelectSearch`, `MultiSelectAll`, `MultiSelectGroup` and `MultiSelectItem` components. */
+  default?: () => VNode[]
+}>()
+
 const props = withDefaults(defineProps<{
+  /** Object with CSS theme properties, `SelectListTheme`. */
   theme: ListThemeType
+  /** CSS class of the list. */
   class?: string
+  /** Element to teleport the list into; rendered in place without it. */
   container?: Element | DocumentFragment | null
+  /** Text shown when there are no items. */
   emptyText?: string
 }>(), {
   emptyText: 'Нет элементов',
@@ -208,8 +217,16 @@ watch(
 )
 
 defineExpose({
+  /** Native `<ul>` element, `null` while closed. */
   listRef,
+  /** Items found in the slot, in keyboard navigation order. */
   items,
+  /** Index in `items` by item value. */
   itemsMap,
 })
+</script>
+
+<script lang="ts">
+/** Dropdown of `MultiSelect`, rendered while open; arrows move, Enter and Space toggle, Escape and a click outside close. */
+export default {}
 </script>

@@ -41,8 +41,15 @@ import styles from './Item.module.scss'
 
 const DISPLAY_NAME = 'MultiSelect.Item'
 
+defineSlots<{
+  /** Custom content instead of `item.option`. */
+  default?: () => unknown
+}>()
+
 const props = defineProps<{
+  /** The option, one of the `items` of `MultiSelect`. */
   item: MultiSelectItemType
+  /** Object with CSS theme properties, `MultiSelectItemTheme`. */
   theme: MultiSelectItemThemeType
 }>()
 
@@ -62,6 +69,12 @@ const handleClick = (e: MouseEvent) => {
 }
 
 defineExpose({
+  /** Native `<li>` element. */
   itemRef,
 })
+</script>
+
+<script lang="ts">
+/** One option inside `MultiSelectList` or `MultiSelectGroup`, with a checkbox in multi mode. */
+export default {}
 </script>

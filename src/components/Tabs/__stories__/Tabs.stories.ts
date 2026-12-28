@@ -7,25 +7,22 @@ import TabsTrigger from '../components/TabsTrigger/TabsTrigger.vue'
 import TabsContent from '../components/TabsContent/TabsContent.vue'
 import { TabsPrimaryTheme } from '../Tabs.themes'
 
+/**
+ * Вкладки переключают панели, которые занимают одно и то же место на странице.
+ *
+ * - `Tabs` хранит активную вкладку и задаёт тему;
+ * - `TabsList` показывает ряд вкладок, при нехватке места он прокручивается;
+ * - `TabsTrigger` отвечает за одну вкладку;
+ * - `TabsContent` показывает панель вкладки с тем же `value`.
+ *
+ * С клавиатуры вкладки переключаются стрелками, Home и End.
+ *
+ * Импорт: `import { Tabs, TabsList, TabsTrigger, TabsContent, TabsPrimaryTheme } from '@flysk-tech/amocrm-kommo-vue-ui-kit'`
+ */
 const meta = {
   title: 'Components/Tabs',
   component: Tabs,
-  parameters: {
-    docs: {
-      description: {
-        component: `
-Вкладки переключают панели, которые занимают одно и то же место на странице.
-
-- \`Tabs\` хранит активную вкладку и задаёт тему;
-- \`TabsList\` показывает ряд вкладок, при нехватке места он прокручивается;
-- \`TabsTrigger\` отвечает за одну вкладку;
-- \`TabsContent\` показывает панель вкладки с тем же \`value\`.
-
-С клавиатуры вкладки переключаются стрелками, Home и End.
-        `,
-      },
-    },
-  },
+  subcomponents: { TabsList, TabsTrigger, TabsContent },
   argTypes: {
     theme: { control: 'object', description: 'Объект с CSS переменными темы' },
     modelValue: { control: 'text', description: 'Активная вкладка (v-model)' },
