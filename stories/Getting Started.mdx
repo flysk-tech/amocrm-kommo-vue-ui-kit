@@ -29,9 +29,11 @@ export const RightArrow = () => <svg
     <div className="sb-section-item">
       <h4 className="sb-section-item-heading">🚀 Быстрый старт</h4>
       <p className="sb-section-item-paragraph">Установите пакет и начните использовать компоненты в своих Vue приложениях.</p>
-      <div style={{ backgroundColor: '#f8f9fa', padding: '16px', borderRadius: '4px', marginBottom: '16px' }}>
-        <code>npm install @flysk-tech/amocrm-kommo-vue-ui-kit</code>
-      </div>
+
+```bash
+npm install @flysk-tech/amocrm-kommo-vue-ui-kit
+```
+
       <a
         href="/?path=/docs/components-input--docs"
         target="_blank"
@@ -119,28 +121,28 @@ const handleSubmit = () => {
       <div className="sb-grid-item">
         <h4 className="sb-section-item-heading">v-model поддержка</h4>
         <p className="sb-section-item-paragraph">v-model поддерживают Input, TextArea, InlineInput и Tabs. Switcher, Checkbox и RadioGroup работают через свои props и события.</p>
-        <code style={{ fontSize: '12px', backgroundColor: '#f1f3f4', padding: '4px 8px', borderRadius: '3px' }}>
+        <code style={{ fontSize: '12px', backgroundColor: 'rgba(127, 127, 127, 0.14)', padding: '4px 8px', borderRadius: '3px' }}>
           &lt;Input v-model="value" /&gt;
         </code>
       </div>
       <div className="sb-grid-item">
         <h4 className="sb-section-item-heading">События Vue</h4>
         <p className="sb-section-item-paragraph">Стандартные Vue события: @click, @input, @focus, @blur и другие.</p>
-        <code style={{ fontSize: '12px', backgroundColor: '#f1f3f4', padding: '4px 8px', borderRadius: '3px' }}>
+        <code style={{ fontSize: '12px', backgroundColor: 'rgba(127, 127, 127, 0.14)', padding: '4px 8px', borderRadius: '3px' }}>
           @click="handler"
         </code>
       </div>
       <div className="sb-grid-item">
         <h4 className="sb-section-item-heading">Слоты</h4>
         <p className="sb-section-item-paragraph">Именованные слоты для кастомизации содержимого компонентов.</p>
-        <code style={{ fontSize: '12px', backgroundColor: '#f1f3f4', padding: '4px 8px', borderRadius: '3px' }}>
+        <code style={{ fontSize: '12px', backgroundColor: 'rgba(127, 127, 127, 0.14)', padding: '4px 8px', borderRadius: '3px' }}>
           &lt;template #after&gt;
         </code>
       </div>
       <div className="sb-grid-item">
         <h4 className="sb-section-item-heading">Композиционные функции</h4>
         <p className="sb-section-item-paragraph">Утилиты для работы с темами и состоянием компонентов.</p>
-        <code style={{ fontSize: '12px', backgroundColor: '#f1f3f4', padding: '4px 8px', borderRadius: '3px' }}>
+        <code style={{ fontSize: '12px', backgroundColor: 'rgba(127, 127, 127, 0.14)', padding: '4px 8px', borderRadius: '3px' }}>
           useTheme()
         </code>
       </div>
@@ -176,7 +178,7 @@ const handleSubmit = () => {
         <a
           href="https://storybook.kommo.com/"
           target="_blank"
-        >Открить React Storybook<RightArrow /></a>
+        >Открыть React Storybook<RightArrow /></a>
       </div>
     </div>
     <div className="sb-section-item">
@@ -247,6 +249,12 @@ const handleSubmit = () => {
     padding-bottom: 5px !important;
     margin: 0 !important;
   }
+  .sb-container code, .sb-addon code {
+    background: transparent !important;
+    color: inherit !important;
+    border: none !important;
+  }
+
   .sb-section-item-paragraph {
     margin: 0;
     padding-bottom: 10px;
@@ -272,10 +280,9 @@ const handleSubmit = () => {
     display: flex;
     align-items: center;
     position: relative;
-    background-color: #EEF3F8;
     border-radius: 5px;
-    border: 1px solid rgba(0, 0, 0, 0.05);
-    background: #EEF3F8;
+    border: 1px solid rgba(127, 127, 127, 0.2);
+    background: rgba(127, 127, 127, 0.1);
     height: 180px;
     margin-bottom: 48px;
     overflow: hidden;
