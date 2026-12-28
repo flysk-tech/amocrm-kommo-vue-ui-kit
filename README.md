@@ -137,7 +137,7 @@ import { Button } from '@flysk-tech/amocrm-kommo-vue-ui-kit'
 Key differences:
 - `className` → standard `class` attribute
 - `onClick` → `@click` event
-- `value` + `onChange` → `v-model`
+- `value` + `onChange` → `v-model` for `Input`, `TextArea`, `InlineInput` and `Tabs`; `Switcher`, `Checkbox` and `RadioGroup` have no `v-model`, use their props and `@change`
 - `children` → default `<slot />`
 
 ## About
