@@ -51,8 +51,11 @@ const defaultCheckedState = computed(() =>
   props.modelValue === undefined ? props.isDefaultChecked : undefined
 )
 
-const handleChange = (event: Event) => {
-  emit('update:modelValue', (event.target as HTMLInputElement).checked)
+const handleChange = (event?: Event) => {
+  // Tests of consumers emit `change` without a DOM event
+  const target = event?.target as HTMLInputElement | null | undefined
+
+  if (target) emit('update:modelValue', target.checked)
 }
 
 const inputRef = ref<InstanceType<typeof VisuallyHiddenInput> | null>(null)
