@@ -176,6 +176,29 @@ export const Secondary: Story = {
   }),
 }
 
+export const StableSize: Story = {
+  tags: ['!autodocs'],
+  // The theme is set in the template: an imported theme in args breaks the static snippet
+  args: { theme: undefined },
+  render: () => ({
+    components: { Button },
+    setup() { return { ButtonPrimaryTheme } },
+    template: `
+      <div style="display: flex; gap: 16px;">
+        <Button :theme="ButtonPrimaryTheme">Сохранить изменения</Button>
+        <Button :theme="ButtonPrimaryTheme" isLoading>Сохранить изменения</Button>
+      </div>
+    `,
+  }),
+  parameters: {
+    docs: {
+      description: {
+        story: 'Кнопка не меняет размер в состояниях загрузки и успеха. Если текст успеха длиннее названия кнопки, она расширится под него.'
+      }
+    }
+  }
+}
+
 export const WithAnimations: Story = {
   tags: ['!autodocs'],
   args: {

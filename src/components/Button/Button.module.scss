@@ -42,11 +42,20 @@
     margin-left: var(--crm-ui-kit-button-sibling-element-spacing);
   }
 
-  &:not(.disabled):active {
+  &:not(.disabled):not(.loading):active {
     transform: translateY(1px);
   }
 
-  &:not(.disabled):hover {
+  // Fallbacks cover custom themes built without the focus variables
+  &:focus-visible {
+    outline-color: var(--crm-ui-kit-button-focus-visible-outline-color, var(--crm-ui-kit-palette-focus-visible-color));
+    outline-width: var(--crm-ui-kit-button-focus-visible-outline-width, var(--crm-ui-kit-palette-focus-visible-outline-width));
+    outline-style: var(--crm-ui-kit-button-focus-visible-outline-style, var(--crm-ui-kit-palette-focus-visible-outline-style));
+    outline-offset: var(--crm-ui-kit-button-focus-visible-outline-offset, var(--crm-ui-kit-palette-focus-visible-outline-offset));
+    border-radius: var(--crm-ui-kit-button-border-radius);
+  }
+
+  &:not(.disabled):not(.loading):hover {
     color: var(--crm-ui-kit-button-hover-color);
     background: var(--crm-ui-kit-button-hover-background-color);
     border-width: var(--crm-ui-kit-button-hover-border-width);
@@ -94,12 +103,40 @@
   animation-fill-mode: both;
 }
 
+.inner {
+  display: contents;
+}
+
+.invisible {
+  visibility: hidden;
+}
+
+.loading {
+  cursor: default;
+}
+
+// All children share one grid cell, so the button keeps the size of the largest
+// one when it switches between the default, loading and success states
+.loading,
+.success {
+  .content {
+    display: grid;
+  }
+
+  .content > * {
+    grid-area: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
 .success {
   color: var(--crm-ui-kit-button-success-color);
   background: var(--crm-ui-kit-button-success-background-color);
   border-color: var(--crm-ui-kit-button-success-border-color);
 
-  &:not(.disabled):hover {
+  &:not(.disabled):not(.loading):hover {
     background: var(--crm-ui-kit-button-success-hover-background-color);
     border-color: var(--crm-ui-kit-button-success-border-color);
   }
