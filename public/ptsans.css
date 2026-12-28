@@ -3,7 +3,7 @@
 */
 @font-face {
   font-family: 'PT Sans';
-  src: url('/fonts/PTS55F_W.woff') format('woff');
+  src: url('fonts/PTS55F_W.woff') format('woff');
 }
 
 @font-face {
@@ -11,7 +11,7 @@
   font-style: italic;
   src:
     local('PT Sans Italic'),
-    url('/fonts/PTS56F_W.woff') format('woff');
+    url('fonts/PTS56F_W.woff') format('woff');
 }
 
 /* 
@@ -21,7 +21,7 @@
   font-family: 'PT Sans';
   font-style: normal;
   font-weight: bold;
-  src: url('/fonts/PTS75F_W.woff') format('woff');
+  src: url('fonts/PTS75F_W.woff') format('woff');
 }
 
 @font-face {
@@ -30,5 +30,5 @@
   font-weight: bold;
   src:
     local('PT Sans Bold Italic'),
-    url('/fonts/PTS76F_W.woff') format('woff');
+    url('fonts/PTS76F_W.woff') format('woff');
 }
