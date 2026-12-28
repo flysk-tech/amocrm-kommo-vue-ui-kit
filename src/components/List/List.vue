@@ -19,7 +19,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { ref } from 'vue'
 import type { ListProps } from './List.types'
 import styles from './List.module.scss'
 
@@ -40,23 +40,19 @@ const emit = defineEmits<{
 
 const listRef = ref<HTMLUListElement | null>(null)
 
-const slots = defineSlots<{
+defineSlots<{
   /** `<li>` items. */
   default?: () => unknown[]
 }>()
-const itemsLength = computed(() => {
-  if (!slots.default) return 0
-  const children = slots.default()
-  return children.length
-})
-
 const handleKeyDown = (event: KeyboardEvent) => {
   const { hoveredIndex } = props
+  // Count rendered items: a v-for in the slot is a single vnode
+  const itemsLength = listRef.value?.children.length ?? 0
 
   switch (event.code) {
     case 'ArrowDown':
       event.preventDefault()
-      if (hoveredIndex < itemsLength.value - 1) {
+      if (hoveredIndex < itemsLength - 1) {
         emit('hoveredIndexChange', hoveredIndex + 1)
       }
       break
