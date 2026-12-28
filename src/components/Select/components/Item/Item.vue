@@ -39,7 +39,7 @@ defineSlots<{
 }>()
 
 const props = defineProps<{
-  /** The option, `{ value, option, title? }`; `option` is a string, a VNode or a component. */
+  /** The option, `{ value, option, title? }`; `option` is a string or a component. */
   item: AnySelectItem
   /** Position in the list, used for the keyboard hover. */
   index: number

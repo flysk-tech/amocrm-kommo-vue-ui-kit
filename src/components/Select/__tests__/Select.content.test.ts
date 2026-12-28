@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { render, fireEvent } from '@testing-library/vue'
 import { defineComponent, h, ref, nextTick } from 'vue'
 import Select from '../Select.vue'
+import OptionContent from '../components/Option/OptionContent'
 import SelectTrigger from '../components/Button/Button.vue'
 import SelectList from '../components/List/SelectList.vue'
 import SelectItemComp from '../components/Item/Item.vue'
@@ -17,7 +18,7 @@ const Badge = defineComponent({ render: () => h('b', 'Component label') })
 const items: SelectItem[] = [
   { value: 'text', option: 'Text label' },
   { value: 'titled', option: 'Short', title: 'Full text' },
-  { value: 'vnode', option: h('em', 'VNode label'), title: 'VNode title' },
+  { value: 'function', option: () => h('em', 'Function label'), title: 'Function title' },
   { value: 'component', option: Badge, title: 'Component title' },
 ]
 
@@ -57,13 +58,13 @@ describe('Select titles and custom content', () => {
     const { container } = renderSelect()
     const titles = Array.from(container.querySelectorAll('li')).map((li) => li.title)
 
-    expect(titles).toEqual(['Text label', 'Full text', 'VNode title', 'Component title'])
+    expect(titles).toEqual(['Text label', 'Full text', 'Function title', 'Component title'])
   })
 
-  it('renders a VNode and a component in the list', () => {
+  it('renders a render function and a component in the list', () => {
     const { container } = renderSelect()
 
-    expect(container.querySelector('li em')?.textContent).toBe('VNode label')
+    expect(container.querySelector('li em')?.textContent).toBe('Function label')
     expect(container.querySelector('li b')?.textContent).toBe('Component label')
   })
 
@@ -91,5 +92,12 @@ describe('Select titles and custom content', () => {
     const { container } = renderSelect(undefined, 'Custom')
 
     expect(container.querySelector('li')?.hasAttribute('title')).toBe(false)
+  })
+
+  it('prints an object that only imitates a VNode as text', () => {
+    const forged = JSON.parse('{"__v_isVNode":true,"type":"img","props":{"onerror":"alert(1)","src":"x"}}')
+    const { container } = render(OptionContent, { props: { item: { value: 1, option: forged } } })
+
+    expect(container.querySelector('img')).toBeNull()
   })
 })

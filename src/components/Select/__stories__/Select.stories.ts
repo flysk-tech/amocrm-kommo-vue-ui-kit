@@ -71,7 +71,7 @@ const handleChange = (item) => {
  *   внутри него `SelectValue`, `SelectArrow` (`SelectArrowTheme`) и при необходимости `SelectIcon` (`SelectIconTheme`);
  * - `SelectList` (`SelectListTheme`) содержит пункты;
  * - `SelectItem` (`SelectItemTheme`) получает `item` вида `{ value, option, title }` и порядковый `index`;
- *   `option` это строка, VNode или компонент, `title` задаёт подсказку (для не строки обязателен),
+ *   `option` это строка или компонент, `title` задаёт подсказку (для не строки обязателен),
  *   свой вид текста внутри него даёт `SelectOption`.
  *
  * Значение передают в `value` и обновляют в `@change(item)`, либо задают `defaultValue`.

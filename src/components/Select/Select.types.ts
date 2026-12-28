@@ -1,4 +1,4 @@
-import type { Component, VNode } from 'vue'
+import type { Component } from 'vue'
 import type { SelectRootThemeType } from './Select.themes'
 
 export interface SelectItem<TOption = string> {
@@ -10,8 +10,8 @@ export interface SelectItem<TOption = string> {
   title?: string
 }
 
-/** Item with a VNode or a component as the label, it has no text to fall back to. */
-export type ContentSelectItem = SelectItem<VNode | Component> & { title: string }
+/** Item with a component as the label, it has no text to fall back to. */
+export type ContentSelectItem = SelectItem<Component> & { title: string }
 
 /** Item with any kind of label. `any` keeps handlers typed with a string `SelectItem` valid. */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
