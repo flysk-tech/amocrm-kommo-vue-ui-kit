@@ -2,6 +2,8 @@ import type { Meta, StoryObj } from '@storybook/vue3'
 import { CanvasCentered } from '@storybook-utils/constants'
 import Callout from '../Callout.vue'
 import Text from '@/components/Text/Text.vue'
+import Button from '@/components/Button/Button.vue'
+import { ButtonPrimaryTheme } from '@/components/Button/Button.themes'
 import { TextPrimaryTheme } from '@/components/Text/Text.themes'
 import {
   CalloutErrorTheme,
@@ -95,4 +97,53 @@ export const CalloutSuccess: Story = {
 export const CalloutWarning: Story = {
   tags: ['!dev'],
   args: { theme: CalloutWarningTheme },
+}
+
+const ACTION_USAGE = `
+import { Button, ButtonPrimaryTheme } from '@flysk-tech/amocrm-kommo-vue-ui-kit/Button'
+import { Text, TextPrimaryTheme } from '@flysk-tech/amocrm-kommo-vue-ui-kit/Text'
+import { Callout, CalloutWarningTheme } from '@flysk-tech/amocrm-kommo-vue-ui-kit/Callout'
+
+<template>
+  <Callout :theme="CalloutWarningTheme">
+    <Text :theme="TextPrimaryTheme" size="m">
+      Lorem ipsum dolor sit amet consectetur adipisicing elit.
+    </Text>
+    <template #action>
+      <Button :theme="ButtonPrimaryTheme">Action</Button>
+    </template>
+  </Callout>
+</template>
+`
+
+export const WithAction: Story = {
+  args: { theme: CalloutWarningTheme },
+  parameters: { docs: { source: { code: ACTION_USAGE, language: 'html' } } },
+  render: (args) => ({
+    components: { Callout, Text, Button },
+    setup() {
+      return { args, TextPrimaryTheme, ButtonPrimaryTheme }
+    },
+    template: `
+      <div style="display: grid; gap: 12px; width: 520px; max-width: 100%">
+        <Callout v-bind="args">
+          <Text :theme="TextPrimaryTheme" size="m">
+            Lorem ipsum dolor sit amet consectetur.
+          </Text>
+          <template #action>
+            <Button :theme="ButtonPrimaryTheme">Action</Button>
+          </template>
+        </Callout>
+        <Callout v-bind="args">
+          <Text :theme="TextPrimaryTheme" size="m">
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Doloribus ipsam
+            ducimus inventore minima optio error unde incidunt atque.
+          </Text>
+          <template #action>
+            <Button :theme="ButtonPrimaryTheme">Action</Button>
+          </template>
+        </Callout>
+      </div>
+    `,
+  }),
 }

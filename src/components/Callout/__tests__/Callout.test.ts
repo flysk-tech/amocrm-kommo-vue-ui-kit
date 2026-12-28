@@ -129,6 +129,46 @@ describe('Callout', () => {
     expect(element.className).toContain('wrapper')
   })
 
+  describe('action slot', () => {
+    const renderWithAction = (props: any = {}) =>
+      render(Callout, {
+        props: { theme: CalloutWarningTheme, ...props },
+        attrs: { 'data-testid': 'callout' },
+        slots: {
+          default: '<p data-testid="callout-children">Content</p>',
+          action: '<button>Pay</button>',
+        },
+      })
+
+    it('should put the icon next to the content and the action after them', () => {
+      renderWithAction()
+
+      const element = screen.getByTestId('callout')
+      const [body, action] = Array.from(element.children)
+      expect(element.className).toContain('withAction')
+      expect(element.children).toHaveLength(2)
+      expect(body.firstElementChild?.getAttribute('class')).toContain('icon')
+      expect(body).toContainElement(screen.getByTestId('callout-children'))
+      expect(action).toContainElement(screen.getByRole('button', { name: 'Pay' }))
+    })
+
+    it('should work without the icon', () => {
+      renderWithAction({ isIconAvailable: false })
+
+      const [body] = Array.from(screen.getByTestId('callout').children)
+      expect(body.children).toHaveLength(1)
+    })
+
+    it('should add no extra markup without the slot', () => {
+      renderCallout()
+
+      const element = screen.getByTestId('callout')
+      expect(element.className).not.toContain('withAction')
+      expect(element.children).toHaveLength(2)
+      expect(element.children[1]).toBe(screen.getByTestId('callout-children'))
+    })
+  })
+
   it('should pass through additional attributes', () => {
     renderCallout({}, { id: 'my-callout', role: 'alert' })
 

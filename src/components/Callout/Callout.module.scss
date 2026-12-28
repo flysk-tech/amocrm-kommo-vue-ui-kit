@@ -10,3 +10,21 @@
   margin-right: 8px;
   color: var(--crm-ui-kit-callout-icon-color);
 }
+
+// With an action the icon belongs to the text: a single line is centred against
+// the button together with it, several lines keep the icon at the first one.
+.withAction {
+  align-items: center;
+  gap: 16px;
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.action {
+  flex-shrink: 0;
+}
