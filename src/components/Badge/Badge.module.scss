@@ -1,0 +1,23 @@
+.badge {
+  display: inline-flex;
+  box-sizing: border-box;
+  max-width: 100%;
+  align-items: center;
+  justify-content: center;
+  height: var(--crm-ui-kit-badge-height);
+  padding: var(--crm-ui-kit-badge-padding);
+  border-radius: var(--crm-ui-kit-badge-border-radius);
+  font-family: 'PT Sans', Arial, sans-serif;
+  font-size: 13px;
+  line-height: 15px;
+  font-weight: var(--crm-ui-kit-badge-font-weight);
+  color: var(--crm-ui-kit-badge-color);
+  background-color: var(--crm-ui-kit-badge-background-color);
+}
+
+.text {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}

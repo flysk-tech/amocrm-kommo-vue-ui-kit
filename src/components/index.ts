@@ -43,6 +43,8 @@ export * from './Link'
 export * from './Spinner'
 export * from './Callout'
 export * from './Skeleton'
+export * from './Badge'
+export * from './CounterBadge'
 
 // Complex components
 export * from './Accordion'

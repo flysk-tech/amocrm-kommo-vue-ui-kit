@@ -1,0 +1,16 @@
+import { Title, Meta } from '@storybook/addon-docs/blocks';
+import * as CounterBadgeStories from './CounterBadge.stories';
+import { ThemeVisualization } from '@storybook-utils/components';
+import { CounterBadgePrimaryTheme } from '../CounterBadge.themes';
+
+<Meta title="Components/CounterBadge/Themes" of={CounterBadgeStories} />
+
+<Title>Темы</Title>
+
+## CounterBadgePrimaryTheme
+
+```typescript
+import { CounterBadgePrimaryTheme } from '@flysk-tech/amocrm-kommo-vue-ui-kit'
+```
+
+<ThemeVisualization theme={CounterBadgePrimaryTheme} of={CounterBadgeStories.Default} />

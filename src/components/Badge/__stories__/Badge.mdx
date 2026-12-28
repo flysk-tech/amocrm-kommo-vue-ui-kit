@@ -1,0 +1,34 @@
+import { Title, Meta, Canvas, Controls, Description } from '@storybook/addon-docs/blocks';
+import * as BadgeStories from './Badge.stories';
+
+<Meta of={BadgeStories} />
+
+<Title>Badge</Title>
+
+<Description />
+
+<Canvas of={BadgeStories.Default} />
+
+## Использование
+
+```vue
+<template>
+  <Badge :theme="BadgeSafetyTheme">Оплачено</Badge>
+</template>
+
+<script setup lang="ts">
+import { Badge, BadgeSafetyTheme } from '@flysk-tech/amocrm-kommo-vue-ui-kit'
+</script>
+```
+
+## Варианты
+
+<Canvas of={BadgeStories.Promo} />
+<Canvas of={BadgeStories.Info} />
+<Canvas of={BadgeStories.Safety} />
+<Canvas of={BadgeStories.Warning} />
+<Canvas of={BadgeStories.Danger} />
+
+## Props
+
+<Controls />
