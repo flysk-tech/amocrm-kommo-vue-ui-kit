@@ -47,6 +47,7 @@ export * from './Skeleton'
 // Complex components
 export * from './Accordion'
 export * from './FilterTabs'
+export * from './Tabs'
 
 // CheckboxGroup — namespaced to avoid ItemRoot/ItemRootProps/LabelGroupOrientation collisions
 export {

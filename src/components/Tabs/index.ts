@@ -1,0 +1,8 @@
+export { default as Tabs } from './Tabs.vue'
+export { default as TabsList } from './components/TabsList/TabsList.vue'
+export { default as TabsTrigger } from './components/TabsTrigger/TabsTrigger.vue'
+export { default as TabsContent } from './components/TabsContent/TabsContent.vue'
+export type { TabsProps, TabsActivationMode } from './Tabs.types'
+export type { TabsTriggerProps } from './components/TabsTrigger/TabsTrigger.types'
+export type { TabsContentProps } from './components/TabsContent/TabsContent.types'
+export * from './Tabs.themes'
